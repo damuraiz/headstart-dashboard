@@ -147,7 +147,13 @@ export default function App() {
   async function downloadPng() {
     if (!summaryRef.current) return;
     const { toBlob } = await import('html-to-image');
-    const blob = await toBlob(summaryRef.current, { backgroundColor: '#fbf8f1', pixelRatio: 2 });
+    summaryRef.current.classList.add('is-exporting-png');
+    let blob: Blob | null;
+    try {
+      blob = await toBlob(summaryRef.current, { backgroundColor: '#fbf8f1', pixelRatio: 2 });
+    } finally {
+      summaryRef.current.classList.remove('is-exporting-png');
+    }
     if (!blob) return;
     const link = document.createElement('a');
     link.download = 'headstart-eca-plan.png';
@@ -312,7 +318,13 @@ export default function App() {
               <button className="button button-primary" onClick={sharePlan}><Share2 size={17} />{t('share')}</button>
             </div>
           </div>
-          <div ref={summaryRef}><Summary locale={locale} children={state.children} activitiesById={activitiesById} onPlan={openPlanner} /></div>
+          <div className="summary-export" ref={summaryRef}>
+            <Summary locale={locale} children={state.children} activitiesById={activitiesById} onPlan={openPlanner} />
+            <div className="png-export-credit" aria-hidden="true">
+              <span>ECA Picker</span>
+              <strong>headstart.dnx.team/eca-picker</strong>
+            </div>
+          </div>
           <div className="share-links no-print">
             <span>{t('share')}:</span>
             <a href={`https://t.me/share/url?url=${encodeURIComponent(APP_URL)}`} target="_blank" rel="noreferrer">Telegram</a>

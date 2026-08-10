@@ -193,6 +193,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .price-breakdown .text-button { margin-left: auto; }
 .empty-inline { color: var(--muted); font-style: italic; }
 .summary-disclaimer { margin: 28px 0 0; padding: 17px; background: var(--sky); color: #476674; border-left: 3px solid var(--gold); font-size: .9rem; }
+.png-export-credit { display: none; }
+.summary-export.is-exporting-png .png-export-credit { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-top: 1px; padding: 18px clamp(28px, 6vw, 65px); border-top: 1px solid #cadbe2; background: var(--navy); color: white; font-size: .88rem; letter-spacing: .01em; }
+.png-export-credit span { color: #b9cfda; }
+.png-export-credit strong { color: white; font-weight: 700; overflow-wrap: anywhere; }
 .share-links { display: flex; justify-content: center; gap: 15px; margin-top: 23px; color: var(--muted); }
 .share-links a { color: var(--navy); font-weight: 700; }
 
