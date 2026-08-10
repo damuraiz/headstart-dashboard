@@ -1,4 +1,6 @@
-export const locales = ['en', 'ru', 'zh', 'fr', 'th', 'es', 'de'] as const;
+export const primaryLocales = ['en', 'ru', 'zh', 'fr', 'th', 'es', 'de'] as const;
+export const otherWorldLocales = ['tlh', 'qya', 'pirate', 'la', 'hv'] as const;
+export const locales = [...primaryLocales, ...otherWorldLocales] as const;
 export type Locale = (typeof locales)[number];
 
 export const campuses = ['chaofah', 'cherngtalay'] as const;

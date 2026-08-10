@@ -34,4 +34,18 @@ describe('app flow', () => {
     expect(container.querySelector('.language-flag')).toHaveTextContent('🇩🇪');
     expect(localStorage.getItem('headstart-eca-picker:v1')).toContain('"locale":"de"');
   });
+
+  it('lists other-world languages after the primary languages and applies their icons', () => {
+    const { container } = render(<App />);
+    const selector = screen.getByRole('combobox', { name: 'Language' });
+    expect(selector.querySelectorAll('option')).toHaveLength(12);
+    expect(selector.querySelector('optgroup')?.label).toBe('Other worlds');
+    expect(Array.from(selector.querySelectorAll('option')).slice(-5).map((option) => option.textContent)).toEqual([
+      'tlhIngan Hol', 'Quenya', 'Pirate English', 'Latina', 'High Valyrian',
+    ]);
+
+    fireEvent.change(selector, { target: { value: 'pirate' } });
+    expect(screen.getByRole('heading', { name: 'ECA Treasure Map' })).toBeInTheDocument();
+    expect(container.querySelector('.language-flag')).toHaveTextContent('🏴‍☠️');
+  });
 });

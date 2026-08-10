@@ -14,7 +14,7 @@ import {
 } from './lib/planner';
 import { clearState, loadState, saveState } from './lib/storage';
 import {
-  locales, weekdays, type Activity, type CatalogSnapshot, type CategoryFilter, type ChildProfile,
+  otherWorldLocales, primaryLocales, weekdays, type Activity, type CatalogSnapshot, type CategoryFilter, type ChildProfile,
   type Locale, type PlannerState, type TimeFilter, type Weekday,
 } from './types';
 import './styles.css';
@@ -24,6 +24,7 @@ const PARENT_PORTAL = 'https://headstartphuket.com/en/parent-portal';
 const APP_URL = 'https://headstart.dnx.team/eca-picker/';
 const languageFlags: Record<Locale, string> = {
   en: '🇬🇧', ru: '🇷🇺', zh: '🇨🇳', fr: '🇫🇷', th: '🇹🇭', es: '🇪🇸', de: '🇩🇪',
+  tlh: '⚔️', qya: '🍃', pirate: '🏴‍☠️', la: '🏛️', hv: '🐉',
 };
 
 type View = 'children' | 'planner' | 'summary';
@@ -193,7 +194,10 @@ export default function App() {
           <span className="language-flag" aria-hidden="true">{languageFlags[locale]}</span>
           <span className="sr-only">{t('language')}</span>
           <select value={locale} onChange={(event) => setState({ ...state, locale: event.target.value as Locale })}>
-            {locales.map((item) => <option key={item} value={item}>{languageNames[item]}</option>)}
+            {primaryLocales.map((item) => <option key={item} value={item}>{languageNames[item]}</option>)}
+            <optgroup label={t('otherWorlds')}>
+              {otherWorldLocales.map((item) => <option key={item} value={item}>{languageNames[item]}</option>)}
+            </optgroup>
           </select>
         </label>
       </header>
