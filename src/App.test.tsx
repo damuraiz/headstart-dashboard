@@ -1,0 +1,28 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import App from './App';
+
+beforeEach(() => {
+  localStorage.clear();
+  vi.stubGlobal('scrollTo', vi.fn());
+  vi.stubGlobal('crypto', { randomUUID: () => 'child-1' });
+});
+
+describe('app flow', () => {
+  it('creates a child and opens the eligible activity planner', () => {
+    render(<App />);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Add child' })[0]);
+    fireEvent.change(screen.getByLabelText('Name or nickname (optional)'), { target: { value: 'Kira' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(screen.getByRole('heading', { name: 'Kira' })).toBeInTheDocument();
+    expect(screen.getByText(/Chaofah City · Year 1/)).toBeInTheDocument();
+    expect(screen.getAllByText('Monday').length).toBeGreaterThan(0);
+  });
+
+  it('switches the entire shell to German and keeps the choice locally', () => {
+    render(<App />);
+    fireEvent.change(screen.getByLabelText('Language'), { target: { value: 'de' } });
+    expect(screen.getAllByText('Kind hinzufügen').length).toBeGreaterThan(0);
+    expect(localStorage.getItem('headstart-eca-picker:v1')).toContain('"locale":"de"');
+  });
+});

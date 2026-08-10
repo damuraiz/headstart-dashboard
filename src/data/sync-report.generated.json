@@ -1,0 +1,186 @@
+{
+  "generatedAt": "2026-08-10T14:36:54.041Z",
+  "activityCount": 585,
+  "byCampus": {
+    "chaofah": 327,
+    "cherngtalay": 258
+  },
+  "warningCount": 35,
+  "warnings": [
+    {
+      "key": "chaofah:27F3DF75",
+      "sourceRow": 107,
+      "issue": "Missing location"
+    },
+    {
+      "key": "chaofah:BE331331",
+      "sourceRow": 109,
+      "issue": "Missing location"
+    },
+    {
+      "key": "chaofah:E6A13D29",
+      "sourceRow": 113,
+      "issue": "Missing location"
+    },
+    {
+      "key": "chaofah:B48F01C7",
+      "sourceRow": 119,
+      "issue": "Missing location"
+    },
+    {
+      "key": "chaofah:63903EC4",
+      "sourceRow": 122,
+      "issue": "Duplicate source row merged with row 42"
+    },
+    {
+      "key": "chaofah:BA88DD81",
+      "sourceRow": 123,
+      "issue": "Missing or invalid day/time"
+    },
+    {
+      "key": "chaofah:BA88DD81",
+      "sourceRow": 123,
+      "issue": "Missing location"
+    },
+    {
+      "key": "chaofah:130673EB",
+      "sourceRow": 125,
+      "issue": "Missing location"
+    },
+    {
+      "key": "chaofah:9AB75D0E",
+      "sourceRow": 126,
+      "issue": "Duplicate source row merged with row 45"
+    },
+    {
+      "key": "chaofah:d432265c",
+      "sourceRow": 128,
+      "issue": "Duplicate source row merged with row 47"
+    },
+    {
+      "key": "chaofah:80C62705",
+      "sourceRow": 130,
+      "issue": "Missing location"
+    },
+    {
+      "key": "chaofah:A9632246",
+      "sourceRow": 160,
+      "issue": "Duplicate source row merged with row 15"
+    },
+    {
+      "key": "chaofah:E7F94B6D",
+      "sourceRow": 179,
+      "issue": "Duplicate source row merged with row 54"
+    },
+    {
+      "key": "chaofah:B25C2EB2",
+      "sourceRow": 184,
+      "issue": "Duplicate source row merged with row 70"
+    },
+    {
+      "key": "chaofah:4E2A7D15",
+      "sourceRow": 196,
+      "issue": "Missing location"
+    },
+    {
+      "key": "chaofah:B84F2E17",
+      "sourceRow": 216,
+      "issue": "Duplicate source row merged with row 94"
+    },
+    {
+      "key": "chaofah:D84B1F67",
+      "sourceRow": 227,
+      "issue": "Duplicate source row merged with row 98"
+    },
+    {
+      "key": "chaofah:C51B64F9",
+      "sourceRow": 228,
+      "issue": "Duplicate source row merged with row 99"
+    },
+    {
+      "key": "chaofah:A46E8CD3",
+      "sourceRow": 229,
+      "issue": "Duplicate source row merged with row 100"
+    },
+    {
+      "key": "chaofah:B6612A37",
+      "sourceRow": 235,
+      "issue": "Missing location"
+    },
+    {
+      "key": "chaofah:F8FFFDDD",
+      "sourceRow": 269,
+      "issue": "Could not determine eligible grades"
+    },
+    {
+      "key": "chaofah:61BEA793",
+      "sourceRow": 295,
+      "issue": "Missing or invalid capacity"
+    },
+    {
+      "key": "cherngtalay:5F0EA1CB",
+      "sourceRow": 44,
+      "issue": "Missing location"
+    },
+    {
+      "key": "cherngtalay:8851DBF3",
+      "sourceRow": 102,
+      "issue": "Duplicate source row merged with row 22"
+    },
+    {
+      "key": "cherngtalay:A0D63B71",
+      "sourceRow": 131,
+      "issue": "Missing or invalid capacity"
+    },
+    {
+      "key": "cherngtalay:41CE87B5",
+      "sourceRow": 132,
+      "issue": "Missing or invalid capacity"
+    },
+    {
+      "key": "cherngtalay:B7030DF2",
+      "sourceRow": 134,
+      "issue": "Duplicate source row merged with row 85"
+    },
+    {
+      "key": "cherngtalay:63C5AB94",
+      "sourceRow": 135,
+      "issue": "Duplicate source row merged with row 88"
+    },
+    {
+      "key": "cherngtalay:FC017E3D",
+      "sourceRow": 136,
+      "issue": "Duplicate source row merged with row 89"
+    },
+    {
+      "key": "cherngtalay:E75A3C26",
+      "sourceRow": 141,
+      "issue": "Duplicate source row merged with row 93"
+    },
+    {
+      "key": "cherngtalay:97E31F45",
+      "sourceRow": 143,
+      "issue": "Duplicate source row merged with row 94"
+    },
+    {
+      "key": "cherngtalay:1C5F78AB",
+      "sourceRow": 144,
+      "issue": "Duplicate source row merged with row 95"
+    },
+    {
+      "key": "cherngtalay:65C9B1FA",
+      "sourceRow": 145,
+      "issue": "Duplicate source row merged with row 96"
+    },
+    {
+      "key": "cherngtalay:CC925420",
+      "sourceRow": 194,
+      "issue": "Could not determine eligible grades"
+    },
+    {
+      "key": "cherngtalay:38D5E761",
+      "sourceRow": 195,
+      "issue": "Could not determine eligible grades"
+    }
+  ]
+}
