@@ -322,7 +322,7 @@ export default function App() {
             <Summary locale={locale} children={state.children} activitiesById={activitiesById} onPlan={openPlanner} />
             <div className="png-export-credit" aria-hidden="true">
               <span>ECA Picker</span>
-              <strong>headstart.dnx.team/eca-picker</strong>
+              <strong>https://headstart.dnx.team/</strong>
             </div>
           </div>
           <div className="share-links no-print">
