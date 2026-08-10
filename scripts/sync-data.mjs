@@ -133,14 +133,15 @@ export function parseCapacity(value) {
 
 export function classifyActivity(section, group, feeThb) {
   const text = `${section} ${group}`.toLowerCase();
+  const sectionText = section.toLowerCase();
   if (text.includes('booster')) return { kind: 'booster', quotaBased: true };
   if (text.includes('vapp')) return { kind: 'vapp', quotaBased: false };
   if (text.includes('(aen)') || text.includes('additonal support')) return { kind: 'aen', quotaBased: false };
   if (text.includes('(eal)') || text.includes('english as an additional language')) return { kind: 'eal', quotaBased: false };
-  if (text.includes('academ')) return { kind: 'academy', quotaBased: false };
   if (text.includes('outside provider') || text.includes('off-campus')) return { kind: 'external', quotaBased: false };
-  if (section.toLowerCase().startsWith('headstart fee paid')) return { kind: 'paid-headstart', quotaBased: false };
-  if (section.toLowerCase().startsWith('headstart ecas')) return { kind: 'headstart', quotaBased: true };
+  if (sectionText.startsWith('headstart fee paid')) return { kind: 'paid-headstart', quotaBased: false };
+  if (sectionText.startsWith('headstart academies')) return { kind: 'academy', quotaBased: false };
+  if (sectionText.startsWith('headstart ecas')) return { kind: 'headstart', quotaBased: true };
   return { kind: feeThb > 0 ? 'external' : 'headstart', quotaBased: feeThb === 0 };
 }
 

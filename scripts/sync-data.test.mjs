@@ -30,6 +30,21 @@ test('classifies quota and special activities', () => {
   assert.deepEqual(classifyActivity('(VAPPs) Very Able Pupil Programmes', '', 0), { kind: 'vapp', quotaBased: false });
 });
 
+test('uses school sections rather than academy words inside provider names', () => {
+  assert.deepEqual(
+    classifyActivity('HeadStart Fee Paid ECAs: LAMDA (London Academy of Music and Dramatic Arts)', '', 6_500),
+    { kind: 'paid-headstart', quotaBased: false },
+  );
+  assert.deepEqual(
+    classifyActivity('HeadStart Academies for Primary Pupils', 'Extension Programmes', 0),
+    { kind: 'academy', quotaBased: false },
+  );
+  assert.deepEqual(
+    classifyActivity('Jiu-Jitsu with Phuket Grappling Academy', 'Fee Paid ECAs with Outside Providers', 4_500),
+    { kind: 'external', quotaBased: false },
+  );
+});
+
 test('normalizes one source row and excludes parent activities', () => {
   const source = { campus: 'chaofah' };
   const rows = [
