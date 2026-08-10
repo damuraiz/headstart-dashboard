@@ -279,10 +279,11 @@ export default function App() {
                     <div className="activity-grid">
                       {activities.map((activity) => {
                         const selected = activeChild.selectedActivityIds.includes(activity.key);
+                        const conflicted = !selected && getConflicts(activity, selectedActivities).length > 0;
                         const quotaCount = selectedActivities.filter((item) => item.quotaBased).length;
                         const quotaIndex = activeChild.selectedActivityIds.filter((id) => activitiesById.get(id)?.quotaBased).indexOf(activity.key);
                         const price = activity.quotaBased ? (selected ? quotaIndex >= 2 ? 5_000 : 0 : quotaCount >= 2 ? 5_000 : 0) : activity.feeThb;
-                        return <ActivityCard key={`${renderDay}:${activity.key}`} activity={activity} locale={locale} selected={selected} price={price} onToggle={() => toggleActivity(activity)} />;
+                        return <ActivityCard key={`${renderDay}:${activity.key}`} activity={activity} locale={locale} selected={selected} conflicted={conflicted} price={price} onToggle={() => toggleActivity(activity)} />;
                       })}
                     </div>
                   </section>

@@ -135,9 +135,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .day-heading h2 { margin: 0; font-family: "Source Sans 3", sans-serif; font-size: 1.08rem; }
 .day-heading span { color: var(--muted); font-size: .82rem; }
 .activity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
-.activity-card { min-height: 275px; display: flex; flex-direction: column; padding: 20px; border: 1px solid #cadbe2; border-radius: 9px; background: var(--paper); transition: border .18s ease, box-shadow .18s ease, transform .18s ease; }
+.activity-card { min-height: 275px; display: flex; flex-direction: column; padding: 20px; border: 1px solid #cadbe2; border-radius: 9px; background: var(--paper); position: relative; overflow: hidden; transition: border .18s ease, box-shadow .18s ease, transform .18s ease; }
+.activity-card > * { position: relative; z-index: 1; }
 .activity-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .activity-card.is-selected { border: 2px solid var(--navy); padding: 19px; box-shadow: inset 5px 0 0 var(--gold); }
+.activity-card.is-conflicting { border-color: #d7a07c; background: #fffaf5; }
+.activity-card.is-conflicting::before { content: ""; position: absolute; z-index: 0; inset: -45px; background: repeating-linear-gradient(135deg, transparent 0 27px, rgba(178, 77, 39, .095) 27px 47px); pointer-events: none; }
 .activity-card.is-disabled { opacity: .72; }
 .activity-topline { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .activity-tags { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -145,6 +148,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .kind-tag { background: var(--sky); color: var(--navy); }
 .kind-paid-headstart, .kind-academy, .kind-external { background: #fff0c8; color: #704d00; }
 .outline-tag { border: 1px solid #b7cad2; color: #556f7c; }
+.conflict-tag { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #d39a72; border-radius: 4px; padding: 3px 6px; color: #854026; background: rgba(255, 247, 239, .92); font-size: .65rem; line-height: 1; font-weight: 700; text-transform: uppercase; letter-spacing: .025em; }
 .activity-price { color: var(--navy); font-size: .82rem; white-space: nowrap; }
 .activity-price.is-free { color: var(--green); }
 .activity-card h3 { margin: 16px 0 13px; color: var(--navy); font-family: "Source Serif 4", serif; font-size: 1.2rem; line-height: 1.28; }

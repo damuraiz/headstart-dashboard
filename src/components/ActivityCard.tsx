@@ -1,4 +1,4 @@
-import { Check, Clock3, MapPin, Plus, Users } from 'lucide-react';
+import { AlertTriangle, Check, Clock3, MapPin, Plus, Users } from 'lucide-react';
 import { translate, type TranslationKey } from '../i18n';
 import { numberLocales } from '../i18n';
 import type { Activity, Locale } from '../types';
@@ -7,11 +7,12 @@ interface ActivityCardProps {
   activity: Activity;
   locale: Locale;
   selected: boolean;
+  conflicted: boolean;
   price: number;
   onToggle: () => void;
 }
 
-export function ActivityCard({ activity, locale, selected, price, onToggle }: ActivityCardProps) {
+export function ActivityCard({ activity, locale, selected, conflicted, price, onToggle }: ActivityCardProps) {
   const t = (key: TranslationKey) => translate(locale, key);
   const sessions = activity.sessions.map((session) => `${t(session.day)} ${session.start}–${session.end}`).join(' · ');
   const capacity = activity.capacityMax
@@ -21,12 +22,13 @@ export function ActivityCard({ activity, locale, selected, price, onToggle }: Ac
     : t('tbc');
 
   return (
-    <article className={`activity-card ${selected ? 'is-selected' : ''} ${!activity.selectable ? 'is-disabled' : ''}`}>
+    <article className={`activity-card ${selected ? 'is-selected' : ''} ${conflicted ? 'is-conflicting' : ''} ${!activity.selectable ? 'is-disabled' : ''}`}>
       <div className="activity-topline">
         <div className="activity-tags">
           <span className={`kind-tag kind-${activity.kind}`}>{kindLabel(activity, t)}</span>
           {activity.offCampus && <span className="outline-tag">{t('offCampus')}</span>}
           {activity.invitationOnly && <span className="outline-tag">{t('inviteOnly')}</span>}
+          {conflicted && <span className="conflict-tag"><AlertTriangle size={12} />{t('conflictTitle')}</span>}
         </div>
         <strong className={`activity-price ${price === 0 ? 'is-free' : ''}`}>
           {price === 0 ? t('included') : formatThb(price, locale)}
