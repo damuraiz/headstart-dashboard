@@ -27,9 +27,11 @@ describe('app flow', () => {
   });
 
   it('switches the entire shell to German and keeps the choice locally', () => {
-    render(<App />);
-    fireEvent.change(screen.getByLabelText('Language'), { target: { value: 'de' } });
+    const { container } = render(<App />);
+    expect(container.querySelector('.language-flag')).toHaveTextContent('🇬🇧');
+    fireEvent.change(screen.getByRole('combobox', { name: 'Language' }), { target: { value: 'de' } });
     expect(screen.getAllByText('Kind hinzufügen').length).toBeGreaterThan(0);
+    expect(container.querySelector('.language-flag')).toHaveTextContent('🇩🇪');
     expect(localStorage.getItem('headstart-eca-picker:v1')).toContain('"locale":"de"');
   });
 });

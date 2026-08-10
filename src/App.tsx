@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft, CalendarRange, CheckCircle2, ChevronRight, CircleDollarSign, Download, ExternalLink,
-  Filter, Heart, Languages, LockKeyhole, Menu, Pencil, Plus, Printer, Search, Share2, Trash2, UsersRound,
+  Filter, Heart, LockKeyhole, Menu, Pencil, Plus, Printer, Search, Share2, Trash2, UsersRound,
 } from 'lucide-react';
 import catalogJson from './data/activities.generated.json';
 import { ActivityCard, formatThb } from './components/ActivityCard';
@@ -22,6 +22,9 @@ import './styles.css';
 const catalog = catalogJson as CatalogSnapshot;
 const PARENT_PORTAL = 'https://headstartphuket.com/en/parent-portal';
 const APP_URL = 'https://headstart.dnx.team/eca-picker/';
+const languageFlags: Record<Locale, string> = {
+  en: '🇬🇧', ru: '🇷🇺', zh: '🇨🇳', fr: '🇫🇷', th: '🇹🇭', es: '🇪🇸', de: '🇩🇪',
+};
 
 type View = 'children' | 'planner' | 'summary';
 
@@ -181,7 +184,7 @@ export default function App() {
           <span>{t('support')}</span>
         </a>
         <label className="language-select">
-          <Languages size={18} />
+          <span className="language-flag" aria-hidden="true">{languageFlags[locale]}</span>
           <span className="sr-only">{t('language')}</span>
           <select value={locale} onChange={(event) => setState({ ...state, locale: event.target.value as Locale })}>
             {locales.map((item) => <option key={item} value={item}>{languageNames[item]}</option>)}
