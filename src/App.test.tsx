@@ -9,6 +9,13 @@ beforeEach(() => {
 });
 
 describe('app flow', () => {
+  it('shows the thank-you link in both the header and footer', () => {
+    render(<App />);
+    const links = screen.getAllByRole('link', { name: 'Say thanks' });
+    expect(links).toHaveLength(2);
+    links.forEach((link) => expect(link).toHaveAttribute('href', 'https://www.buymeacoffee.com/damuraiz'));
+  });
+
   it('creates a child and opens the eligible activity planner', () => {
     render(<App />);
     fireEvent.click(screen.getAllByRole('button', { name: 'Add child' })[0]);

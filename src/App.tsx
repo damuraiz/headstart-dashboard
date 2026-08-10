@@ -176,6 +176,10 @@ export default function App() {
           <button className={view === 'planner' ? 'active' : ''} disabled={!activeChild} onClick={() => activeChild && setView('planner')}>{t('planner')}</button>
           <button className={view === 'summary' ? 'active' : ''} disabled={!state.children.length} onClick={() => setView('summary')}>{t('summary')}</button>
         </nav>
+        <a className="header-thanks" href="https://www.buymeacoffee.com/damuraiz" target="_blank" rel="noreferrer">
+          <Heart size={16} />
+          <span>{t('support')}</span>
+        </a>
         <label className="language-select">
           <Languages size={18} />
           <span className="sr-only">{t('language')}</span>

@@ -52,6 +52,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .desktop-nav button { border: 0; border-radius: 6px; padding: 8px 12px; background: transparent; color: #4d6572; font-weight: 600; cursor: pointer; }
 .desktop-nav button.active { background: var(--sky); color: var(--navy); }
 .desktop-nav button:disabled { opacity: .45; cursor: default; }
+.header-thanks { min-height: 38px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid #d5b25b; border-radius: 7px; color: var(--navy); background: #fff9e7; font-size: .88rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.header-thanks svg { color: #ad7520; fill: rgba(244, 182, 26, .22); }
+.header-thanks:hover { background: #fff3c8; border-color: var(--gold); }
 .language-select { height: 38px; display: flex; align-items: center; gap: 5px; border-left: 1px solid var(--line); padding-left: 18px; color: var(--navy); }
 .language-select select { max-width: 105px; border: 0; background: transparent; color: var(--navy); font-weight: 600; cursor: pointer; }
 
@@ -213,8 +216,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 900px) {
   .content-width { width: min(100% - 30px, 720px); }
   .desktop-nav { display: none; }
-  .site-header { height: 66px; padding-inline: 15px; }
-  .language-select { margin-left: auto; border: 0; padding-left: 0; }
+  .site-header { height: 66px; gap: 10px; padding-inline: 15px; }
+  .header-thanks { margin-left: auto; }
+  .language-select { border: 0; padding-left: 0; }
   .hero { width: calc(100% - 30px); min-height: 0; margin-top: 15px; padding: 45px 28px 70px; grid-template-columns: 1fr; gap: 35px; }
   .hero::after { width: 310px; height: 310px; }
   .dates-card { max-width: 520px; }
@@ -234,7 +238,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   body { padding-bottom: env(safe-area-inset-bottom); }
   .brand small { display: none; }
   .language-select svg { display: none; }
-  .language-select select { max-width: 92px; }
+  .language-select select { max-width: 80px; }
   .hero { border-radius: 9px; padding: 36px 21px 65px; }
   .hero h1 { font-size: 2.65rem; }
   .hero-lead { font-size: 1.07rem; }
@@ -284,6 +288,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .form-grid, .program-fieldset { grid-template-columns: 1fr; }
   .modal-actions { flex-direction: column-reverse; }
   .modal-actions .button { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .brand > span:last-child { display: none; }
 }
 
 @media print {
