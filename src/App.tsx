@@ -178,7 +178,7 @@ export default function App() {
     <div className="app-shell">
       <header className="site-header no-print">
         <button className="brand" type="button" onClick={() => setView('children')} aria-label={t('children')}>
-          <span className="brand-mark">E</span>
+          <span className="brand-mark">H</span>
           <span><strong>{t('appTitle')}</strong><small>{t('subtitle')}</small></span>
         </button>
         <nav className="desktop-nav" aria-label="Primary">
