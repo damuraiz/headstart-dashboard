@@ -1,23 +1,5 @@
 {
-  "chaofah:BA88DD81": {
-    "selectable": false,
-    "dataNote": "Day and location are missing in the school source."
-  },
   "chaofah:61BEA793": {
-    "capacityMin": null,
-    "capacityMax": null,
-    "dataNote": "Capacity is formatted as a spreadsheet date in the school source."
-  },
-  "cherngtalay:5F0EA1CB": {
-    "location": null,
-    "dataNote": "Location is missing in the school source."
-  },
-  "cherngtalay:A0D63B71": {
-    "capacityMin": null,
-    "capacityMax": null,
-    "dataNote": "Capacity is formatted as a spreadsheet date in the school source."
-  },
-  "cherngtalay:41CE87B5": {
     "capacityMin": null,
     "capacityMax": null,
     "dataNote": "Capacity is formatted as a spreadsheet date in the school source."

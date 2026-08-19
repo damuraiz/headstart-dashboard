@@ -1,8 +1,11 @@
+import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const MATERIAL_CHANGE_FIELDS = ['title', 'feeThb', 'sessions', 'grades', 'selectable'];
+const SPREADSHEET_ERROR = /^#(?:N\/A|REF!|VALUE!|DIV\/0!|NAME\?|NUM!|NULL!)$/i;
 
 export const SOURCES = [
   {
@@ -131,6 +134,81 @@ export function parseCapacity(value) {
   return { capacityMin: values[0], capacityMax: values[1] };
 }
 
+export function isSpreadsheetError(value) {
+  return SPREADSHEET_ERROR.test(String(value).trim());
+}
+
+function comparableActivity(activity) {
+  const { sourceRow: _sourceRow, ...comparable } = activity;
+  return comparable;
+}
+
+export function computeRevision(activities) {
+  const canonical = [...activities]
+    .sort((left, right) => left.key.localeCompare(right.key))
+    .map(comparableActivity);
+  return createHash('sha256').update(JSON.stringify(canonical)).digest('hex');
+}
+
+function changedFields(previous, current) {
+  const changes = {};
+  const fields = new Set([...Object.keys(previous), ...Object.keys(current)]);
+  fields.delete('sourceRow');
+  for (const field of fields) {
+    if (JSON.stringify(previous[field]) !== JSON.stringify(current[field])) {
+      changes[field] = { from: previous[field] ?? null, to: current[field] ?? null };
+    }
+  }
+  return changes;
+}
+
+export function calculateCatalogDiff(previousActivities, currentActivities) {
+  const previousByKey = new Map(previousActivities.map((activity) => [activity.key, activity]));
+  const currentByKey = new Map(currentActivities.map((activity) => [activity.key, activity]));
+  const added = currentActivities.filter((activity) => !previousByKey.has(activity.key));
+  const removed = previousActivities.filter((activity) => !currentByKey.has(activity.key));
+  const changed = [];
+
+  for (const activity of currentActivities) {
+    const previous = previousByKey.get(activity.key);
+    if (!previous) continue;
+    const fields = changedFields(previous, activity);
+    if (Object.keys(fields).length) changed.push({ key: activity.key, campus: activity.campus, title: activity.title, fields });
+  }
+
+  const countField = (field) => changed.filter((change) => field in change.fields).length;
+  const byCampus = Object.fromEntries(SOURCES.map((source) => [source.campus, {
+    added: added.filter((activity) => activity.campus === source.campus).length,
+    retired: removed.filter((activity) => activity.campus === source.campus).length,
+    changed: changed.filter((activity) => activity.campus === source.campus).length,
+  }]));
+
+  return {
+    added,
+    removed,
+    changed,
+    byCampus,
+    summary: {
+      added: added.length,
+      retired: removed.length,
+      changed: changed.length,
+      scheduleChanges: countField('sessions'),
+      feeChanges: countField('feeThb'),
+      gradeChanges: countField('grades'),
+    },
+  };
+}
+
+export function auditOverride(activity, override) {
+  const issues = [];
+  if (override.selectable === false && activity.selectable) issues.push('Override forces a complete activity to remain unavailable');
+  if (override.location === null && activity.location !== null) issues.push('Override clears a location that is now present');
+  if (override.capacityMin === null && activity.capacityMin !== null) issues.push('Override clears a minimum capacity that is now valid');
+  if (override.capacityMax === null && activity.capacityMax !== null) issues.push('Override clears a maximum capacity that is now valid');
+  if (Array.isArray(override.sessions) && override.sessions.length === 0 && activity.sessions.length) issues.push('Override clears a schedule that is now present');
+  return issues;
+}
+
 export function classifyActivity(section, group, feeThb) {
   const text = `${section} ${group}`.toLowerCase();
   const sectionText = section.toLowerCase();
@@ -150,6 +228,9 @@ export function normalizeRows(rows, source, overrides = {}) {
   let group = '';
   const activities = [];
   const warnings = [];
+  const blockingErrors = [];
+  const invalidKeys = [];
+  const seenOverrideKeys = new Set();
   const byKey = new Map();
 
   rows.forEach((row, index) => {
@@ -164,6 +245,11 @@ export function normalizeRows(rows, source, overrides = {}) {
     if (/fee paid activities for parents/i.test(`${section} ${group}`)) return;
 
     const key = `${source.campus}:${id}`;
+    if (isSpreadsheetError(title)) {
+      invalidKeys.push(key);
+      warnings.push({ key, sourceRow, issue: `Spreadsheet error in required title: ${title}` });
+      return;
+    }
     const feeThb = Number(String(row[3] ?? '').replace(/[^\d.]/g, '')) || 0;
     const dayText = String(row[5] ?? '').trim();
     const timeText = String(row[7] ?? '').trim();
@@ -196,7 +282,11 @@ export function normalizeRows(rows, source, overrides = {}) {
       dataNote: null,
     };
 
-    if (overrides[key]) activity = { ...activity, ...overrides[key] };
+    if (overrides[key]) {
+      seenOverrideKeys.add(key);
+      blockingErrors.push(...auditOverride(activity, overrides[key]).map((issue) => ({ key, sourceRow, issue })));
+      activity = { ...activity, ...overrides[key] };
+    }
     if (!activity.sessions.length) warnings.push({ key, sourceRow, issue: 'Missing or invalid day/time' });
     if (!activity.grades.length) warnings.push({ key, sourceRow, issue: 'Could not determine eligible grades' });
     if (!activity.location) warnings.push({ key, sourceRow, issue: 'Missing location' });
@@ -218,7 +308,7 @@ export function normalizeRows(rows, source, overrides = {}) {
     activities.push(activity);
   });
 
-  return { activities, warnings };
+  return { activities, warnings, blockingErrors, invalidKeys, seenOverrideKeys };
 }
 
 async function fetchRows(source) {
@@ -228,11 +318,54 @@ async function fetchRows(source) {
   return parseCsv(await response.text());
 }
 
-async function main() {
-  const overrides = JSON.parse(await readFile(path.join(ROOT, 'scripts/data-overrides.json'), 'utf8'));
-  const results = await Promise.all(SOURCES.map(async (source) => ({ source, rows: await fetchRows(source) })));
+function publicChanges(diff) {
+  const added = diff.added.map((activity) => ({
+    key: activity.key, campus: activity.campus, title: activity.title, type: 'added', fields: {},
+  }));
+  const retired = diff.removed.map((activity) => ({
+    key: activity.key, campus: activity.campus, title: activity.title, type: 'retired', fields: {},
+  }));
+  const changed = diff.changed
+    .map((change) => ({
+      ...change,
+      type: 'changed',
+      fields: Object.fromEntries(Object.entries(change.fields).filter(([field]) => MATERIAL_CHANGE_FIELDS.includes(field))),
+    }))
+    .filter((change) => Object.keys(change.fields).length);
+  return [...added, ...retired, ...changed];
+}
+
+function buildRetiredActivities(previous, currentActivities, invalidKeys, generatedAt, revision) {
+  const currentKeys = new Set(currentActivities.map((activity) => activity.key));
+  const invalid = new Set(invalidKeys);
+  const retired = new Map();
+
+  for (const entry of previous.retiredActivities ?? []) {
+    if (!currentKeys.has(entry.activity.key)) retired.set(entry.activity.key, entry);
+  }
+  for (const activity of previous.activities ?? []) {
+    if (currentKeys.has(activity.key)) continue;
+    retired.set(activity.key, {
+      activity: { ...activity, selectable: false },
+      retiredAt: generatedAt,
+      retiredRevision: revision,
+      reason: invalid.has(activity.key) ? 'invalid-source' : 'removed',
+    });
+  }
+  return [...retired.values()].sort((left, right) => left.activity.key.localeCompare(right.activity.key));
+}
+
+export async function syncCatalogue({ check = false, root = ROOT, fetchSource = fetchRows } = {}) {
+  const snapshotPath = path.join(root, 'src/data/activities.generated.json');
+  const reportPath = path.join(root, 'src/data/sync-report.generated.json');
+  const overrides = JSON.parse(await readFile(path.join(root, 'scripts/data-overrides.json'), 'utf8'));
+  const previous = JSON.parse(await readFile(snapshotPath, 'utf8'));
+  const results = await Promise.all(SOURCES.map(async (source) => ({ source, rows: await fetchSource(source) })));
   const activities = [];
   const warnings = [];
+  const blockingErrors = [];
+  const invalidKeys = [];
+  const seenOverrideKeys = new Set();
   const sourceRows = {};
 
   for (const { source, rows } of results) {
@@ -240,13 +373,40 @@ async function main() {
     const normalized = normalizeRows(rows, source, overrides);
     activities.push(...normalized.activities);
     warnings.push(...normalized.warnings);
+    blockingErrors.push(...normalized.blockingErrors);
+    invalidKeys.push(...normalized.invalidKeys);
+    normalized.seenOverrideKeys.forEach((key) => seenOverrideKeys.add(key));
   }
 
+  for (const key of Object.keys(overrides)) {
+    if (!seenOverrideKeys.has(key)) blockingErrors.push({ key, sourceRow: null, issue: 'Override target is missing from the current school source' });
+  }
+
+  const generatedAt = new Date().toISOString();
+  const previousRevision = previous.revision ?? computeRevision(previous.activities ?? []);
+  const revision = computeRevision(activities);
+  const diff = calculateCatalogDiff(previous.activities ?? [], activities);
+  const retiredActivities = buildRetiredActivities(previous, activities, invalidKeys, generatedAt, revision);
+  const hasChanges = revision !== previousRevision;
+  const changeHistory = hasChanges
+    ? [...(previous.changeHistory ?? []), {
+      fromRevision: previousRevision,
+      toRevision: revision,
+      generatedAt,
+      changes: publicChanges(diff),
+    }]
+    : (previous.changeHistory ?? []);
+
   const snapshot = {
+    revision,
+    previousRevision: hasChanges ? previousRevision : (previous.previousRevision ?? null),
+    changeSummary: hasChanges ? diff.summary : (previous.changeSummary ?? diff.summary),
+    retiredActivities,
+    changeHistory,
     meta: {
       academicYear: '2026–2027',
       term: 'Term 1',
-      generatedAt: new Date().toISOString(),
+      generatedAt,
       sources: SOURCES.map(({ campus, spreadsheetId, sheetName, url }) => ({ campus, spreadsheetId, sheetName, url })),
       sourceRows,
     },
@@ -254,16 +414,45 @@ async function main() {
   };
 
   const report = {
-    generatedAt: snapshot.meta.generatedAt,
+    generatedAt,
+    mode: check ? 'check' : 'write',
+    revision,
+    previousRevision,
+    hasChanges,
     activityCount: activities.length,
+    retiredActivityCount: retiredActivities.length,
     byCampus: Object.fromEntries(SOURCES.map((source) => [source.campus, activities.filter((item) => item.campus === source.campus).length])),
     warningCount: warnings.length,
     warnings,
+    blockingErrorCount: blockingErrors.length,
+    blockingErrors,
+    changes: {
+      summary: diff.summary,
+      byCampus: diff.byCampus,
+      added: diff.added.map((activity) => ({ key: activity.key, campus: activity.campus, title: activity.title })),
+      retired: diff.removed.map((activity) => ({ key: activity.key, campus: activity.campus, title: activity.title })),
+      changed: diff.changed,
+    },
   };
 
-  await writeFile(path.join(ROOT, 'src/data/activities.generated.json'), `${JSON.stringify(snapshot, null, 2)}\n`);
-  await writeFile(path.join(ROOT, 'src/data/sync-report.generated.json'), `${JSON.stringify(report, null, 2)}\n`);
-  console.log(`Synced ${activities.length} child activities (${warnings.length} warnings).`);
+  if (!check && !blockingErrors.length && hasChanges) {
+    await writeFile(snapshotPath, `${JSON.stringify(snapshot, null, 2)}\n`);
+    await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`);
+  }
+
+  return { snapshot, report, hasChanges, written: !check && !blockingErrors.length && hasChanges };
+}
+
+async function main() {
+  const check = process.argv.includes('--check');
+  const result = await syncCatalogue({ check });
+  const { report } = result;
+  console.log(`${check ? 'Checked' : result.written ? 'Synced' : 'Unchanged'} ${report.activityCount} active and ${report.retiredActivityCount} retired activities (${report.warningCount} warnings).`);
+  console.log(`Changes: +${report.changes.summary.added}, -${report.changes.summary.retired}, ~${report.changes.summary.changed}; schedules ${report.changes.summary.scheduleChanges}, fees ${report.changes.summary.feeChanges}, grades ${report.changes.summary.gradeChanges}.`);
+  if (report.blockingErrorCount) {
+    for (const error of report.blockingErrors) console.error(`BLOCKED ${error.key}: ${error.issue}`);
+    process.exitCode = 1;
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

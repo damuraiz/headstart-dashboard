@@ -79,6 +79,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .disclaimer-strip strong { color: var(--gold); }
 .disclaimer-strip p { margin: 3px 0 0; opacity: .9; }
 
+.catalog-update-banner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px; margin-top: -34px; margin-bottom: 58px; padding: 21px 23px; border: 1px solid #dfc36f; border-radius: 10px; background: #fff8df; box-shadow: var(--shadow-sm); }
+.catalog-update-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 8px; background: var(--gold); color: var(--navy); }
+.catalog-update-copy h2 { margin: 0 0 5px; font-family: "Source Sans 3", sans-serif; font-size: 1.15rem; letter-spacing: 0; }
+.catalog-update-copy p { margin: 0; color: #536b76; line-height: 1.5; }
+.catalog-update-actions { display: flex; flex-direction: column; align-items: stretch; gap: 5px; min-width: 190px; }
+.catalog-update-actions .text-button { min-height: 34px; }
+
 .children-section { padding-bottom: 80px; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 28px; }
 .section-heading h2 { margin: 0; }
@@ -133,6 +140,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .catalog-heading h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.3rem); }
 .selected-count { display: flex; flex-direction: column; align-items: flex-end; color: var(--muted); }
 .selected-count strong { color: var(--navy); font-size: 1.8rem; line-height: 1; }
+.selection-review { margin: 23px 0; padding: 18px; border: 1px solid #dfc36f; border-radius: 9px; background: #fff9e7; box-shadow: var(--shadow-xs); }
+.selection-review-heading { display: flex; align-items: flex-start; gap: 11px; }
+.selection-review-heading > svg { flex: 0 0 auto; margin-top: 2px; color: #98691a; }
+.selection-review-heading h3 { margin: 0; color: var(--navy); font-size: 1rem; }
+.selection-review-heading p { margin: 3px 0 0; color: #667984; font-size: .86rem; line-height: 1.4; }
+.selection-review-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.selection-review-item { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 11px 13px; border: 1px solid rgba(180, 139, 46, .25); border-radius: 7px; background: rgba(255,255,255,.66); }
+.selection-review-item strong, .selection-review-item span, .selection-review-item small { display: block; }
+.selection-review-item strong { color: var(--navy); font-size: .92rem; }
+.selection-review-item span { margin-top: 2px; color: #8a4f28; font-size: .8rem; font-weight: 700; }
+.selection-review-item small { margin-top: 3px; color: var(--muted); }
+.selection-review-actions { flex: 0 0 auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+.selection-review-actions .text-button { display: inline-flex; align-items: center; gap: 5px; padding: 7px; font-size: .78rem; }
+.selection-review-actions .danger { color: var(--red); }
+.secondary-action { margin-top: 13px; border: 1px solid #b89a4b; border-radius: 6px; background: white; color: var(--navy); padding: 8px 12px; font-weight: 700; cursor: pointer; }
 .day-tabs { display: flex; gap: 6px; margin: 27px 0 31px; overflow-x: auto; scrollbar-width: none; }
 .day-tabs button { min-width: 86px; border: 1px solid var(--line); border-radius: 7px; padding: 9px 13px; background: transparent; color: #4d6876; font-weight: 600; cursor: pointer; }
 .day-tabs button.active { background: var(--navy); border-color: var(--navy); color: white; }
@@ -238,6 +260,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .hero::after { width: 310px; height: 310px; }
   .dates-card { max-width: 520px; }
   .disclaimer-strip { width: calc(100% - 46px); margin-bottom: 50px; }
+  .catalog-update-banner { grid-template-columns: auto 1fr; margin-top: -20px; }
+  .catalog-update-actions { grid-column: 2; flex-direction: row; min-width: 0; }
   .children-grid { grid-template-columns: repeat(2, 1fr); }
   .privacy-section { grid-template-columns: 1fr; }
   .planner-layout { grid-template-columns: 1fr; gap: 0; }
@@ -260,6 +284,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .hero-actions { flex-direction: column; align-items: stretch; }
   .dates-card { padding: 21px; }
   .disclaimer-strip { width: calc(100% - 42px); padding: 17px; margin-top: -36px; }
+  .catalog-update-banner { grid-template-columns: 1fr; gap: 12px; margin-top: -20px; margin-bottom: 42px; padding: 18px; }
+  .catalog-update-icon { width: 38px; height: 38px; }
+  .catalog-update-actions { grid-column: auto; flex-direction: column; }
   .section-heading { align-items: center; }
   .section-heading > .button { width: 44px; padding: 0; font-size: 0; }
   .children-grid { grid-template-columns: 1fr; }
@@ -273,6 +300,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .catalog-heading { align-items: center; }
   .catalog-heading h1 { font-size: 2.25rem; }
   .selected-count strong { font-size: 1.5rem; }
+  .selection-review { padding: 15px; }
+  .selection-review-item { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .selection-review-actions { width: 100%; justify-content: flex-start; }
   .day-tabs { width: calc(100% + 15px); margin: 20px 0 25px; }
   .day-tabs button { min-width: auto; padding: 8px 11px; }
   .activity-grid { grid-template-columns: 1fr; }

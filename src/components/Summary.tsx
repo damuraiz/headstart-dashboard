@@ -1,20 +1,28 @@
 import { CalendarDays, MapPin } from 'lucide-react';
 import { translate, type TranslationKey } from '../i18n';
+import { getActiveSelections, type ReviewIssue } from '../lib/catalog-review';
 import { calculateChildPricing, formatGrade } from '../lib/planner';
-import type { Activity, ChildProfile, Locale } from '../types';
+import type { Activity, ChildProfile, Locale, Weekday } from '../types';
 import { formatThb } from './ActivityCard';
+import { SelectionReview } from './SelectionReview';
 
 interface SummaryProps {
   locale: Locale;
   children: ChildProfile[];
   activitiesById: Map<string, Activity>;
   onPlan: (childId: string) => void;
+  reviewIssuesByChild: Map<string, ReviewIssue[]>;
+  onRemoveSelection: (childId: string, activityId: string) => void;
+  onFindReplacement: (childId: string, day: Weekday | null) => void;
+  onMarkReviewed: () => void;
 }
 
-export function Summary({ locale, children, activitiesById, onPlan }: SummaryProps) {
+export function Summary({
+  locale, children, activitiesById, onPlan, reviewIssuesByChild, onRemoveSelection, onFindReplacement, onMarkReviewed,
+}: SummaryProps) {
   const t = (key: TranslationKey) => translate(locale, key);
   const total = children.reduce((sum, child) => {
-    const selected = child.selectedActivityIds.map((id) => activitiesById.get(id)).filter(Boolean) as Activity[];
+    const selected = getActiveSelections(child, activitiesById);
     return sum + calculateChildPricing(selected).total;
   }, 0);
 
@@ -30,15 +38,23 @@ export function Summary({ locale, children, activitiesById, onPlan }: SummaryPro
 
       <div className="summary-children">
         {children.map((child, index) => {
-          const selected = child.selectedActivityIds.map((id) => activitiesById.get(id)).filter(Boolean) as Activity[];
+          const selected = getActiveSelections(child, activitiesById);
           const pricing = calculateChildPricing(selected);
+          const reviewIssues = reviewIssuesByChild.get(child.id) ?? [];
           return (
             <article className="summary-child" key={child.id}>
               <div className="summary-child-heading">
-                <div className="child-index">{index + 1}</div>
+              <div className="child-index">{index + 1}</div>
                 <div><h3>{child.nickname || t('unnamedChild')}</h3><p>{child.campus === 'chaofah' ? 'Chaofah City' : 'Cherngtalay'} · {formatGrade(child.grade)}</p></div>
                 <strong>{formatThb(pricing.total, locale)}</strong>
               </div>
+              <SelectionReview
+                locale={locale}
+                issues={reviewIssues}
+                onRemove={(activityId) => onRemoveSelection(child.id, activityId)}
+                onFindReplacement={(day) => onFindReplacement(child.id, day)}
+                onMarkReviewed={onMarkReviewed}
+              />
               {selected.length ? (
                 <div className="summary-activity-list">
                   {selected.map((activity) => (

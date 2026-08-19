@@ -20,11 +20,12 @@ Vite serves the application under `/eca-picker/`. The production output is writt
 The published build reads the committed `src/data/activities.generated.json`; it never fetches Google Sheets in a visitor's browser. To refresh the snapshot:
 
 ```bash
+npm run sync:data:check
 npm run sync:data
 npm test
 ```
 
-The sync script downloads the Chaofah and Cherngtalay sheets, normalizes activities, applies `scripts/data-overrides.json`, rejects duplicate final keys, and writes a warning report to `src/data/sync-report.generated.json`. Review every warning before committing a new snapshot. Missing day/time makes an activity unavailable; missing capacity or location is shown as TBC.
+The check command downloads and compares the Chaofah and Cherngtalay sheets without changing tracked files. The write command normalizes activities, applies audited `scripts/data-overrides.json`, calculates a stable content revision, preserves removed activities for saved-plan warnings, and writes a detailed diff and anomaly report to `src/data/sync-report.generated.json`. Review the report before committing a new snapshot. Spreadsheet error titles are never published; missing day/time makes an activity unavailable, while missing capacity or location is shown as TBC.
 
 ## Cloudflare Pages
 

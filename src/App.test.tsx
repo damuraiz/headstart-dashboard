@@ -32,7 +32,7 @@ describe('app flow', () => {
     fireEvent.change(screen.getByRole('combobox', { name: 'Language' }), { target: { value: 'de' } });
     expect(screen.getAllByText('Kind hinzufügen').length).toBeGreaterThan(0);
     expect(container.querySelector('.language-flag')).toHaveTextContent('🇩🇪');
-    expect(localStorage.getItem('headstart-eca-picker:v1')).toContain('"locale":"de"');
+    expect(localStorage.getItem('headstart-eca-picker:v2')).toContain('"locale":"de"');
   });
 
   it('lists other-world languages after the primary languages and applies their icons', () => {
@@ -47,5 +47,38 @@ describe('app flow', () => {
     fireEvent.change(selector, { target: { value: 'pirate' } });
     expect(screen.getByRole('heading', { name: 'ECA Treasure Map' })).toBeInTheDocument();
     expect(container.querySelector('.language-flag')).toHaveTextContent('🏴‍☠️');
+  });
+
+  it('shows the aggregated catalogue update once to a returning family', () => {
+    localStorage.setItem('headstart-eca-picker:v1', JSON.stringify({
+      version: 1,
+      locale: 'en',
+      activeChildId: 'kid',
+      children: [{ id: 'kid', campus: 'chaofah', grade: 'year-7', nickname: 'Kira', specialPrograms: [], selectedActivityIds: [] }],
+    }));
+    render(<App />);
+    expect(screen.getByRole('heading', { name: 'The school updated the ECA catalogue' })).toBeInTheDocument();
+    expect(screen.getByText(/6 activities added, 15 no longer listed and 111 updated/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Got it' }));
+    expect(screen.queryByRole('heading', { name: 'The school updated the ECA catalogue' })).not.toBeInTheDocument();
+    expect(localStorage.getItem('headstart-eca-picker:v2')).toMatch(/"announcementRevisionSeen":"[a-f0-9]{64}"/);
+  });
+
+  it('keeps a retired saved choice visible for review and excludes it from the active plan', () => {
+    localStorage.setItem('headstart-eca-picker:v1', JSON.stringify({
+      version: 1,
+      locale: 'en',
+      activeChildId: 'kid',
+      children: [{
+        id: 'kid', campus: 'chaofah', grade: 'year-7', nickname: 'Kira', specialPrograms: [], selectedActivityIds: ['chaofah:1094666D'],
+      }],
+    }));
+    const { container } = render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Review family summary' }));
+    expect(screen.getByText('Drama Club: Years 7 to 13')).toBeInTheDocument();
+    expect(screen.getByText('No longer listed by the school')).toBeInTheDocument();
+    expect(container.querySelector('.family-total strong')).toHaveTextContent('0');
+    fireEvent.click(screen.getByRole('button', { name: 'Remove from plan' }));
+    expect(screen.queryByText('Drama Club: Years 7 to 13')).not.toBeInTheDocument();
   });
 });

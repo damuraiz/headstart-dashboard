@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft, CalendarRange, CheckCircle2, ChevronRight, CircleDollarSign, Download, ExternalLink,
-  Filter, Heart, LockKeyhole, Menu, Pencil, Plus, Printer, Search, Share2, Trash2, UsersRound,
+  Filter, Heart, LockKeyhole, Menu, Pencil, Plus, Printer, RefreshCw, Search, Share2, Trash2, UsersRound,
 } from 'lucide-react';
 import catalogJson from './data/activities.generated.json';
 import { ActivityCard, formatThb } from './components/ActivityCard';
 import { ChildEditor } from './components/ChildEditor';
+import { SelectionReview } from './components/SelectionReview';
 import { Summary } from './components/Summary';
-import { dictionaries, languageNames, translate, type TranslationKey } from './i18n';
+import { dictionaries, languageNames, numberLocales, translate, type TranslationKey } from './i18n';
+import { buildReviewIssues, getActiveSelections, getMaterialChangesSince } from './lib/catalog-review';
 import {
   activityMatchesCategory, activityMatchesTime, activityOccursOn, calculateChildPricing, formatGrade,
   getConflicts, isEligibleForChild, sortActivitiesForDay,
@@ -30,7 +32,7 @@ const languageFlags: Record<Locale, string> = {
 type View = 'children' | 'planner' | 'summary';
 
 export default function App() {
-  const [state, setState] = useState<PlannerState>(() => loadState());
+  const [state, setState] = useState<PlannerState>(() => loadState(catalog.revision, catalog.previousRevision));
   const [view, setView] = useState<View>('children');
   const [editingChild, setEditingChild] = useState<ChildProfile | null | undefined>();
   const [conflict, setConflict] = useState<{ target: Activity; conflicts: Activity[] } | null>(null);
@@ -45,6 +47,11 @@ export default function App() {
   const locale = state.locale;
   const t = (key: TranslationKey) => translate(locale, key);
   const activitiesById = useMemo(() => new Map(catalog.activities.map((activity) => [activity.key, activity])), []);
+  const retiredById = useMemo(() => new Map(catalog.retiredActivities.map((entry) => [entry.activity.key, entry])), []);
+  const changesById = useMemo(() => getMaterialChangesSince(catalog, state.catalogRevision), [state.catalogRevision]);
+  const reviewIssuesByChild = useMemo(() => new Map(state.children.map((child) => [
+    child.id, buildReviewIssues(child, activitiesById, retiredById, changesById),
+  ])), [activitiesById, changesById, retiredById, state.children]);
   const activeChild = state.children.find((child) => child.id === state.activeChildId) ?? state.children[0] ?? null;
 
   useEffect(() => {
@@ -64,9 +71,8 @@ export default function App() {
     });
   }, [activeChild, category, day, locale, search, time]);
 
-  const selectedActivities = activeChild
-    ? activeChild.selectedActivityIds.map((id) => activitiesById.get(id)).filter(Boolean) as Activity[]
-    : [];
+  const selectedActivities = activeChild ? getActiveSelections(activeChild, activitiesById) : [];
+  const activeReviewIssues = activeChild ? reviewIssuesByChild.get(activeChild.id) ?? [] : [];
   const activePricing = calculateChildPricing(selectedActivities);
 
   function updateState(update: (current: PlannerState) => PlannerState) {
@@ -74,8 +80,7 @@ export default function App() {
   }
 
   function saveChild(child: ChildProfile) {
-    const eligibleIds = new Set(catalog.activities.filter((activity) => isEligibleForChild(activity, child)).map((activity) => activity.key));
-    const nextChild = { ...child, selectedActivityIds: child.selectedActivityIds.filter((id) => eligibleIds.has(id)) };
+    const nextChild = child;
     updateState((current) => {
       const exists = current.children.some((item) => item.id === nextChild.id);
       return {
@@ -126,6 +131,35 @@ export default function App() {
     }));
   }
 
+  function removeSelection(childId: string, activityId: string) {
+    const child = state.children.find((item) => item.id === childId);
+    if (!child) return;
+    changeSelections(childId, child.selectedActivityIds.filter((id) => id !== activityId));
+  }
+
+  function findReplacement(childId: string, replacementDay: Weekday | null) {
+    updateState((current) => ({ ...current, activeChildId: childId }));
+    setDay(replacementDay ?? 'all');
+    setSearch('');
+    setCategory('all');
+    setTime('all');
+    setView('planner');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function markChangesReviewed() {
+    updateState((current) => ({ ...current, catalogRevision: catalog.revision }));
+    showNotice(t('changesReviewed'));
+  }
+
+  function acknowledgeAnnouncement(openSummary: boolean) {
+    updateState((current) => ({ ...current, announcementRevisionSeen: catalog.revision }));
+    if (openSummary && state.children.length) {
+      setView('summary');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
   function replaceConflicts() {
     if (!activeChild || !conflict) return;
     const conflictIds = new Set(conflict.conflicts.map((activity) => activity.key));
@@ -141,7 +175,7 @@ export default function App() {
 
   function resetAll() {
     if (!window.confirm(t('resetConfirm'))) return;
-    setState(clearState());
+    setState(clearState(catalog.revision));
     setView('children');
   }
 
@@ -173,6 +207,16 @@ export default function App() {
   }
 
   const daysToRender = day === 'all' ? weekdays : [day];
+  const showCatalogAnnouncement = state.children.length > 0 && state.announcementRevisionSeen !== catalog.revision;
+  const updateDate = new Intl.DateTimeFormat(numberLocales[locale], { dateStyle: 'medium' }).format(new Date(catalog.meta.generatedAt));
+  const updateMessage = formatTemplate(t('catalogUpdateBody'), {
+    date: updateDate,
+    added: catalog.changeSummary.added,
+    retired: catalog.changeSummary.retired,
+    changed: catalog.changeSummary.changed,
+    schedules: catalog.changeSummary.scheduleChanges,
+    fees: catalog.changeSummary.feeChanges,
+  });
 
   return (
     <div className="app-shell">
@@ -222,6 +266,17 @@ export default function App() {
 
           <section className="disclaimer-strip"><LockKeyhole size={22} /><div><strong>{t('unofficial')}</strong><p>{t('bookingOnly')}</p></div></section>
 
+          {showCatalogAnnouncement && (
+            <section className="catalog-update-banner content-width" role="status">
+              <div className="catalog-update-icon"><RefreshCw size={22} /></div>
+              <div className="catalog-update-copy"><h2>{t('catalogUpdateTitle')}</h2><p>{updateMessage}</p></div>
+              <div className="catalog-update-actions no-print">
+                <button className="button button-primary" type="button" onClick={() => acknowledgeAnnouncement(true)}>{t('reviewSummary')}</button>
+                <button className="text-button" type="button" onClick={() => acknowledgeAnnouncement(false)}>{t('understood')}</button>
+              </div>
+            </section>
+          )}
+
           <section className="children-section content-width">
             <div className="section-heading">
               <div><p className="eyebrow">{t('totalChildren')}: {state.children.length}</p><h2>{t('children')}</h2></div>
@@ -230,7 +285,7 @@ export default function App() {
             {state.children.length ? (
               <div className="children-grid">
                 {state.children.map((child, index) => {
-                  const activities = child.selectedActivityIds.map((id) => activitiesById.get(id)).filter(Boolean) as Activity[];
+                  const activities = getActiveSelections(child, activitiesById);
                   const pricing = calculateChildPricing(activities);
                   return (
                     <article className="child-card" key={child.id}>
@@ -280,6 +335,13 @@ export default function App() {
                 <div><p className="eyebrow">{activeChild.campus === 'chaofah' ? 'Chaofah City' : 'Cherngtalay'} · {formatGrade(activeChild.grade)}</p><h1>{activeChild.nickname || t('unnamedChild')}</h1></div>
                 <div className="selected-count"><strong>{selectedActivities.length}</strong><span>{t('selected')}</span></div>
               </div>
+              <SelectionReview
+                locale={locale}
+                issues={activeReviewIssues}
+                onRemove={(activityId) => removeSelection(activeChild.id, activityId)}
+                onFindReplacement={(replacementDay) => findReplacement(activeChild.id, replacementDay)}
+                onMarkReviewed={markChangesReviewed}
+              />
               <div className="day-tabs no-print" role="tablist" aria-label={t('time')}>
                 {(['all', ...weekdays] as const).map((item) => <button role="tab" aria-selected={day === item} className={day === item ? 'active' : ''} key={item} onClick={() => setDay(item)}>{t(item)}</button>)}
               </div>
@@ -294,7 +356,7 @@ export default function App() {
                         const selected = activeChild.selectedActivityIds.includes(activity.key);
                         const conflicted = !selected && getConflicts(activity, selectedActivities).length > 0;
                         const quotaCount = selectedActivities.filter((item) => item.quotaBased).length;
-                        const quotaIndex = activeChild.selectedActivityIds.filter((id) => activitiesById.get(id)?.quotaBased).indexOf(activity.key);
+                        const quotaIndex = selectedActivities.filter((item) => item.quotaBased).findIndex((item) => item.key === activity.key);
                         const price = activity.quotaBased ? (selected ? quotaIndex >= 2 ? 5_000 : 0 : quotaCount >= 2 ? 5_000 : 0) : activity.feeThb;
                         return <ActivityCard key={`${renderDay}:${activity.key}`} activity={activity} locale={locale} selected={selected} conflicted={conflicted} price={price} onToggle={() => toggleActivity(activity)} />;
                       })}
@@ -323,7 +385,16 @@ export default function App() {
             </div>
           </div>
           <div className="summary-export" ref={summaryRef}>
-            <Summary locale={locale} children={state.children} activitiesById={activitiesById} onPlan={openPlanner} />
+            <Summary
+              locale={locale}
+              children={state.children}
+              activitiesById={activitiesById}
+              onPlan={openPlanner}
+              reviewIssuesByChild={reviewIssuesByChild}
+              onRemoveSelection={removeSelection}
+              onFindReplacement={findReplacement}
+              onMarkReviewed={markChangesReviewed}
+            />
             <div className="png-export-credit" aria-hidden="true">
               <span>ECA Picker</span>
               <strong>https://headstart.dnx.team/</strong>
@@ -377,4 +448,8 @@ function FilterGroup({ title, value, options, label, onChange }: FilterGroupProp
       <label key={option}><input type="radio" name={title} value={option} checked={value === option} onChange={() => onChange(option)} /><span>{label(option as TranslationKey)}</span></label>
     ))}</fieldset>
   );
+}
+
+function formatTemplate(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (placeholder, key) => key in values ? String(values[key]) : placeholder);
 }

@@ -73,7 +73,50 @@ export interface Activity {
   dataNote: string | null;
 }
 
+export type CatalogMaterialField = 'title' | 'feeThb' | 'sessions' | 'grades' | 'selectable';
+
+export interface CatalogFieldChange {
+  from: unknown;
+  to: unknown;
+}
+
+export interface CatalogChange {
+  key: string;
+  campus: Campus;
+  title: string;
+  type: 'added' | 'retired' | 'changed';
+  fields: Partial<Record<CatalogMaterialField, CatalogFieldChange>>;
+}
+
+export interface CatalogChangeSet {
+  fromRevision: string;
+  toRevision: string;
+  generatedAt: string;
+  changes: CatalogChange[];
+}
+
+export interface RetiredActivity {
+  activity: Activity;
+  retiredAt: string;
+  retiredRevision: string;
+  reason: 'removed' | 'invalid-source';
+}
+
+export interface CatalogChangeSummary {
+  added: number;
+  retired: number;
+  changed: number;
+  scheduleChanges: number;
+  feeChanges: number;
+  gradeChanges: number;
+}
+
 export interface CatalogSnapshot {
+  revision: string;
+  previousRevision: string | null;
+  changeSummary: CatalogChangeSummary;
+  retiredActivities: RetiredActivity[];
+  changeHistory: CatalogChangeSet[];
   meta: {
     academicYear: string;
     term: string;
@@ -94,10 +137,12 @@ export interface ChildProfile {
 }
 
 export interface PlannerState {
-  version: 1;
+  version: 2;
   locale: Locale;
   children: ChildProfile[];
   activeChildId: string | null;
+  catalogRevision: string;
+  announcementRevisionSeen: string;
 }
 
 export type TimeFilter = 'all' | 'early' | 'standard' | 'extended' | 'weekend';

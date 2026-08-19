@@ -94,6 +94,26 @@ const en = {
   eal: 'EAL',
   ealHelp: 'English as an Additional Language assigned by school.',
   selectionSaved: 'Your choices are saved on this device.',
+  catalogUpdateTitle: 'The school updated the ECA catalogue',
+  catalogUpdateBody: 'Updated {date}: {added} activities added, {retired} no longer listed and {changed} updated, including {schedules} schedule and {fees} fee changes. Please review your family summary before booking.',
+  reviewSummary: 'Review family summary',
+  understood: 'Got it',
+  needsReview: 'Needs review',
+  reviewChangesBody: 'Some saved choices changed or are no longer available in the latest school catalogue.',
+  retiredActivity: 'No longer listed by the school',
+  invalidActivitySource: 'The current school row contains an error',
+  unknownActivity: 'Previously selected activity',
+  noLongerEligible: 'No longer listed for this class',
+  activityUnavailable: 'The latest schedule is unavailable',
+  scheduleChanged: 'Schedule changed',
+  feeChanged: 'Fee changed',
+  gradesChanged: 'Eligible classes changed',
+  titleChanged: 'Activity name changed',
+  newConflict: 'The updated schedule creates a conflict',
+  removeFromPlan: 'Remove from plan',
+  findReplacement: 'Find a replacement',
+  markReviewed: 'Changes reviewed',
+  changesReviewed: 'The catalogue changes were marked as reviewed.',
 } as const;
 
 type TranslationKey = keyof typeof en;
@@ -119,6 +139,9 @@ const ru: Dictionary = {
   capacity: 'Размер группы', clearFilters: 'Сбросить фильтры', totalChildren: 'Детей', language: 'Язык', otherWorlds: 'Другие миры', booster: 'Boosters', boosterHelp: 'Назначенная учебная поддержка; входит в лимит двух ECA.',
   vapp: 'VAPP', vappHelp: 'Программа по приглашению; не расходует бесплатный лимит.', aen: 'AEN', aenHelp: 'Дополнительная поддержка, назначенная школой.', eal: 'EAL',
   ealHelp: 'English as an Additional Language, назначается школой.', selectionSaved: 'Выбор сохранён на этом устройстве.',
+  catalogUpdateTitle: 'Школа обновила каталог ECA', catalogUpdateBody: 'Обновлено {date}: добавлено {added} занятий, {retired} больше не указаны и {changed} обновлены, включая {schedules} изменений расписания и {fees} изменений стоимости. Перед бронированием перепроверьте семейную сводку.',
+  reviewSummary: 'Проверить семейную сводку', understood: 'Ознакомился', needsReview: 'Нужно проверить', reviewChangesBody: 'Некоторые сохранённые занятия изменились или больше недоступны в свежем каталоге школы.', retiredActivity: 'Больше не указано школой', invalidActivitySource: 'В текущей строке школы содержится ошибка', unknownActivity: 'Ранее выбранное занятие', noLongerEligible: 'Больше не указано для этого класса', activityUnavailable: 'Актуальное расписание недоступно',
+  scheduleChanged: 'Расписание изменилось', feeChanged: 'Стоимость изменилась', gradesChanged: 'Доступные классы изменились', titleChanged: 'Название занятия изменилось', newConflict: 'Обновлённое расписание создаёт конфликт', removeFromPlan: 'Удалить из плана', findReplacement: 'Подобрать замену', markReviewed: 'Изменения проверены', changesReviewed: 'Изменения каталога отмечены как проверенные.',
 };
 
 const zh: Dictionary = {
@@ -134,6 +157,8 @@ const zh: Dictionary = {
   support: '说声谢谢', noSelection: '尚未选择活动。', chooseActivities: '开始规划', perTerm: '第一学期费用', quotaExplanation: '前两项符合条件的 HeadStart ECA 已包含，每增加一项收费 5,000 THB。',
   unavailable: '时间待确认', location: '地点', teacher: '教师 / 教练', capacity: '小组人数', clearFilters: '清除筛选', totalChildren: '孩子', language: '语言', otherWorlds: '其他世界', booster: '辅导课程', boosterHelp: '学校安排的学业支持，占用两项包含名额。',
   vapp: 'VAPP', vappHelp: '邀请制拓展课程，不占用包含名额。', aen: 'AEN', aenHelp: '学校安排的额外教育支持。', eal: 'EAL', ealHelp: '学校安排的英语附加语言课程。', selectionSaved: '选择已保存在此设备上。',
+  catalogUpdateTitle: '学校更新了 ECA 目录', catalogUpdateBody: '更新于 {date}：新增 {added} 项，{retired} 项不再列出，{changed} 项已更新，其中包括 {schedules} 项时间调整和 {fees} 项费用调整。报名前请检查家庭汇总。', reviewSummary: '检查家庭汇总', understood: '知道了', needsReview: '需要检查', reviewChangesBody: '部分已保存的选择在最新学校目录中发生变化或已不可用。',
+  retiredActivity: '学校已不再列出', invalidActivitySource: '学校当前数据行存在错误', unknownActivity: '之前选择的活动', noLongerEligible: '该年级已不再适用', activityUnavailable: '最新时间表不可用', scheduleChanged: '时间已更改', feeChanged: '费用已更改', gradesChanged: '适用年级已更改', titleChanged: '活动名称已更改', newConflict: '更新后的时间表产生冲突', removeFromPlan: '从计划中移除', findReplacement: '寻找替代活动', markReviewed: '已检查更改', changesReviewed: '目录更改已标记为已检查。',
 };
 
 const fr: Dictionary = {
@@ -148,6 +173,8 @@ const fr: Dictionary = {
   privacyTitle: 'Privé par conception', privacyBody: 'Les noms et choix restent dans ce navigateur. Rien ne nous est envoyé.', dataUpdated: 'Instantané du catalogue', dataSource: 'Source de l’école', support: 'Dire merci', noSelection: 'Aucune activité sélectionnée.', chooseActivities: 'Commencer', perTerm: 'Tarif du trimestre 1',
   quotaExplanation: 'Les deux premiers ECA HeadStart admissibles sont inclus. Chaque ECA supplémentaire coûte 5 000 THB.', unavailable: 'Horaire indisponible', location: 'Lieu', teacher: 'Enseignant / coach', capacity: 'Taille du groupe', clearFilters: 'Effacer les filtres', totalChildren: 'Enfants', language: 'Langue', otherWorlds: 'Autres mondes',
   booster: 'Boosters', boosterHelp: 'Soutien scolaire attribué ; compte dans les deux ECA inclus.', vapp: 'VAPP', vappHelp: 'Programme sur invitation ; ne réduit pas le quota inclus.', aen: 'AEN', aenHelp: 'Soutien éducatif supplémentaire attribué par l’école.', eal: 'EAL', ealHelp: 'Anglais langue supplémentaire attribué par l’école.', selectionSaved: 'Vos choix sont enregistrés sur cet appareil.',
+  catalogUpdateTitle: 'L’école a mis à jour le catalogue ECA', catalogUpdateBody: 'Mis à jour le {date} : {added} activités ajoutées, {retired} ne sont plus proposées et {changed} ont été modifiées, dont {schedules} horaires et {fees} tarifs. Vérifiez votre récapitulatif familial avant de réserver.', reviewSummary: 'Vérifier le récapitulatif', understood: 'Compris', needsReview: 'À vérifier', reviewChangesBody: 'Certains choix enregistrés ont changé ou ne sont plus disponibles dans le dernier catalogue.',
+  retiredActivity: 'N’est plus proposé par l’école', invalidActivitySource: 'La ligne actuelle de l’école contient une erreur', unknownActivity: 'Activité choisie précédemment', noLongerEligible: 'N’est plus proposé pour cette classe', activityUnavailable: 'Le nouvel horaire est indisponible', scheduleChanged: 'Horaire modifié', feeChanged: 'Tarif modifié', gradesChanged: 'Classes admissibles modifiées', titleChanged: 'Nom de l’activité modifié', newConflict: 'Le nouvel horaire crée un conflit', removeFromPlan: 'Retirer du planning', findReplacement: 'Trouver un remplacement', markReviewed: 'Modifications vérifiées', changesReviewed: 'Les modifications du catalogue ont été vérifiées.',
 };
 
 const th: Dictionary = {
@@ -160,6 +187,8 @@ const th: Dictionary = {
   back: 'กลับ', openPlanner: 'เลือกกิจกรรม', share: 'แชร์', print: 'พิมพ์', download: 'ดาวน์โหลด PNG', reset: 'ล้างข้อมูลในเครื่อง', resetConfirm: 'ล้างข้อมูลบุตรหลานและกิจกรรมทั้งหมดในอุปกรณ์นี้หรือไม่', privacyTitle: 'ออกแบบโดยคำนึงถึงความเป็นส่วนตัว', privacyBody: 'ชื่อและตัวเลือกอยู่ในเบราว์เซอร์นี้เท่านั้น ไม่มีการอัปโหลด', dataUpdated: 'สำเนาแคตตาล็อก', dataSource: 'แหล่งข้อมูลโรงเรียน',
   support: 'กล่าวขอบคุณ', noSelection: 'ยังไม่ได้เลือกกิจกรรม', chooseActivities: 'เริ่มวางแผน', perTerm: 'ค่าธรรมเนียมภาคเรียนที่ 1', quotaExplanation: 'ECA HeadStart สองรายการแรกที่เข้าเกณฑ์รวมอยู่แล้ว รายการเพิ่มเติมรายการละ 5,000 บาท', unavailable: 'ไม่มีตารางเวลา', location: 'สถานที่', teacher: 'ครู / โค้ช', capacity: 'ขนาดกลุ่ม', clearFilters: 'ล้างตัวกรอง', totalChildren: 'บุตรหลาน', language: 'ภาษา', otherWorlds: 'โลกอื่น',
   booster: 'Boosters', boosterHelp: 'การสนับสนุนด้านวิชาการที่โรงเรียนกำหนด นับรวมในสอง ECA', vapp: 'VAPP', vappHelp: 'โปรแกรมเชิญเข้าร่วม ไม่นับรวมในโควตา', aen: 'AEN', aenHelp: 'การสนับสนุนด้านการศึกษาเพิ่มเติมจากโรงเรียน', eal: 'EAL', ealHelp: 'ภาษาอังกฤษเป็นภาษาเพิ่มเติมที่โรงเรียนกำหนด', selectionSaved: 'บันทึกตัวเลือกไว้ในอุปกรณ์นี้แล้ว',
+  catalogUpdateTitle: 'โรงเรียนอัปเดตรายการ ECA แล้ว', catalogUpdateBody: 'อัปเดตเมื่อ {date}: เพิ่ม {added} กิจกรรม, ไม่แสดงแล้ว {retired} กิจกรรม และแก้ไข {changed} กิจกรรม รวมถึงเวลา {schedules} รายการและค่าธรรมเนียม {fees} รายการ โปรดตรวจสอบสรุปครอบครัวก่อนจอง', reviewSummary: 'ตรวจสอบสรุปครอบครัว', understood: 'รับทราบ', needsReview: 'ต้องตรวจสอบ', reviewChangesBody: 'ตัวเลือกที่บันทึกไว้บางรายการเปลี่ยนแปลงหรือไม่มีในรายการล่าสุดของโรงเรียน',
+  retiredActivity: 'โรงเรียนไม่แสดงรายการนี้แล้ว', invalidActivitySource: 'แถวข้อมูลปัจจุบันของโรงเรียนมีข้อผิดพลาด', unknownActivity: 'กิจกรรมที่เคยเลือก', noLongerEligible: 'ไม่แสดงสำหรับชั้นเรียนนี้แล้ว', activityUnavailable: 'ตารางเวลาล่าสุดไม่พร้อมใช้งาน', scheduleChanged: 'ตารางเวลาเปลี่ยนแปลง', feeChanged: 'ค่าธรรมเนียมเปลี่ยนแปลง', gradesChanged: 'ชั้นเรียนที่สมัครได้เปลี่ยนแปลง', titleChanged: 'ชื่อกิจกรรมเปลี่ยนแปลง', newConflict: 'ตารางเวลาใหม่เกิดการชนกัน', removeFromPlan: 'นำออกจากแผน', findReplacement: 'หากิจกรรมทดแทน', markReviewed: 'ตรวจสอบการเปลี่ยนแปลงแล้ว', changesReviewed: 'ทำเครื่องหมายว่าตรวจสอบการเปลี่ยนแปลงแล้ว',
 };
 
 const es: Dictionary = {
@@ -170,6 +199,8 @@ const es: Dictionary = {
   free: 'Gratis', extra: 'HeadStart adicional', paidActivities: 'Actividades de pago', total: 'Total', freeAllowance: 'ECA HeadStart incluidas', included: 'Incluido', tbc: 'Por confirmar', offCampus: 'Fuera del campus', inviteOnly: 'Invitación / prueba', conflictTitle: 'Conflicto de horario', conflictBody: 'Esta actividad coincide con una elección existente.', replace: 'Sustituir la actividad en conflicto', keepCurrent: 'Mantener horario actual', back: 'Volver', openPlanner: 'Elegir actividades', share: 'Compartir', print: 'Imprimir', download: 'Descargar PNG',
   reset: 'Borrar datos locales', resetConfirm: '¿Borrar todos los hijos y actividades de este dispositivo?', privacyTitle: 'Privacidad por diseño', privacyBody: 'Los nombres y elecciones permanecen en este navegador. No se sube nada.', dataUpdated: 'Copia del catálogo', dataSource: 'Fuente del colegio', support: 'Dar las gracias', noSelection: 'Todavía no hay actividades seleccionadas.', chooseActivities: 'Empezar a planificar', perTerm: 'Precio del trimestre 1', quotaExplanation: 'Las dos primeras ECA HeadStart aptas están incluidas. Cada adicional cuesta 5.000 THB.',
   unavailable: 'Horario no disponible', location: 'Lugar', teacher: 'Profesor / entrenador', capacity: 'Tamaño del grupo', clearFilters: 'Borrar filtros', totalChildren: 'Hijos', language: 'Idioma', otherWorlds: 'Otros mundos', booster: 'Boosters', boosterHelp: 'Apoyo académico asignado; cuenta para las dos ECA incluidas.', vapp: 'VAPP', vappHelp: 'Programa por invitación; no consume el cupo incluido.', aen: 'AEN', aenHelp: 'Apoyo educativo adicional asignado por el colegio.', eal: 'EAL', ealHelp: 'Inglés como lengua adicional asignado por el colegio.', selectionSaved: 'Tus elecciones están guardadas en este dispositivo.',
+  catalogUpdateTitle: 'El colegio actualizó el catálogo ECA', catalogUpdateBody: 'Actualizado el {date}: {added} actividades añadidas, {retired} ya no aparecen y {changed} fueron actualizadas, incluidos {schedules} cambios de horario y {fees} de precio. Revisa el resumen familiar antes de reservar.', reviewSummary: 'Revisar resumen familiar', understood: 'Entendido', needsReview: 'Requiere revisión', reviewChangesBody: 'Algunas elecciones guardadas cambiaron o ya no están disponibles en el catálogo más reciente.',
+  retiredActivity: 'Ya no aparece en la lista del colegio', invalidActivitySource: 'La fila actual del colegio contiene un error', unknownActivity: 'Actividad elegida anteriormente', noLongerEligible: 'Ya no aparece para este curso', activityUnavailable: 'El horario actualizado no está disponible', scheduleChanged: 'El horario cambió', feeChanged: 'El precio cambió', gradesChanged: 'Los cursos admitidos cambiaron', titleChanged: 'El nombre cambió', newConflict: 'El horario actualizado crea un conflicto', removeFromPlan: 'Quitar del plan', findReplacement: 'Buscar alternativa', markReviewed: 'Cambios revisados', changesReviewed: 'Los cambios del catálogo se marcaron como revisados.',
 };
 
 const de: Dictionary = {
@@ -179,6 +210,8 @@ const de: Dictionary = {
   free: 'Kostenlos', extra: 'Zusätzliches HeadStart', paidActivities: 'Kostenpflichtige Aktivitäten', total: 'Gesamt', freeAllowance: 'enthaltene HeadStart-ECAs', included: 'Enthalten', tbc: 'Noch offen', offCampus: 'Außerhalb des Campus', inviteOnly: 'Einladung / Auswahl', conflictTitle: 'Terminkonflikt', conflictBody: 'Diese Aktivität überschneidet sich mit einer bestehenden Auswahl.', replace: 'Konflikt ersetzen', keepCurrent: 'Aktuellen Plan behalten', back: 'Zurück', openPlanner: 'Aktivitäten wählen', share: 'Teilen', print: 'Drucken', download: 'PNG herunterladen',
   reset: 'Lokale Daten löschen', resetConfirm: 'Alle auf diesem Gerät gespeicherten Kinder und Aktivitäten löschen?', privacyTitle: 'Privat konzipiert', privacyBody: 'Namen und Auswahl bleiben in diesem Browser. Es wird nichts hochgeladen.', dataUpdated: 'Katalog-Snapshot', dataSource: 'Schulquelle', support: 'Danke sagen', noSelection: 'Noch keine Aktivitäten ausgewählt.', chooseActivities: 'Planung beginnen', perTerm: 'Gebühr für Term 1', quotaExplanation: 'Die ersten zwei passenden HeadStart-ECAs sind enthalten. Jede weitere kostet 5.000 THB.',
   unavailable: 'Zeitplan nicht verfügbar', location: 'Ort', teacher: 'Lehrkraft / Coach', capacity: 'Gruppengröße', clearFilters: 'Filter löschen', totalChildren: 'Kinder', language: 'Sprache', otherWorlds: 'Andere Welten', booster: 'Boosters', boosterHelp: 'Zugewiesene Lernförderung; zählt zu den zwei enthaltenen ECAs.', vapp: 'VAPP', vappHelp: 'Programm auf Einladung; nutzt das enthaltene Kontingent nicht.', aen: 'AEN', aenHelp: 'Zusätzliche schulische Förderung.', eal: 'EAL', ealHelp: 'Englisch als zusätzliche Sprache, von der Schule zugewiesen.', selectionSaved: 'Ihre Auswahl ist auf diesem Gerät gespeichert.',
+  catalogUpdateTitle: 'Die Schule hat den ECA-Katalog aktualisiert', catalogUpdateBody: 'Aktualisiert am {date}: {added} Aktivitäten hinzugefügt, {retired} nicht mehr aufgeführt und {changed} aktualisiert, darunter {schedules} Zeitplan- und {fees} Preisänderungen. Bitte prüfen Sie vor der Buchung Ihre Familienübersicht.', reviewSummary: 'Familienübersicht prüfen', understood: 'Verstanden', needsReview: 'Prüfung erforderlich', reviewChangesBody: 'Einige gespeicherte Aktivitäten wurden geändert oder sind im neuesten Katalog nicht mehr verfügbar.',
+  retiredActivity: 'Von der Schule nicht mehr aufgeführt', invalidActivitySource: 'Die aktuelle Schulzeile enthält einen Fehler', unknownActivity: 'Früher ausgewählte Aktivität', noLongerEligible: 'Für diese Klasse nicht mehr aufgeführt', activityUnavailable: 'Der aktuelle Zeitplan ist nicht verfügbar', scheduleChanged: 'Zeitplan geändert', feeChanged: 'Preis geändert', gradesChanged: 'Zulässige Klassen geändert', titleChanged: 'Aktivitätsname geändert', newConflict: 'Der neue Zeitplan verursacht einen Konflikt', removeFromPlan: 'Aus dem Plan entfernen', findReplacement: 'Ersatz suchen', markReviewed: 'Änderungen geprüft', changesReviewed: 'Die Katalogänderungen wurden als geprüft markiert.',
 };
 
 function themedDictionary(overrides: Partial<Dictionary>): Dictionary {
