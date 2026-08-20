@@ -6,7 +6,7 @@ import { activitiesConflict, isEligibleForChild } from './planner';
 
 export interface ReviewIssue {
   id: string;
-  type: 'retired' | 'unknown' | 'ineligible' | 'unavailable' | 'changed' | 'conflict';
+  type: 'restored' | 'retired' | 'unknown' | 'ineligible' | 'unavailable' | 'changed' | 'conflict';
   activityId: string | null;
   title: string | null;
   reason: TranslationKey;
@@ -22,7 +22,19 @@ function mergeChange(existing: CatalogChange | undefined, incoming: CatalogChang
     const previous = fields[field as keyof typeof fields] as CatalogFieldChange | undefined;
     fields[field as keyof typeof fields] = previous ? { from: previous.from, to: value!.to } : value;
   }
-  return { ...incoming, fields };
+  const type = existing.type === 'restored' || incoming.type === 'restored' ? 'restored' : incoming.type;
+  return { ...incoming, type, fields };
+}
+
+function changeDetails(change: CatalogChange): TranslationKey[] {
+  const details: TranslationKey[] = [];
+  if (change.fields.sessions) details.push('scheduleChanged');
+  if (change.fields.feeThb) details.push('feeChanged');
+  if (change.fields.grades) details.push('gradesChanged');
+  if (change.fields.kind || change.fields.quotaBased) details.push('programTypeChanged');
+  if (change.fields.title) details.push('titleChanged');
+  if (change.fields.selectable && change.type !== 'restored') details.push('activityUnavailable');
+  return details;
 }
 
 export function getMaterialChangesSince(catalog: CatalogSnapshot, revision: string): Map<string, CatalogChange> {
@@ -32,7 +44,7 @@ export function getMaterialChangesSince(catalog: CatalogSnapshot, revision: stri
   const changes = new Map<string, CatalogChange>();
   for (const set of sets) {
     for (const change of set.changes) {
-      if (change.type !== 'changed' || !Object.keys(change.fields).length) continue;
+      if ((change.type !== 'changed' && change.type !== 'restored') || !Object.keys(change.fields).length) continue;
       changes.set(change.key, mergeChange(changes.get(change.key), change));
     }
   }
@@ -78,7 +90,15 @@ export function buildReviewIssues(
       });
       continue;
     }
+    const change = changesById.get(activityId);
     if (!isEligibleForChild(activity, child)) {
+      if (change?.type === 'restored') {
+        issues.push({
+          id: `restored:${activityId}`, type: 'restored', activityId, title: activity.title, reason: 'restoredActivity',
+          details: [...changeDetails(change), 'noLongerEligible'], day: activity.sessions[0]?.day ?? null, removable: true,
+        });
+        continue;
+      }
       issues.push({
         id: `ineligible:${activityId}`, type: 'ineligible', activityId, title: activity.title, reason: 'noLongerEligible',
         details: [], day: activity.sessions[0]?.day ?? null, removable: true,
@@ -94,17 +114,12 @@ export function buildReviewIssues(
     }
 
     validSelections.push(activity);
-    const change = changesById.get(activityId);
     if (change) {
-      const details: TranslationKey[] = [];
-      if (change.fields.sessions) details.push('scheduleChanged');
-      if (change.fields.feeThb) details.push('feeChanged');
-      if (change.fields.grades) details.push('gradesChanged');
-      if (change.fields.title) details.push('titleChanged');
-      if (change.fields.selectable) details.push('activityUnavailable');
-      if (details.length) issues.push({
-        id: `changed:${activityId}`, type: 'changed', activityId, title: activity.title, reason: details[0],
-        details: details.slice(1), day: activity.sessions[0]?.day ?? null, removable: false,
+      const details = changeDetails(change);
+      if (details.length || change.type === 'restored') issues.push({
+        id: `${change.type}:${activityId}`, type: change.type === 'restored' ? 'restored' : 'changed', activityId, title: activity.title,
+        reason: change.type === 'restored' ? 'restoredActivity' : details[0],
+        details: change.type === 'restored' ? details : details.slice(1), day: activity.sessions[0]?.day ?? null, removable: false,
       });
     }
   }

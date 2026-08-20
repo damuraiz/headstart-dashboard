@@ -73,4 +73,37 @@ describe('catalogue review', () => {
     );
     expect(issues.some((issue) => issue.type === 'conflict')).toBe(false);
   });
+
+  it('keeps a restored VAPP choice and explains its changed programme type', () => {
+    const restored = makeActivity('restored', { kind: 'vapp', quotaBased: false });
+    const profile = { ...child, specialPrograms: ['vapp' as const], selectedActivityIds: ['restored'] };
+    const changes = new Map([['restored', {
+      key: 'restored', campus: 'chaofah' as const, title: 'restored', type: 'restored' as const,
+      fields: {
+        title: { from: 'Drama Club', to: 'Drama VAPP' },
+        kind: { from: 'headstart', to: 'vapp' },
+        quotaBased: { from: true, to: false },
+      },
+    }]]);
+    const issues = buildReviewIssues(profile, new Map([[restored.key, restored]]), new Map(), changes);
+    expect(getActiveSelections(profile, new Map([[restored.key, restored]]))).toEqual([restored]);
+    expect(issues).toEqual(expect.arrayContaining([
+      expect.objectContaining({ type: 'restored', reason: 'restoredActivity', details: expect.arrayContaining(['programTypeChanged']) }),
+    ]));
+  });
+
+  it('retains but excludes a restored VAPP choice when the child is not assigned VAPP', () => {
+    const restored = makeActivity('restored', { kind: 'vapp', quotaBased: false });
+    const profile = { ...child, selectedActivityIds: ['restored'] };
+    const changes = new Map([['restored', {
+      key: 'restored', campus: 'chaofah' as const, title: 'restored', type: 'restored' as const,
+      fields: { kind: { from: 'headstart', to: 'vapp' } },
+    }]]);
+    const activities = new Map([[restored.key, restored]]);
+    const issues = buildReviewIssues(profile, activities, new Map(), changes);
+    expect(getActiveSelections(profile, activities)).toEqual([]);
+    expect(issues[0]).toEqual(expect.objectContaining({ type: 'restored', removable: true }));
+    expect(issues[0].details).toContain('noLongerEligible');
+    expect(profile.selectedActivityIds).toEqual(['restored']);
+  });
 });

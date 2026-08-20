@@ -96,9 +96,26 @@ test('uses stable content revisions and reports additions, removals and material
   const changed = { ...first, feeThb: 5_000 };
   const diff = calculateCatalogDiff([first, second], [changed, { ...second, key: 'cherngtalay:C', campus: 'cherngtalay' }]);
   assert.equal(diff.summary.added, 1);
+  assert.equal(diff.summary.restored, 0);
   assert.equal(diff.summary.retired, 1);
   assert.equal(diff.summary.changed, 1);
   assert.equal(diff.summary.feeChanges, 1);
+});
+
+test('separates restored activities from genuinely new additions', () => {
+  const retiredActivity = {
+    key: 'chaofah:A', sourceRow: 2, campus: 'chaofah', title: 'Drama Club', kind: 'headstart', quotaBased: true,
+    feeThb: 0, sessions: [], grades: ['year-7'], selectable: false,
+  };
+  const restoredActivity = {
+    ...retiredActivity, sourceRow: 20, title: 'Drama VAPP', kind: 'vapp', quotaBased: false, selectable: true,
+  };
+  const diff = calculateCatalogDiff([], [restoredActivity], [{ activity: retiredActivity }]);
+  assert.equal(diff.summary.added, 0);
+  assert.equal(diff.summary.restored, 1);
+  assert.equal(diff.restored[0].previousTitle, 'Drama Club');
+  assert.deepEqual(diff.restored[0].fields.kind, { from: 'headstart', to: 'vapp' });
+  assert.deepEqual(diff.restored[0].fields.quotaBased, { from: true, to: false });
 });
 
 test('flags an override when the school has repaired the underlying field', () => {
@@ -140,12 +157,22 @@ test('committed snapshot contains both campuses, unique IDs and an anomaly repor
   assert.ok(snapshot.activities.some((activity) => activity.campus === 'cherngtalay'));
   assert.ok(snapshot.activities.every((activity) => !/for parents|parents only/i.test(`${activity.group} ${activity.title}`)));
   assert.ok(snapshot.activities.every((activity) => !isSpreadsheetError(activity.title)));
-  assert.equal(snapshot.activities.length, 576);
-  assert.equal(snapshot.retiredActivities.length, 15);
-  assert.equal(snapshot.changeSummary.added, 6);
-  assert.equal(snapshot.changeSummary.retired, 15);
+  assert.equal(snapshot.activities.length, 581);
+  assert.equal(snapshot.retiredActivities.length, 14);
+  assert.deepEqual(snapshot.changeSummary, {
+    added: 4, restored: 1, retired: 0, changed: 35, scheduleChanges: 1, feeChanges: 9, gradeChanges: 0,
+  });
   assert.equal(snapshot.activities.find((activity) => activity.key === 'chaofah:BA88DD81')?.selectable, true);
+  assert.equal(snapshot.activities.find((activity) => activity.key === 'chaofah:B418C6F5')?.kind, 'vapp');
+  assert.equal(snapshot.activities.find((activity) => activity.key === 'chaofah:1094666D')?.kind, 'vapp');
+  assert.equal(snapshot.activities.find((activity) => activity.key === 'chaofah:BEBD8D57')?.kind, 'paid-headstart');
+  assert.equal(snapshot.activities.find((activity) => activity.key === 'chaofah:951e86e7')?.feeThb, 0);
+  assert.deepEqual(snapshot.activities.find((activity) => activity.key === 'cherngtalay:63B9E471')?.sessions.map((session) => session.day), ['monday']);
+  assert.equal(snapshot.retiredActivities.some((entry) => entry.activity.key === 'chaofah:1094666D'), false);
+  assert.equal(snapshot.retiredActivities.some((entry) => entry.activity.key === 'chaofah:130673EB'), true);
   assert.equal(report.activityCount, snapshot.activities.length);
+  assert.equal(report.changes.restored.length, 1);
+  assert.equal(report.changes.restored[0].key, 'chaofah:1094666D');
   assert.equal(report.blockingErrorCount, 0);
   assert.ok(Array.isArray(report.warnings));
 });

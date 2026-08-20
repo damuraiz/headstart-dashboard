@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-19T06:59:51.179Z",
+  "generatedAt": "2026-08-20T04:00:46.110Z",
   "mode": "write",
-  "revision": "c39d3edfa599819b8851d164034f1b9e4a37644b83dbe91fd8de382cb8dc68d1",
-  "previousRevision": "32069a896e82d98ceb05e8751849e5adcead89cdbcf57758c7e5fe0dab240970",
+  "revision": "b8dcfa1a1bc44838dca6e58468cf61b010c42b96df0ff67f946935eb9334aaaa",
+  "previousRevision": "c39d3edfa599819b8851d164034f1b9e4a37644b83dbe91fd8de382cb8dc68d1",
   "hasChanges": true,
-  "activityCount": 576,
-  "retiredActivityCount": 15,
+  "activityCount": 581,
+  "retiredActivityCount": 14,
   "byCampus": {
-    "chaofah": 319,
+    "chaofah": 324,
     "cherngtalay": 257
   },
   "warningCount": 22,
@@ -39,32 +39,32 @@
     },
     {
       "key": "chaofah:B84F2E17",
-      "sourceRow": 208,
+      "sourceRow": 210,
       "issue": "Duplicate source row merged with row 96"
     },
     {
       "key": "chaofah:D84B1F67",
-      "sourceRow": 220,
+      "sourceRow": 222,
       "issue": "Duplicate source row merged with row 100"
     },
     {
       "key": "chaofah:C51B64F9",
-      "sourceRow": 221,
+      "sourceRow": 223,
       "issue": "Duplicate source row merged with row 101"
     },
     {
       "key": "chaofah:A46E8CD3",
-      "sourceRow": 222,
+      "sourceRow": 224,
       "issue": "Duplicate source row merged with row 102"
     },
     {
       "key": "chaofah:F8FFFDDD",
-      "sourceRow": 260,
+      "sourceRow": 262,
       "issue": "Could not determine eligible grades"
     },
     {
       "key": "chaofah:61BEA793",
-      "sourceRow": 286,
+      "sourceRow": 292,
       "issue": "Missing or invalid capacity"
     },
     {
@@ -127,843 +127,217 @@
   "blockingErrors": [],
   "changes": {
     "summary": {
-      "added": 6,
-      "retired": 15,
-      "changed": 111,
-      "scheduleChanges": 11,
-      "feeChanges": 10,
-      "gradeChanges": 8
+      "added": 4,
+      "restored": 1,
+      "retired": 0,
+      "changed": 35,
+      "scheduleChanges": 1,
+      "feeChanges": 9,
+      "gradeChanges": 0
     },
     "byCampus": {
       "chaofah": {
-        "added": 6,
-        "retired": 14,
-        "changed": 54
+        "added": 4,
+        "restored": 1,
+        "retired": 0,
+        "changed": 27
       },
       "cherngtalay": {
         "added": 0,
-        "retired": 1,
-        "changed": 57
+        "restored": 0,
+        "retired": 0,
+        "changed": 8
       }
     },
     "added": [
       {
-        "key": "chaofah:39CDF36C",
+        "key": "chaofah:B418C6F5",
         "campus": "chaofah",
-        "title": "Lego Club: Years 5 & 6"
+        "title": "Music VAPP_Advanced Music Ensemble: Years 7 to 13"
       },
       {
-        "key": "chaofah:FA7C3841",
+        "key": "chaofah:6E15B4DC",
         "campus": "chaofah",
-        "title": "Additional Support: Year 2"
+        "title": "Dance_Cheerleading: Years 3 & 4"
       },
       {
-        "key": "chaofah:6CF902A1",
+        "key": "chaofah:F72A8C39",
         "campus": "chaofah",
-        "title": "IT_BTEC Booster: Years 10 to 13"
+        "title": "Dance_Hip Hop: Years 1 & 2"
       },
       {
-        "key": "chaofah:AC603F75",
+        "key": "chaofah:BEBD8D57",
         "campus": "chaofah",
-        "title": "Sport_Level 2 BTEC Clinic Booster: Years 10 & 11"
-      },
-      {
-        "key": "chaofah:D4E29BC0",
-        "campus": "chaofah",
-        "title": "Sport_Level 3 BTEC Clinic: Years 12 & 13"
-      },
-      {
-        "key": "chaofah:D2F9B530",
-        "campus": "chaofah",
-        "title": "Basketball Academy_U14 & U16 Girls: Years 7 to 13"
+        "title": "LAMDA_Introductory: Years 1 & 2"
       }
     ],
-    "retired": [
+    "restored": [
       {
         "key": "chaofah:1094666D",
         "campus": "chaofah",
-        "title": "Drama Club: Years 7 to 13"
-      },
-      {
-        "key": "chaofah:9FD7794B",
-        "campus": "chaofah",
-        "title": "Presentation & Debate Club: Years 10 & 11"
-      },
-      {
-        "key": "chaofah:B48F01C7",
-        "campus": "chaofah",
-        "title": "International Award (DofE)_Bronze Club: Year 10"
-      },
-      {
-        "key": "chaofah:130673EB",
-        "campus": "chaofah",
-        "title": "PISAC_Volleyball: Years 7 to 9"
-      },
-      {
-        "key": "chaofah:82FBE407",
-        "campus": "chaofah",
-        "title": "Pickleball: Years 7 to 11"
-      },
-      {
-        "key": "chaofah:C46F81A2",
-        "campus": "chaofah",
-        "title": "Tag Rugby: Years 7 to 9"
-      },
-      {
-        "key": "chaofah:80C62705",
-        "campus": "chaofah",
-        "title": "PISAC_Volleyball: Years 10 to 13"
-      },
-      {
-        "key": "chaofah:F8C95D27",
-        "campus": "chaofah",
-        "title": "Psychology_AS Level Booster: Year 12"
-      },
-      {
-        "key": "chaofah:0054E1A7",
-        "campus": "chaofah",
-        "title": "French A Level Exam Support: Year 13"
-      },
-      {
-        "key": "chaofah:2BA81A59",
-        "campus": "chaofah",
-        "title": "French Foreign Language Booster : Years 7 to 9"
-      },
-      {
-        "key": "chaofah:BFDDC24C",
-        "campus": "chaofah",
-        "title": "Russian A level Exam Preparation: Years 10 to 13"
-      },
-      {
-        "key": "chaofah:8883A712",
-        "campus": "chaofah",
-        "title": "Russian GCSE Exam Preparation: Years 10 to 13"
-      },
-      {
-        "key": "chaofah:d50ae70e",
-        "campus": "chaofah",
-        "title": "Football _Fun Football: Years 2 & 3 - Group 1"
-      },
-      {
-        "key": "chaofah:e00c2eb9",
-        "campus": "chaofah",
-        "title": "Football _Fun Football: Years 2 & 3 - Group 2"
-      },
-      {
-        "key": "cherngtalay:4CF56AA4",
-        "campus": "cherngtalay",
-        "title": "The Strength Project_Years 7 to 13"
-      }
-    ],
-    "changed": [
-      {
-        "key": "chaofah:653F9C02",
-        "campus": "chaofah",
-        "title": "Thai Crafts and Games: Early Years & Reception - Group 1",
+        "title": "Drama VAPP Theatre Play: Years 7 to13",
+        "previousTitle": "Drama Club: Years 7 to 13",
         "fields": {
+          "title": {
+            "from": "Drama Club: Years 7 to 13",
+            "to": "Drama VAPP Theatre Play: Years 7 to13"
+          },
+          "section": {
+            "from": "HeadStart ECAs: Secondary Clubs",
+            "to": "(VAPPs) Very Able Pupil Programmes: Secondary *Invitation only"
+          },
+          "group": {
+            "from": "HeadStart ECAs for Secondary Pupils 2 sessions are offered FREE of charge, additional enrolments will have a Term fee of 5,000 THB for Term 1",
+            "to": "Extension Programmes for Secondary Pupils *Invitation only. These ECAs do not count toward the 2 Free HeadStart ECAs. Some programmes may be charged separately."
+          },
+          "kind": {
+            "from": "headstart",
+            "to": "vapp"
+          },
+          "quotaBased": {
+            "from": true,
+            "to": false
+          },
+          "teacher": {
+            "from": "Shauna Tunstall",
+            "to": "Shauna TunstallJoel Adams"
+          },
           "capacityMax": {
-            "from": 7,
-            "to": 12
-          }
-        }
-      },
-      {
-        "key": "chaofah:53FA3D22",
-        "campus": "chaofah",
-        "title": "Thai Crafts and Games: Early Years & Reception - Group 2",
-        "fields": {
-          "teacher": {
-            "from": "Thai Teacher 5, Rebecca Robielos",
-            "to": "Chanunthida Phuamorn (Kru Yana),"
+            "from": 24,
+            "to": 16
           },
-          "location": {
-            "from": "Reception Yellow",
-            "to": "Early Years Yellow"
-          }
-        }
-      },
-      {
-        "key": "chaofah:BD56BFE2",
-        "campus": "chaofah",
-        "title": "Story Club: Year 2",
-        "fields": {
-          "teacher": {
-            "from": "Ryan David",
-            "to": "Ryan David, Charmaine Edjan"
-          }
-        }
-      },
-      {
-        "key": "chaofah:E9F9BFF6",
-        "campus": "chaofah",
-        "title": "Primary Choir: Years 3 to 6",
-        "fields": {
-          "teacher": {
-            "from": "Tunchanok Jindanon (Nok),",
-            "to": "Tunchanok Jindanon (Nok)Philip Tana"
-          }
-        }
-      },
-      {
-        "key": "chaofah:F2A2F894",
-        "campus": "chaofah",
-        "title": "Thai Crafts and Games: Years 1 to 3",
-        "fields": {
-          "teacher": {
-            "from": "Orawan Thaiaerd (Kru Lookpla)",
-            "to": "Orawan Thaiaerd (Kru Lookpla)Cynthia Lo"
-          }
-        }
-      },
-      {
-        "key": "chaofah:d432265c",
-        "campus": "chaofah",
-        "title": "Badminton: Years 5 to 13",
-        "fields": {
-          "sessions": {
-            "from": [
-              {
-                "day": "monday",
-                "start": "15:30",
-                "end": "16:10",
-                "startMinutes": 930,
-                "endMinutes": 970
-              }
-            ],
-            "to": [
-              {
-                "day": "monday",
-                "start": "15:30",
-                "end": "16:20",
-                "startMinutes": 930,
-                "endMinutes": 980
-              }
-            ]
-          }
-        }
-      },
-      {
-        "key": "chaofah:27F3DF75",
-        "campus": "chaofah",
-        "title": "CAPA Create: Years 7 to 13",
-        "fields": {
-          "location": {
-            "from": null,
-            "to": "Art 2"
-          }
-        }
-      },
-      {
-        "key": "chaofah:BE331331",
-        "campus": "chaofah",
-        "title": "MC, Debating and Forums: Years 7 to 10",
-        "fields": {
-          "location": {
-            "from": null,
-            "to": "Secondary Thai 3"
-          }
-        }
-      },
-      {
-        "key": "chaofah:E6A13D29",
-        "campus": "chaofah",
-        "title": "International Award (DofE)_Silver Club: Year 12",
-        "fields": {
-          "teacher": {
-            "from": null,
-            "to": "Daniella Delaney"
-          },
-          "location": {
-            "from": null,
-            "to": "Languages 7"
-          }
-        }
-      },
-      {
-        "key": "chaofah:C80D14E7",
-        "campus": "chaofah",
-        "title": "Mindful Colouring and Creative Wellbeing: Years 7 to 13",
-        "fields": {
-          "sessions": {
-            "from": [
-              {
-                "day": "thursday",
-                "start": "15:10",
-                "end": "16:00",
-                "startMinutes": 910,
-                "endMinutes": 960
-              }
-            ],
-            "to": [
-              {
-                "day": "thursday",
-                "start": "15:30",
-                "end": "16:20",
-                "startMinutes": 930,
-                "endMinutes": 980
-              }
-            ]
-          }
-        }
-      },
-      {
-        "key": "chaofah:1D801211",
-        "campus": "chaofah",
-        "title": "Guitar and Ukulele Club: Years 7 to 9",
-        "fields": {
-          "teacher": {
-            "from": "Thomas Hanwith",
-            "to": "Thomas Hanby"
-          }
-        }
-      },
-      {
-        "key": "chaofah:BA88DD81",
-        "campus": "chaofah",
-        "title": "Enterprise Club: Years 10 to 13",
-        "fields": {
-          "teacher": {
-            "from": null,
-            "to": "Samuel Kasim"
-          },
-          "location": {
-            "from": null,
-            "to": "Business 1"
-          },
-          "sessions": {
-            "from": [],
-            "to": [
-              {
-                "day": "monday",
-                "start": "15:10",
-                "end": "16:00",
-                "startMinutes": 910,
-                "endMinutes": 960
-              }
-            ]
+          "invitationOnly": {
+            "from": false,
+            "to": true
           },
           "selectable": {
             "from": false,
             "to": true
-          },
-          "dataNote": {
-            "from": "Day and location are missing in the school source.",
-            "to": null
           }
         }
-      },
+      }
+    ],
+    "retired": [],
+    "changed": [
       {
-        "key": "chaofah:24B07AE6",
+        "key": "chaofah:9DAACD47",
         "campus": "chaofah",
-        "title": "Psychology_A Level Booster: Year 13",
-        "fields": {
-          "capacityMin": {
-            "from": 5,
-            "to": 2
-          }
-        }
-      },
-      {
-        "key": "chaofah:2B9A74D6",
-        "campus": "chaofah",
-        "title": "Global Perspectives_IGCSE Booster: Year 10",
-        "fields": {
-          "capacityMin": {
-            "from": 5,
-            "to": 2
-          }
-        }
-      },
-      {
-        "key": "chaofah:E8A4D63C",
-        "campus": "chaofah",
-        "title": "ICT IGCSE Booster: Years 10 & 11",
-        "fields": {
-          "capacityMin": {
-            "from": 5,
-            "to": 2
-          }
-        }
-      },
-      {
-        "key": "chaofah:15CF8B70",
-        "campus": "chaofah",
-        "title": "Computer Science IGCSE Booster: Years 10 & 11",
-        "fields": {
-          "capacityMin": {
-            "from": 5,
-            "to": 2
-          }
-        }
-      },
-      {
-        "key": "chaofah:A2E76D5F",
-        "campus": "chaofah",
-        "title": "Computer Science A Level Booster: Years 12 & 13",
-        "fields": {
-          "capacityMin": {
-            "from": 5,
-            "to": 2
-          }
-        }
-      },
-      {
-        "key": "chaofah:DB40C19A",
-        "campus": "chaofah",
-        "title": "Business Studies IGCSE Booster: Years 10 & 11",
-        "fields": {
-          "capacityMin": {
-            "from": 5,
-            "to": 2
-          }
-        }
-      },
-      {
-        "key": "chaofah:68F2A7E3",
-        "campus": "chaofah",
-        "title": "Business AS & AL Level Booster: Years 12 & 13",
+        "title": "Science Club: Year 2",
         "fields": {
           "teacher": {
-            "from": "Laila Hussein",
-            "to": "Laila Husain"
-          },
-          "capacityMin": {
-            "from": 5,
-            "to": 2
+            "from": "Chloe Jackson, Cynthia Lo",
+            "to": "Lily Shum, Cynthia Lo"
           }
         }
       },
       {
-        "key": "chaofah:91B5D84C",
+        "key": "chaofah:A3945D5C",
         "campus": "chaofah",
-        "title": "Economics IGCSE Booster: Years 10 & 11",
-        "fields": {
-          "capacityMin": {
-            "from": 5,
-            "to": 2
-          }
-        }
-      },
-      {
-        "key": "chaofah:2CE7F160",
-        "campus": "chaofah",
-        "title": "Economics A Level Booster: Years 12 & 13",
-        "fields": {
-          "capacityMin": {
-            "from": 5,
-            "to": 2
-          }
-        }
-      },
-      {
-        "key": "chaofah:8B4E1CD6",
-        "campus": "chaofah",
-        "title": "PE_IGCSE Booster: Years 10 & 11",
-        "fields": {
-          "title": {
-            "from": "PE_IGCSE Booster: Years 10 & 11_Monday",
-            "to": "PE_IGCSE Booster: Years 10 & 11"
-          },
-          "location": {
-            "from": "Economics",
-            "to": "Humanities 1"
-          }
-        }
-      },
-      {
-        "key": "chaofah:3B3C3C9E",
-        "campus": "chaofah",
-        "title": "Music_GCSE Booster: Years 10 & 11",
+        "title": "Science Club: Year 4",
         "fields": {
           "teacher": {
-            "from": "Thomas Hanwith",
-            "to": "Thomas Hanby"
-          }
-        }
-      },
-      {
-        "key": "chaofah:6B595349",
-        "campus": "chaofah",
-        "title": "Art_Exam_A Level Booster: Years 12 to 13",
-        "fields": {
-          "sessions": {
-            "from": [
-              {
-                "day": "thursday",
-                "start": "16:30",
-                "end": "18:00",
-                "startMinutes": 990,
-                "endMinutes": 1080
-              }
-            ],
-            "to": [
-              {
-                "day": "thursday",
-                "start": "15:30",
-                "end": "16:20",
-                "startMinutes": 930,
-                "endMinutes": 980
-              }
-            ]
-          }
-        }
-      },
-      {
-        "key": "chaofah:328E2311",
-        "campus": "chaofah",
-        "title": "Art_Exam_GCSE Booster: Years 10 & 11_Session 1",
-        "fields": {
-          "title": {
-            "from": "Art_Exam_GCSE Booster: Years 10 to 11_Session 1",
-            "to": "Art_Exam_GCSE Booster: Years 10 & 11_Session 1"
-          }
-        }
-      },
-      {
-        "key": "chaofah:CB137D3D",
-        "campus": "chaofah",
-        "title": "Art_Exam_GCSE Booster: Years 10 & 11_Session 2",
-        "fields": {
-          "title": {
-            "from": "Art_Exam_GCSE Booster: Years 10 to 11_Session 2",
-            "to": "Art_Exam_GCSE Booster: Years 10 & 11_Session 2"
-          }
-        }
-      },
-      {
-        "key": "chaofah:519D6995",
-        "campus": "chaofah",
-        "title": "Design & Technology_GCSE_Exam_Booster: Years 10 & 11",
-        "fields": {
-          "title": {
-            "from": "Design & Technology_GCSE_Exam_Booster: Years 10 to 11",
-            "to": "Design & Technology_GCSE_Exam_Booster: Years 10 & 11"
-          }
-        }
-      },
-      {
-        "key": "chaofah:599A30AE",
-        "campus": "chaofah",
-        "title": "EAP / IELTS : Years 11 to 13_Session 2",
-        "fields": {
-          "location": {
-            "from": "Languages 6",
-            "to": "Languages 4"
-          }
-        }
-      },
-      {
-        "key": "chaofah:2E260935",
-        "campus": "chaofah",
-        "title": "Music VAPP_Production Band: Years 7 to 13",
-        "fields": {
-          "teacher": {
-            "from": "Thomas HanwithArthur Higgins",
-            "to": "Thomas Hanby, Arthur Higgins"
-          }
-        }
-      },
-      {
-        "key": "chaofah:4E2A7D15",
-        "campus": "chaofah",
-        "title": "Cross Faculty VAPP_Model United Nations: Years 9 to 13",
-        "fields": {
-          "teacher": {
-            "from": ",",
-            "to": "Neil Roscoe, William Mayne"
-          },
-          "location": {
-            "from": null,
-            "to": "Secondary Thai 1"
-          },
-          "sessions": {
-            "from": [
-              {
-                "day": "tuesday",
-                "start": "15:30",
-                "end": "17:20",
-                "startMinutes": 930,
-                "endMinutes": 1040
-              }
-            ],
-            "to": [
-              {
-                "day": "monday",
-                "start": "15:30",
-                "end": "17:20",
-                "startMinutes": 930,
-                "endMinutes": 1040
-              }
-            ]
-          }
-        }
-      },
-      {
-        "key": "chaofah:D1B8C960",
-        "campus": "chaofah",
-        "title": "CAPA Senior: Years 7 to 13",
-        "fields": {
-          "feeThb": {
-            "from": 10000,
-            "to": 14000
-          },
-          "location": {
-            "from": "Dance & Drama",
-            "to": "Secondary Hall"
-          }
-        }
-      },
-      {
-        "key": "chaofah:B6612A37",
-        "campus": "chaofah",
-        "title": "Drawing Club: Reception",
-        "fields": {
-          "location": {
-            "from": null,
-            "to": "Reception Yellow"
+            "from": "Lily Shum, John Ardon",
+            "to": "Chloe Jackson, John Ardon"
           }
         }
       },
       {
         "key": "chaofah:951e86e7",
         "campus": "chaofah",
-        "title": "Catch and Recieve Games: Years Year 3 & 4",
+        "title": "Catch and Receive Games: Years Year 3 & 4",
         "fields": {
           "title": {
-            "from": "Basketball_Mini Basketball: Years 1 to 3",
-            "to": "Catch and Recieve Games: Years Year 3 & 4"
+            "from": "Catch and Recieve Games: Years Year 3 & 4",
+            "to": "Catch and Receive Games: Years Year 3 & 4"
           },
-          "grades": {
-            "from": [
-              "year-1",
-              "year-2",
-              "year-3"
-            ],
-            "to": [
-              "year-3",
-              "year-4"
-            ]
-          },
-          "sessions": {
-            "from": [
-              {
-                "day": "thursday",
-                "start": "15:30",
-                "end": "16:10",
-                "startMinutes": 930,
-                "endMinutes": 970
-              }
-            ],
-            "to": [
-              {
-                "day": "thursday",
-                "start": "15:30",
-                "end": "16:20",
-                "startMinutes": 930,
-                "endMinutes": 980
-              }
-            ]
-          }
-        }
-      },
-      {
-        "key": "chaofah:F2E14C63",
-        "campus": "chaofah",
-        "title": "Basketball Panthers Pathway_U11 & U13: Years 5 to 8 - Invite only",
-        "fields": {
-          "sessions": {
-            "from": [
-              {
-                "day": "friday",
-                "start": "15:30",
-                "end": "16:20",
-                "startMinutes": 930,
-                "endMinutes": 980
-              }
-            ],
-            "to": [
-              {
-                "day": "friday",
-                "start": "15:10",
-                "end": "16:00",
-                "startMinutes": 910,
-                "endMinutes": 960
-              }
-            ]
-          }
-        }
-      },
-      {
-        "key": "chaofah:c49d0c3d",
-        "campus": "chaofah",
-        "title": "Football _Fun Football: Years 1 to 3 - Group 1",
-        "fields": {
-          "title": {
-            "from": "Football _Fun Football: Year 1 - Group 1",
-            "to": "Football _Fun Football: Years 1 to 3 - Group 1"
-          },
-          "teacher": {
-            "from": "Madison Hooper, Ayce Rico",
-            "to": "Madison Hooper, Matthew Campbell, Pongsak Boripun (Nueng), Ayce Rico"
-          },
-          "capacityMax": {
-            "from": 10,
-            "to": 28
-          },
-          "grades": {
-            "from": [
-              "year-1"
-            ],
-            "to": [
-              "year-1",
-              "year-2",
-              "year-3"
-            ]
-          }
-        }
-      },
-      {
-        "key": "chaofah:019a327c",
-        "campus": "chaofah",
-        "title": "Football _Fun Football: Years 1 to 3 - Group 2",
-        "fields": {
-          "title": {
-            "from": "Football _Fun Football: Year 1 - Group 2",
-            "to": "Football _Fun Football: Years 1 to 3 - Group 2"
-          },
-          "teacher": {
-            "from": "Madison Hooper, Philip Tana",
-            "to": "Madison Hooper, David Francis, Pongsak Boripun (Nueng), Philip Tana"
-          },
-          "grades": {
-            "from": [
-              "year-1"
-            ],
-            "to": [
-              "year-1",
-              "year-2",
-              "year-3"
-            ]
-          }
-        }
-      },
-      {
-        "key": "chaofah:5C0D7AB9",
-        "campus": "chaofah",
-        "title": "Football Panthers Pathway_U7 Boys: Year 2 - Invite only",
-        "fields": {
-          "title": {
-            "from": "Football Panthers Pathway_U7 Boys: Years 1 to 3 - Invite only",
-            "to": "Football Panthers Pathway_U7 Boys: Year 2 - Invite only"
-          },
-          "grades": {
-            "from": [
-              "year-1",
-              "year-2",
-              "year-3"
-            ],
-            "to": [
-              "year-2"
-            ]
-          }
-        }
-      },
-      {
-        "key": "chaofah:a8eeb313",
-        "campus": "chaofah",
-        "title": "Swim_Aqua Tots: Early Years & Reception",
-        "fields": {
-          "teacher": {
-            "from": "Ruthi, Marilou Arrojado",
-            "to": "Ruth Wanjiru Iryngu, Marilou Arrojado"
-          }
-        }
-      },
-      {
-        "key": "chaofah:EC21D5AF",
-        "campus": "chaofah",
-        "title": "Swim_Beginner Swim: Years 1 to 6 - Group 1",
-        "fields": {
-          "teacher": {
-            "from": "Samantha Stanley (Sammy), Artit Ban-ar-wang (Nut)",
-            "to": "Samantha Stanley (Sammy), Artit Ban-ar-wang (Nut), Kimberley Quince,"
-          }
-        }
-      },
-      {
-        "key": "chaofah:17A84C30",
-        "campus": "chaofah",
-        "title": "Swim_Beginner Swim: Years 1 to 6 - Group 2",
-        "fields": {
-          "teacher": {
-            "from": "Somtavin Chuchuay (Pui)",
-            "to": "Somtavin Chuchuay (Pui), Cynthia Lo"
-          }
-        }
-      },
-      {
-        "key": "chaofah:BD6F0AE7",
-        "campus": "chaofah",
-        "title": "Swim_Saturday Swim Club: Preschool",
-        "fields": {
           "feeThb": {
-            "from": 4100,
-            "to": 3300
+            "from": 5900,
+            "to": 0
+          },
+          "teacher": {
+            "from": "Yanisa Pongsiririt (Earn), Kimberley Quince",
+            "to": "Yanisa Pongsiririt (Earn),"
+          },
+          "location": {
+            "from": "Sports Hall - A",
+            "to": "Outdoor Basketball Court"
           }
         }
       },
       {
-        "key": "chaofah:4C93F528",
+        "key": "chaofah:4A14FC7F",
         "campus": "chaofah",
-        "title": "Swim_Saturday Swim Club: Early Years",
-        "fields": {
-          "feeThb": {
-            "from": 4100,
-            "to": 3300
-          }
-        }
-      },
-      {
-        "key": "chaofah:E054A1DC",
-        "campus": "chaofah",
-        "title": "Swim_Saturday Swim Club: Reception",
-        "fields": {
-          "feeThb": {
-            "from": 4100,
-            "to": 3300
-          }
-        }
-      },
-      {
-        "key": "chaofah:1A7E6B43",
-        "campus": "chaofah",
-        "title": "Swim_Saturday Swim Club: Years 1 to 4",
-        "fields": {
-          "feeThb": {
-            "from": 4100,
-            "to": 3300
-          }
-        }
-      },
-      {
-        "key": "chaofah:C7E04A9B",
-        "campus": "chaofah",
-        "title": "Dance_Cheerleading: Years 1 & 2",
+        "title": "Dance_Gymnastics: Early Years",
         "fields": {
           "teacher": {
-            "from": "Amina Sanden,",
-            "to": "Amina Sanden, Remegio Eduarte"
+            "from": "Teerapan Tuantin,",
+            "to": "Teerapan Tuantin, Rungnapha Detpakdee (Ple)"
           }
         }
       },
       {
-        "key": "chaofah:E96F76EE",
+        "key": "chaofah:5D2C71E8",
         "campus": "chaofah",
-        "title": "Dance_Jazz: Years 1 & 2",
+        "title": "Dance_Pink Ballet: Reception",
         "fields": {
           "teacher": {
             "from": "Claire Hackston,",
-            "to": "Claire Hackston, Deborah Langcao"
+            "to": "Claire Hackston, Pornpan Leelapan (Fon)"
+          }
+        }
+      },
+      {
+        "key": "chaofah:613AE1FC",
+        "campus": "chaofah",
+        "title": "Dance_Gymnastics: Reception",
+        "fields": {
+          "teacher": {
+            "from": "Teerapan Tuantin,",
+            "to": "Teerapan Tuantin, Napasorn Faipechr (Nan)"
+          }
+        }
+      },
+      {
+        "key": "chaofah:265345AE",
+        "campus": "chaofah",
+        "title": "Dance_White Ballet: Early Years",
+        "fields": {
+          "teacher": {
+            "from": "Claire Hackston,",
+            "to": "Claire Hackston, Jantarat Janta (Oi)"
+          }
+        }
+      },
+      {
+        "key": "chaofah:8FA9674D",
+        "campus": "chaofah",
+        "title": "Dance_Tiny Tots Dance & Play: Preschool (30 minutes)",
+        "fields": {
+          "teacher": {
+            "from": "Claire Hackston,",
+            "to": "Claire Hackston, Suphakchaya Sukkittiyo (Jib)"
+          }
+        }
+      },
+      {
+        "key": "chaofah:1E5DD97F",
+        "campus": "chaofah",
+        "title": "Dance_Hip Hop: Early Years & Reception",
+        "fields": {
+          "teacher": {
+            "from": "Teerapan Tuantin,",
+            "to": "Teerapan Tuantin, Rungnapha Detpakdee (Ple)"
+          }
+        }
+      },
+      {
+        "key": "chaofah:CB2A051A",
+        "campus": "chaofah",
+        "title": "Dance_Hip Hop: Years 3 & 4",
+        "fields": {
+          "teacher": {
+            "from": "Teerapan Tuantin,",
+            "to": "Teerapan Tuantin"
           }
         }
       },
@@ -972,42 +346,42 @@
         "campus": "chaofah",
         "title": "LAMDA_Acting (Grades 1-5): Years 7 to 13",
         "fields": {
-          "location": {
-            "from": "Maths 3",
-            "to": "Maths 1"
+          "teacher": {
+            "from": "Joel Adams,",
+            "to": "Joel Adams"
           }
         }
       },
       {
-        "key": "chaofah:C8641F0B",
+        "key": "chaofah:21FD68C5",
         "campus": "chaofah",
-        "title": "LAMDA_Acting (Advanced Grades 6-8): Years 7 to 13",
+        "title": "LAMDA_Performing: Years 3 to 6 - Group 1",
         "fields": {
-          "location": {
-            "from": "Maths 3",
-            "to": "Secondary Hall"
+          "teacher": {
+            "from": "Joel Adams,",
+            "to": "Joel Adams"
           }
         }
       },
       {
-        "key": "chaofah:61BEA793",
+        "key": "chaofah:A48B3E70",
         "campus": "chaofah",
-        "title": "LAMDA_Devising Drama: Years 5 to 9",
+        "title": "Hobby Crafts and Jewelry Making: Years 4 to 7",
         "fields": {
-          "location": {
-            "from": "Music 2",
-            "to": "Music 3"
+          "capacityMin": {
+            "from": 5,
+            "to": 4
           }
         }
       },
       {
-        "key": "chaofah:BE2A2822",
+        "key": "chaofah:7A03DE59",
         "campus": "chaofah",
-        "title": "LAMDA_Public Speaking Advanced: Years 7 to 13",
+        "title": "Crochet Club: Years 4 to 8",
         "fields": {
-          "location": {
-            "from": "Music 2",
-            "to": "Music 3"
+          "teacher": {
+            "from": "Rebecca RobielosAyce Rico",
+            "to": "Rebecca Robielos, Ayce Rico"
           }
         }
       },
@@ -1017,8 +391,23 @@
         "title": "Robotics_Years 1 to 3",
         "fields": {
           "teacher": {
-            "from": "Wilson Mayola",
-            "to": "Wilson MayolaRoy Quemado"
+            "from": "Wilson MayolaRoy Quemado",
+            "to": "Wilson Mayola, Roy Quemado"
+          },
+          "capacityMin": {
+            "from": 5,
+            "to": 4
+          }
+        }
+      },
+      {
+        "key": "chaofah:63F7C4BE",
+        "campus": "chaofah",
+        "title": "Robotics_Years 7 to 11",
+        "fields": {
+          "capacityMin": {
+            "from": 5,
+            "to": 4
           }
         }
       },
@@ -1027,234 +416,143 @@
         "campus": "chaofah",
         "title": "Robotics_Reception",
         "fields": {
-          "teacher": {
-            "from": "Wilson Mayola, Sharon Lanticse",
-            "to": "Wilson Mayola,"
-          }
-        }
-      },
-      {
-        "key": "chaofah:0A7C6E14",
-        "campus": "chaofah",
-        "title": "Tennis_Years 1 to 6 - Monday",
-        "fields": {
-          "teacher": {
-            "from": "Dome Tennis Coach",
-            "to": "Dome Tennis CoachShea Sagpaey"
-          }
-        }
-      },
-      {
-        "key": "chaofah:D65BC703",
-        "campus": "chaofah",
-        "title": "Tennis_Reception - Wednesday",
-        "fields": {
-          "teacher": {
-            "from": "Dome Tennis Coach",
-            "to": "Dome Tennis CoachMarilou Arrojado"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:ED4938BB",
-        "campus": "cherngtalay",
-        "title": "Thai First Language: Early Years",
-        "fields": {
-          "teacher": {
-            "from": "Pornsuda Rattanasen (Kru Gen)",
-            "to": "Pornsuda Rattanasen (Kru Gen)Yna Felicio"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:48C76B27",
-        "campus": "cherngtalay",
-        "title": "Thai Language for All: Reception",
-        "fields": {
-          "teacher": {
-            "from": "Pornsuda Rattanasen (Kru Gen)",
-            "to": "Pornsuda Rattanasen (Kru Gen)Jeddah Dollolasa"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:30E1B214",
-        "campus": "cherngtalay",
-        "title": "Thai Language for All: Early Years",
-        "fields": {
-          "teacher": {
-            "from": "Jeerawan Thumpa (Kru Amy)",
-            "to": "Jeerawan Thumpa (Kru Amy)Elena Felicio"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:C913847C",
-        "campus": "cherngtalay",
-        "title": "Thai First Language: Reception",
-        "fields": {
-          "teacher": {
-            "from": "Suriyaporn Thipmongkol (Kru Tee)",
-            "to": "Suriyaporn Thipmongkol (Kru Tee)Ghea Cataluna"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:D8FEB8E5",
-        "campus": "cherngtalay",
-        "title": "Thai Crafts and Games: Early Years & Reception",
-        "fields": {
-          "teacher": {
-            "from": "Suriyaporn Thipmongkol (Kru Tee)",
-            "to": "Suriyaporn Thipmongkol (Kru Tee)Myka Sabuya"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:B95651ED",
-        "campus": "cherngtalay",
-        "title": "Maths Games: Years 1 & 2",
-        "fields": {
-          "teacher": {
-            "from": "Mark Blacklee, Rose Debil",
-            "to": "Mark Blacklee, Eleser Marx Tamayo"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:2E463F8C",
-        "campus": "cherngtalay",
-        "title": "Mini CAPA: Years 1 to 4",
-        "fields": {
-          "teacher": {
-            "from": "Aprilyn Nicolas, Ghea Cataluna",
-            "to": "Aprilyn Nicolas, Mildred Lumagsao"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:4A0A765B",
-        "campus": "cherngtalay",
-        "title": "Art Club: Years 3 & 4 - Group 1",
-        "fields": {
-          "teacher": {
-            "from": "Jo Costello, Mildred Lumagsao",
-            "to": "Jo Costello, Gil Bryan Calamba"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:8851DBF3",
-        "campus": "cherngtalay",
-        "title": "Making Sustainable Products: Years 5 to 9",
-        "fields": {
-          "teacher": {
-            "from": "Wilson Mayola",
-            "to": "Wilson MayolaJunley Dula"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:CF969F8F",
-        "campus": "cherngtalay",
-        "title": "Around the World Club: Years 1 & 2",
-        "fields": {
-          "teacher": {
-            "from": "Tatiana Lindars, Ghea Cataluna",
-            "to": "Tatiana Lindars, Rose Debil"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:5F0EA1CB",
-        "campus": "cherngtalay",
-        "title": "PISAC_Running Club: Years 4 to 9",
-        "fields": {
-          "location": {
-            "from": null,
-            "to": "Grass Area"
+          "capacityMin": {
+            "from": 5,
+            "to": 3
           },
-          "dataNote": {
-            "from": "Location is missing in the school source.",
-            "to": null
+          "capacityMax": {
+            "from": 8,
+            "to": 7
           }
         }
       },
       {
-        "key": "cherngtalay:6B12E8B8",
-        "campus": "cherngtalay",
-        "title": "Badminton: Years 4 to 6",
+        "key": "chaofah:347EC805",
+        "campus": "chaofah",
+        "title": "Robotics_Years 4 to 6",
+        "fields": {
+          "capacityMin": {
+            "from": 5,
+            "to": 4
+          }
+        }
+      },
+      {
+        "key": "chaofah:8B50AFD2",
+        "campus": "chaofah",
+        "title": "Robotics_Years 10 to 13",
+        "fields": {
+          "capacityMin": {
+            "from": 5,
+            "to": 4
+          }
+        }
+      },
+      {
+        "key": "chaofah:D0C97AF1",
+        "campus": "chaofah",
+        "title": "Warhammer Club：Years 4 to 9",
+        "fields": {
+          "capacityMin": {
+            "from": 2,
+            "to": 4
+          },
+          "capacityMax": {
+            "from": 4,
+            "to": 6
+          }
+        }
+      },
+      {
+        "key": "chaofah:C7A1625B",
+        "campus": "chaofah",
+        "title": "MMA_Brazilian Jiu Jitsu: Reception",
+        "fields": {
+          "teacher": {
+            "from": "Coach Mo",
+            "to": "Coach MoPornpan Leelapan (Fon)"
+          },
+          "capacityMin": {
+            "from": 5,
+            "to": 4
+          }
+        }
+      },
+      {
+        "key": "chaofah:AC15B672",
+        "campus": "chaofah",
+        "title": "Dynamic Kidz_Reception",
         "fields": {
           "title": {
-            "from": "Badminton: Years 5 to 9",
-            "to": "Badminton: Years 4 to 6"
+            "from": "Dynamic Kids_Reception",
+            "to": "Dynamic Kidz_Reception"
           },
-          "grades": {
-            "from": [
-              "year-5",
-              "year-6",
-              "year-7",
-              "year-8",
-              "year-9"
-            ],
-            "to": [
-              "year-4",
-              "year-5",
-              "year-6"
-            ]
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:31A7CE45",
-        "campus": "cherngtalay",
-        "title": "Phonics Fun: Years 1 & 2 - Group 1",
-        "fields": {
           "teacher": {
-            "from": "Emma Gibb",
-            "to": "Kate Gillespie, Rose Debil"
+            "from": "Tayla Kennedy",
+            "to": "Tayla KennedyNapasorn Faipechr (Nan)"
+          },
+          "capacityMin": {
+            "from": 1,
+            "to": 4
           }
         }
       },
       {
-        "key": "cherngtalay:D6E96CA0",
-        "campus": "cherngtalay",
-        "title": "Swimming Booster: Years 1 to 6 - Group 1",
-        "fields": {
-          "teacher": {
-            "from": "Ella Ackerman, Yanisa Sukmai (Amp), Eldon Lisondra",
-            "to": "Ella Ackerman, Yanisa Sukmai (Amp),"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:8D4F1972",
-        "campus": "cherngtalay",
-        "title": "Phonics Fun: Years 1 & 2 - Group 2",
-        "fields": {
-          "teacher": {
-            "from": "Emma Gibb",
-            "to": "Emma Gibb, Rose Debil"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:5C1F48AD",
-        "campus": "cherngtalay",
-        "title": "EAL: Year 3",
+        "key": "chaofah:D76F49E1",
+        "campus": "chaofah",
+        "title": "Dynamic Kidz_Years 3 to 6",
         "fields": {
           "title": {
-            "from": "EAL: Years 3 & 4",
-            "to": "EAL: Year 3"
+            "from": "Dynamic Kids_Years 3 to 6",
+            "to": "Dynamic Kidz_Years 3 to 6"
           },
-          "grades": {
-            "from": [
-              "year-3",
-              "year-4"
-            ],
-            "to": [
-              "year-3"
-            ]
+          "capacityMax": {
+            "from": 18,
+            "to": 16
+          }
+        }
+      },
+      {
+        "key": "chaofah:E97A4C65",
+        "campus": "chaofah",
+        "title": "Go Karting Experience : Years 3 to 13 - Group 1",
+        "fields": {
+          "feeThb": {
+            "from": 13700,
+            "to": 12600
+          }
+        }
+      },
+      {
+        "key": "chaofah:2D9A4EC5",
+        "campus": "chaofah",
+        "title": "Go Karting Advanced Rider: Years 3 to 13 - Group 1",
+        "fields": {
+          "feeThb": {
+            "from": 24700,
+            "to": 23600
+          }
+        }
+      },
+      {
+        "key": "chaofah:7C1E4A9D",
+        "campus": "chaofah",
+        "title": "Go Karting Experience : Years 3 to 13 - Group 2",
+        "fields": {
+          "feeThb": {
+            "from": 13700,
+            "to": 12600
+          }
+        }
+      },
+      {
+        "key": "chaofah:F2B85C31",
+        "campus": "chaofah",
+        "title": "Go Karting Advanced Rider: Years 3 to 13 - Group 2",
+        "fields": {
+          "feeThb": {
+            "from": 24700,
+            "to": 23600
           }
         }
       },
@@ -1264,24 +562,11 @@
         "title": "EAL: Year 6",
         "fields": {
           "teacher": {
-            "from": "Rey-an Lloyd Bustillo",
-            "to": "Jerick Superioridad"
-          },
-          "location": {
-            "from": "Primary Computing",
-            "to": "Primary EAL"
+            "from": "Jerick Superioridad",
+            "to": "Eldon Lisondra"
           },
           "sessions": {
             "from": [
-              {
-                "day": "monday",
-                "start": "15:30",
-                "end": "16:20",
-                "startMinutes": 930,
-                "endMinutes": 980
-              }
-            ],
-            "to": [
               {
                 "day": "wednesday",
                 "start": "15:30",
@@ -1289,318 +574,38 @@
                 "startMinutes": 930,
                 "endMinutes": 980
               }
-            ]
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:C1B5B8D7",
-        "campus": "cherngtalay",
-        "title": "HeadStart Dance Company: Years 3 to 6 - Session 1",
-        "fields": {
-          "feeThb": {
-            "from": 7500,
-            "to": 15000
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:BC4B5D88",
-        "campus": "cherngtalay",
-        "title": "English VAPP_World Scholars Cup: Years 7 to 9",
-        "fields": {
-          "sessions": {
-            "from": [
+            ],
+            "to": [
               {
-                "day": "tuesday",
+                "day": "monday",
                 "start": "15:30",
                 "end": "16:20",
                 "startMinutes": 930,
                 "endMinutes": 980
               }
-            ],
-            "to": [
-              {
-                "day": "tuesday",
-                "start": "15:30",
-                "end": "17:20",
-                "startMinutes": 930,
-                "endMinutes": 1040
-              }
             ]
           }
         }
       },
       {
-        "key": "cherngtalay:A0D63B71",
+        "key": "cherngtalay:325D5528",
         "campus": "cherngtalay",
-        "title": "EAL: Year 9",
-        "fields": {
-          "capacityMin": {
-            "from": null,
-            "to": 2
-          },
-          "capacityMax": {
-            "from": null,
-            "to": 18
-          },
-          "dataNote": {
-            "from": "Capacity is formatted as a spreadsheet date in the school source.",
-            "to": null
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:41CE87B5",
-        "campus": "cherngtalay",
-        "title": "EAL Developing: Years 7 & 8",
-        "fields": {
-          "capacityMin": {
-            "from": null,
-            "to": 2
-          },
-          "capacityMax": {
-            "from": null,
-            "to": 18
-          },
-          "dataNote": {
-            "from": "Capacity is formatted as a spreadsheet date in the school source.",
-            "to": null
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:585DF775",
-        "campus": "cherngtalay",
-        "title": "Mindfulness: Early Years & Reception",
-        "fields": {
-          "teacher": {
-            "from": "Monica Dias, Leah Garcia",
-            "to": "Monica Dias, Corinthian Mary Lanticse"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:8A9AA1AA",
-        "campus": "cherngtalay",
-        "title": "Stories and Drama: Early Years & Reception",
-        "fields": {
-          "teacher": {
-            "from": "Catherine Blyberg, Monicca Aguila",
-            "to": "Catherine Blyberg, Jeddah Dollolasa"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:155BD0F3",
-        "campus": "cherngtalay",
-        "title": "Football _Fun Football: Years 1 to 3",
-        "fields": {
-          "teacher": {
-            "from": "Rueangyos Dechatest (Taee), ,",
-            "to": "Rueangyos Dechatest (Taee), Steve Wallace,"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:A638D752",
-        "campus": "cherngtalay",
-        "title": "Swim_Aqua Tots: Early Years",
-        "fields": {
-          "title": {
-            "from": "Swim_Aqua Tots: Preschool & Early Years",
-            "to": "Swim_Aqua Tots: Early Years"
-          },
-          "teacher": {
-            "from": "Alys Metson, ,",
-            "to": "Alys Metson, Jessabel Dula, Yanisa Sukmai (Amp)"
-          },
-          "grades": {
-            "from": [
-              "preschool",
-              "early-years"
-            ],
-            "to": [
-              "early-years"
-            ]
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:D7C14F89",
-        "campus": "cherngtalay",
-        "title": "Swim_Aqua Tots: Reception",
-        "fields": {
-          "teacher": {
-            "from": "Alys Metson, ,",
-            "to": "Alys Metson, Monica Dias,"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:2CC23490",
-        "campus": "cherngtalay",
-        "title": "Swim_Saturday Swim Club: Preschool",
-        "fields": {
-          "feeThb": {
-            "from": 4500,
-            "to": 3300
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:1F62259A",
-        "campus": "cherngtalay",
-        "title": "Swim_Saturday Swim Club: Early Years & Reception - Group 1",
-        "fields": {
-          "feeThb": {
-            "from": 4500,
-            "to": 3300
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:B349860A",
-        "campus": "cherngtalay",
-        "title": "Swim_Saturday Swim Club: Early Years & Reception - Group 2",
-        "fields": {
-          "feeThb": {
-            "from": 4500,
-            "to": 3300
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:8D359070",
-        "campus": "cherngtalay",
-        "title": "Swim_Saturday Swim Club: Years 1 to 4",
-        "fields": {
-          "feeThb": {
-            "from": 4500,
-            "to": 3300
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:C7E997BC",
-        "campus": "cherngtalay",
-        "title": "Dance_Jazz: Early Years & Reception",
-        "fields": {
-          "teacher": {
-            "from": "Krittiya Sakulsirirujida (Orm), Myka Sabuya",
-            "to": "Krittiya Sakulsirirujida (Orm), Pansa Jibjan (Anne)"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:1B50A857",
-        "campus": "cherngtalay",
-        "title": "Dance_White Ballet: Early Years",
-        "fields": {
-          "teacher": {
-            "from": "Krittiya Sakulsirirujida (Orm), Corinthian Mary Lanticse",
-            "to": "Krittiya Sakulsirirujida (Orm), Janpen Janklab (Pang)"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:D19EB595",
-        "campus": "cherngtalay",
-        "title": "Dance_Purple Ballet: Years 1 & 2",
-        "fields": {
-          "teacher": {
-            "from": "Krittiya Sakulsirirujida (Orm)",
-            "to": "Krittiya Sakulsirirujida (Orm)Dyna Regalado"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:66C7E367",
-        "campus": "cherngtalay",
-        "title": "Dance_Pink Ballet: Reception",
-        "fields": {
-          "teacher": {
-            "from": "Krittiya Sakulsirirujida (Orm), Myka Sabuya",
-            "to": "Krittiya Sakulsirirujida (Orm), Siwapha Thatwisai (Farlin)"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:5B9E624C",
-        "campus": "cherngtalay",
-        "title": "Dance_Cheerleading: Early Years & Reception",
-        "fields": {
-          "teacher": {
-            "from": "Teerapan Tuantin, Jessabel Dula",
-            "to": "Teerapan Tuantin, Kanokwan Srinuan (Nong)"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:A223CE55",
-        "campus": "cherngtalay",
-        "title": "Dance_Hip Hop: Years 1 & 2",
-        "fields": {
-          "teacher": {
-            "from": "Teerapan Tuantin",
-            "to": "Teerapan TuantinAbel Dangga"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:53E44A65",
-        "campus": "cherngtalay",
-        "title": "Dance_Tiny Tots Dance Play: Preschool (30 minutes)",
-        "fields": {
-          "teacher": {
-            "from": "Krittiya Sakulsirirujida (Orm), Jessabel Dula",
-            "to": "Krittiya Sakulsirirujida (Orm), Sirinan Chanatong (Memee)"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:C72F0D95",
-        "campus": "cherngtalay",
-        "title": "Dance_Hip Hop: Early Years & Reception",
-        "fields": {
-          "teacher": {
-            "from": "Teerapan Tuantin, Yna Felicio",
-            "to": "Teerapan Tuantin, Jiratchaya Jintapracha (Emmie)"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:B3108E5F",
-        "campus": "cherngtalay",
-        "title": "LAMDA_Introductory: Reception - Group 1 (30 minutes)",
+        "title": "LAMDA_Introductory: Years 1 & 2 - Group 1",
         "fields": {
           "teacher": {
             "from": "Salli Collins,",
-            "to": "Salli Collins, Jiratchaya Jintapracha (Emmie)"
-          },
-          "capacityMax": {
-            "from": 10,
-            "to": 8
-          },
-          "sessions": {
-            "from": [
-              {
-                "day": "tuesday",
-                "start": "14:30",
-                "end": "15:15",
-                "startMinutes": 870,
-                "endMinutes": 915
-              }
-            ],
-            "to": [
-              {
-                "day": "tuesday",
-                "start": "14:30",
-                "end": "15:00",
-                "startMinutes": 870,
-                "endMinutes": 900
-              }
-            ]
+            "to": "Salli Collins, Monicca Aguila"
+          }
+        }
+      },
+      {
+        "key": "cherngtalay:B0F9BE81",
+        "campus": "cherngtalay",
+        "title": "LAMDA_Introductory: Years 1 & 2 - Group 2",
+        "fields": {
+          "teacher": {
+            "from": "Salli Collins,",
+            "to": "Salli Collins, Corinthian Mary Lanticse"
           }
         }
       },
@@ -1609,224 +614,53 @@
         "campus": "cherngtalay",
         "title": "LAMDA_Introductory: Reception - Group 2 (30 minutes)",
         "fields": {
-          "sessions": {
-            "from": [
-              {
-                "day": "friday",
-                "start": "14:15",
-                "end": "15:00",
-                "startMinutes": 855,
-                "endMinutes": 900
-              }
-            ],
-            "to": [
-              {
-                "day": "friday",
-                "start": "14:30",
-                "end": "15:00",
-                "startMinutes": 870,
-                "endMinutes": 900
-              }
-            ]
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:F9E84C25",
-        "campus": "cherngtalay",
-        "title": "Robotics_Reception",
-        "fields": {
           "teacher": {
-            "from": "Wilson Mayola,",
-            "to": "Wilson Mayola, Pansa Jibjan (Anne)"
+            "from": "Salli Collins,",
+            "to": "Salli Collins, Siwapha Thatwisai (Farlin)"
           }
         }
       },
       {
-        "key": "cherngtalay:2D6B70FA",
+        "key": "cherngtalay:2D9E3B60",
         "campus": "cherngtalay",
-        "title": "Robotics_Years 1 to 3",
+        "title": "Go Karting Experience: Years 3 to 9 - Group 1",
         "fields": {
-          "teacher": {
-            "from": "Wilson Mayola",
-            "to": "Wilson MayolaCaroline Ofiasa"
+          "feeThb": {
+            "from": 13700,
+            "to": 12600
           }
         }
       },
       {
-        "key": "cherngtalay:BA271F64",
+        "key": "cherngtalay:50B7D193",
         "campus": "cherngtalay",
-        "title": "Russian First Language_Reading & Writing Foundations: Years 2 to 4",
+        "title": "Go Karting Advanced Rider: Years 3 to 9 - Group 1",
         "fields": {
-          "title": {
-            "from": "Russian First Language_Reading & Directed Writing: Years 3 to 5",
-            "to": "Russian First Language_Reading & Writing Foundations: Years 2 to 4"
-          },
-          "grades": {
-            "from": [
-              "year-3",
-              "year-4",
-              "year-5"
-            ],
-            "to": [
-              "year-2",
-              "year-3",
-              "year-4"
-            ]
+          "feeThb": {
+            "from": 24700,
+            "to": 23600
           }
         }
       },
       {
-        "key": "cherngtalay:E6F2438C",
+        "key": "cherngtalay:09D6AFE4",
         "campus": "cherngtalay",
-        "title": "KGA_Rhythmic Gymnastics for Girls: Early Years & Reception - Group 1",
+        "title": "Go Karting Experience: Years 3 to 9 - Group 2",
         "fields": {
-          "teacher": {
-            "from": "KGA Coach 1, KGA Coach 2",
-            "to": "KGA Coach 1, KGA Coach 2Sirinan Chanatong (Memee)"
+          "feeThb": {
+            "from": 13700,
+            "to": 12600
           }
         }
       },
       {
-        "key": "cherngtalay:165F2D45",
+        "key": "cherngtalay:B74C183F",
         "campus": "cherngtalay",
-        "title": "KGA_Rhythmic Gymnastics for Girls: Early Years & Reception - Group 2",
+        "title": "Go Karting Advanced Rider: Years 3 to 9 - Group 2",
         "fields": {
-          "teacher": {
-            "from": "KGA Coach 1, KGA Coach 2",
-            "to": "KGA Coach 1, KGA Coach 2Sirinan Chanatong (Memee)"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:CDD96F3F",
-        "campus": "cherngtalay",
-        "title": "KGA_Artistic Gymnastics for Boys & Girls: Early Years & Reception",
-        "fields": {
-          "teacher": {
-            "from": "KGA Coach 1, KGA Coach 2",
-            "to": "KGA Coach 1, KGA Coach 2Praipreeya Tuleh (Tong)"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:770C9BA6",
-        "campus": "cherngtalay",
-        "title": "KGA_Rhythmic Gymnastics for Girls: Early Years & Reception - Group 3",
-        "fields": {
-          "teacher": {
-            "from": "KGA Coach 1, KGA Coach 2",
-            "to": "KGA Coach 1, KGA Coach 2Peymika Thanyanon (Yok)"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:060F33AF",
-        "campus": "cherngtalay",
-        "title": "Judo_Foundation: Reception",
-        "fields": {
-          "teacher": {
-            "from": "Coach Alexis, Judo Coach 2",
-            "to": "Coach Alexis, Judo Coach 2Jiratchaya Jintapracha (Emmie)"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:9518BB60",
-        "campus": "cherngtalay",
-        "title": "MMA_Brazilian Jiu Jitsu: Reception",
-        "fields": {
-          "teacher": {
-            "from": "Coach Mo, Coach Jodie",
-            "to": "Coach Mo, Coach JodieAmornsri Chukaew(Nancy)Janpen Janklab (Pang)"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:7685E7AC",
-        "campus": "cherngtalay",
-        "title": "Taekwondo_Foundation: Reception",
-        "fields": {
-          "teacher": {
-            "from": "Master Jo, Taekwondo Coach 2",
-            "to": "Master Jo, Taekwondo Coach 2Amornsri Chukaew(Nancy)"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:07FFC025",
-        "campus": "cherngtalay",
-        "title": "Dynamic Kids_Reception",
-        "fields": {
-          "teacher": {
-            "from": "Tayla Kennedy, Dynamic Coach 2",
-            "to": "Tayla Kennedy, Dynamic Coach 2Janpen Janklab (Pang)"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:F03D52AC",
-        "campus": "cherngtalay",
-        "title": "Flying Lizard_Cook and Play: Years 1 to 3",
-        "fields": {
-          "teacher": {
-            "from": "Flying Lizard Staff",
-            "to": "Flying Lizard Staff, Rey-an Lloyd Bustillo"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:D0C49E35",
-        "campus": "cherngtalay",
-        "title": "Flying Lizard_Cook and Play: Years 4 to 6",
-        "fields": {
-          "teacher": {
-            "from": "Flying Lizard Staff",
-            "to": "Flying Lizard Staff, Anna Marjorie Daraway"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:3E1838E1",
-        "campus": "cherngtalay",
-        "title": "Tennis_Early Years - Monday",
-        "fields": {
-          "teacher": {
-            "from": "Prime Tennis Coach,",
-            "to": "Prime Tennis Coach, Ghea CatalunaNichanan Nonthananpong (Rai)"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:9042B0CA",
-        "campus": "cherngtalay",
-        "title": "Tennis_Reception - Tuesday",
-        "fields": {
-          "teacher": {
-            "from": "Prime Tennis Coach,",
-            "to": "Prime Tennis Coach, Ghea CatalunaNichanan Nonthananpong (Rai)"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:F9D50B08",
-        "campus": "cherngtalay",
-        "title": "Tennis_Reception - Thursday",
-        "fields": {
-          "teacher": {
-            "from": "Prime Tennis Coach,",
-            "to": "Prime Tennis Coach, Ghea CatalunaNichanan Nonthananpong (Rai)"
-          }
-        }
-      },
-      {
-        "key": "cherngtalay:6F0190CD",
-        "campus": "cherngtalay",
-        "title": "Tennis_Years 1 to 6 - Thursday",
-        "fields": {
-          "teacher": {
-            "from": "Prime Tennis Coach,",
-            "to": "Prime Tennis Coach, Jaysel Dollolasa"
+          "feeThb": {
+            "from": 24700,
+            "to": 23600
           }
         }
       }

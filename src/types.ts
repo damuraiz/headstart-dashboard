@@ -73,7 +73,7 @@ export interface Activity {
   dataNote: string | null;
 }
 
-export type CatalogMaterialField = 'title' | 'feeThb' | 'sessions' | 'grades' | 'selectable';
+export type CatalogMaterialField = 'title' | 'kind' | 'quotaBased' | 'feeThb' | 'sessions' | 'grades' | 'selectable';
 
 export interface CatalogFieldChange {
   from: unknown;
@@ -84,7 +84,7 @@ export interface CatalogChange {
   key: string;
   campus: Campus;
   title: string;
-  type: 'added' | 'retired' | 'changed';
+  type: 'added' | 'restored' | 'retired' | 'changed';
   fields: Partial<Record<CatalogMaterialField, CatalogFieldChange>>;
 }
 
@@ -104,6 +104,7 @@ export interface RetiredActivity {
 
 export interface CatalogChangeSummary {
   added: number;
+  restored: number;
   retired: number;
   changed: number;
   scheduleChanges: number;

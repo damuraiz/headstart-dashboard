@@ -22,6 +22,7 @@ import {
 import './styles.css';
 
 const catalog = catalogJson as CatalogSnapshot;
+const legacyCatalogRevision = catalog.changeHistory[0]?.fromRevision ?? catalog.previousRevision;
 const PARENT_PORTAL = 'https://headstartphuket.com/en/parent-portal';
 const APP_URL = 'https://headstart.dnx.team/eca-picker/';
 const languageFlags: Record<Locale, string> = {
@@ -32,7 +33,7 @@ const languageFlags: Record<Locale, string> = {
 type View = 'children' | 'planner' | 'summary';
 
 export default function App() {
-  const [state, setState] = useState<PlannerState>(() => loadState(catalog.revision, catalog.previousRevision));
+  const [state, setState] = useState<PlannerState>(() => loadState(catalog.revision, legacyCatalogRevision));
   const [view, setView] = useState<View>('children');
   const [editingChild, setEditingChild] = useState<ChildProfile | null | undefined>();
   const [conflict, setConflict] = useState<{ target: Activity; conflicts: Activity[] } | null>(null);
@@ -212,6 +213,7 @@ export default function App() {
   const updateMessage = formatTemplate(t('catalogUpdateBody'), {
     date: updateDate,
     added: catalog.changeSummary.added,
+    restored: catalog.changeSummary.restored ?? 0,
     retired: catalog.changeSummary.retired,
     changed: catalog.changeSummary.changed,
     schedules: catalog.changeSummary.scheduleChanges,

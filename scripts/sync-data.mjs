@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MATERIAL_CHANGE_FIELDS = ['title', 'feeThb', 'sessions', 'grades', 'selectable'];
+const MATERIAL_CHANGE_FIELDS = ['title', 'kind', 'quotaBased', 'feeThb', 'sessions', 'grades', 'selectable'];
 const SPREADSHEET_ERROR = /^#(?:N\/A|REF!|VALUE!|DIV\/0!|NAME\?|NUM!|NULL!)$/i;
 
 export const SOURCES = [
@@ -162,10 +162,21 @@ function changedFields(previous, current) {
   return changes;
 }
 
-export function calculateCatalogDiff(previousActivities, currentActivities) {
+export function calculateCatalogDiff(previousActivities, currentActivities, previousRetiredActivities = []) {
   const previousByKey = new Map(previousActivities.map((activity) => [activity.key, activity]));
+  const retiredByKey = new Map(previousRetiredActivities.map((entry) => [entry.activity.key, entry.activity]));
   const currentByKey = new Map(currentActivities.map((activity) => [activity.key, activity]));
-  const added = currentActivities.filter((activity) => !previousByKey.has(activity.key));
+  const additions = currentActivities.filter((activity) => !previousByKey.has(activity.key));
+  const added = additions.filter((activity) => !retiredByKey.has(activity.key));
+  const restored = additions
+    .filter((activity) => retiredByKey.has(activity.key))
+    .map((activity) => ({
+      key: activity.key,
+      campus: activity.campus,
+      title: activity.title,
+      previousTitle: retiredByKey.get(activity.key).title,
+      fields: changedFields(retiredByKey.get(activity.key), activity),
+    }));
   const removed = previousActivities.filter((activity) => !currentByKey.has(activity.key));
   const changed = [];
 
@@ -176,20 +187,24 @@ export function calculateCatalogDiff(previousActivities, currentActivities) {
     if (Object.keys(fields).length) changed.push({ key: activity.key, campus: activity.campus, title: activity.title, fields });
   }
 
-  const countField = (field) => changed.filter((change) => field in change.fields).length;
+  const materialChanges = [...changed, ...restored];
+  const countField = (field) => materialChanges.filter((change) => field in change.fields).length;
   const byCampus = Object.fromEntries(SOURCES.map((source) => [source.campus, {
     added: added.filter((activity) => activity.campus === source.campus).length,
+    restored: restored.filter((activity) => activity.campus === source.campus).length,
     retired: removed.filter((activity) => activity.campus === source.campus).length,
     changed: changed.filter((activity) => activity.campus === source.campus).length,
   }]));
 
   return {
     added,
+    restored,
     removed,
     changed,
     byCampus,
     summary: {
       added: added.length,
+      restored: restored.length,
       retired: removed.length,
       changed: changed.length,
       scheduleChanges: countField('sessions'),
@@ -325,6 +340,11 @@ function publicChanges(diff) {
   const retired = diff.removed.map((activity) => ({
     key: activity.key, campus: activity.campus, title: activity.title, type: 'retired', fields: {},
   }));
+  const restored = diff.restored.map((change) => ({
+    ...change,
+    type: 'restored',
+    fields: Object.fromEntries(Object.entries(change.fields).filter(([field]) => MATERIAL_CHANGE_FIELDS.includes(field))),
+  }));
   const changed = diff.changed
     .map((change) => ({
       ...change,
@@ -332,7 +352,7 @@ function publicChanges(diff) {
       fields: Object.fromEntries(Object.entries(change.fields).filter(([field]) => MATERIAL_CHANGE_FIELDS.includes(field))),
     }))
     .filter((change) => Object.keys(change.fields).length);
-  return [...added, ...retired, ...changed];
+  return [...added, ...restored, ...retired, ...changed];
 }
 
 function buildRetiredActivities(previous, currentActivities, invalidKeys, generatedAt, revision) {
@@ -385,7 +405,7 @@ export async function syncCatalogue({ check = false, root = ROOT, fetchSource = 
   const generatedAt = new Date().toISOString();
   const previousRevision = previous.revision ?? computeRevision(previous.activities ?? []);
   const revision = computeRevision(activities);
-  const diff = calculateCatalogDiff(previous.activities ?? [], activities);
+  const diff = calculateCatalogDiff(previous.activities ?? [], activities, previous.retiredActivities ?? []);
   const retiredActivities = buildRetiredActivities(previous, activities, invalidKeys, generatedAt, revision);
   const hasChanges = revision !== previousRevision;
   const changeHistory = hasChanges
@@ -430,6 +450,7 @@ export async function syncCatalogue({ check = false, root = ROOT, fetchSource = 
       summary: diff.summary,
       byCampus: diff.byCampus,
       added: diff.added.map((activity) => ({ key: activity.key, campus: activity.campus, title: activity.title })),
+      restored: diff.restored,
       retired: diff.removed.map((activity) => ({ key: activity.key, campus: activity.campus, title: activity.title })),
       changed: diff.changed,
     },
@@ -448,7 +469,7 @@ async function main() {
   const result = await syncCatalogue({ check });
   const { report } = result;
   console.log(`${check ? 'Checked' : result.written ? 'Synced' : 'Unchanged'} ${report.activityCount} active and ${report.retiredActivityCount} retired activities (${report.warningCount} warnings).`);
-  console.log(`Changes: +${report.changes.summary.added}, -${report.changes.summary.retired}, ~${report.changes.summary.changed}; schedules ${report.changes.summary.scheduleChanges}, fees ${report.changes.summary.feeChanges}, grades ${report.changes.summary.gradeChanges}.`);
+  console.log(`Changes: +${report.changes.summary.added}, restored ${report.changes.summary.restored}, -${report.changes.summary.retired}, ~${report.changes.summary.changed}; schedules ${report.changes.summary.scheduleChanges}, fees ${report.changes.summary.feeChanges}, grades ${report.changes.summary.gradeChanges}.`);
   if (report.blockingErrorCount) {
     for (const error of report.blockingErrors) console.error(`BLOCKED ${error.key}: ${error.issue}`);
     process.exitCode = 1;

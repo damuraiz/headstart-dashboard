@@ -1,13 +1,14 @@
 {
-  "revision": "c39d3edfa599819b8851d164034f1b9e4a37644b83dbe91fd8de382cb8dc68d1",
-  "previousRevision": "32069a896e82d98ceb05e8751849e5adcead89cdbcf57758c7e5fe0dab240970",
+  "revision": "b8dcfa1a1bc44838dca6e58468cf61b010c42b96df0ff67f946935eb9334aaaa",
+  "previousRevision": "c39d3edfa599819b8851d164034f1b9e4a37644b83dbe91fd8de382cb8dc68d1",
   "changeSummary": {
-    "added": 6,
-    "retired": 15,
-    "changed": 111,
-    "scheduleChanges": 11,
-    "feeChanges": 10,
-    "gradeChanges": 8
+    "added": 4,
+    "restored": 1,
+    "retired": 0,
+    "changed": 35,
+    "scheduleChanges": 1,
+    "feeChanges": 9,
+    "gradeChanges": 0
   },
   "retiredActivities": [
     {
@@ -27,49 +28,6 @@
         "capacityMin": 2,
         "capacityMax": 12,
         "grades": [
-          "year-13"
-        ],
-        "sessions": [
-          {
-            "day": "monday",
-            "start": "15:30",
-            "end": "16:20",
-            "startMinutes": 930,
-            "endMinutes": 980
-          }
-        ],
-        "offCampus": false,
-        "invitationOnly": false,
-        "selectable": false,
-        "dataNote": null
-      },
-      "retiredAt": "2026-08-19T06:59:51.179Z",
-      "retiredRevision": "c39d3edfa599819b8851d164034f1b9e4a37644b83dbe91fd8de382cb8dc68d1",
-      "reason": "removed"
-    },
-    {
-      "activity": {
-        "key": "chaofah:1094666D",
-        "id": "1094666D",
-        "sourceRow": 106,
-        "campus": "chaofah",
-        "title": "Drama Club: Years 7 to 13",
-        "section": "HeadStart ECAs: Secondary Clubs",
-        "group": "HeadStart ECAs for Secondary Pupils 2 sessions are offered FREE of charge, additional enrolments will have a Term fee of 5,000 THB for Term 1",
-        "kind": "headstart",
-        "quotaBased": true,
-        "feeThb": 0,
-        "teacher": "Shauna Tunstall",
-        "location": "Secondary Hall",
-        "capacityMin": 5,
-        "capacityMax": 24,
-        "grades": [
-          "year-7",
-          "year-8",
-          "year-9",
-          "year-10",
-          "year-11",
-          "year-12",
           "year-13"
         ],
         "sessions": [
@@ -1399,12 +1357,236 @@
           "type": "changed"
         }
       ]
+    },
+    {
+      "fromRevision": "c39d3edfa599819b8851d164034f1b9e4a37644b83dbe91fd8de382cb8dc68d1",
+      "toRevision": "b8dcfa1a1bc44838dca6e58468cf61b010c42b96df0ff67f946935eb9334aaaa",
+      "generatedAt": "2026-08-20T04:00:46.110Z",
+      "changes": [
+        {
+          "key": "chaofah:B418C6F5",
+          "campus": "chaofah",
+          "title": "Music VAPP_Advanced Music Ensemble: Years 7 to 13",
+          "type": "added",
+          "fields": {}
+        },
+        {
+          "key": "chaofah:6E15B4DC",
+          "campus": "chaofah",
+          "title": "Dance_Cheerleading: Years 3 & 4",
+          "type": "added",
+          "fields": {}
+        },
+        {
+          "key": "chaofah:F72A8C39",
+          "campus": "chaofah",
+          "title": "Dance_Hip Hop: Years 1 & 2",
+          "type": "added",
+          "fields": {}
+        },
+        {
+          "key": "chaofah:BEBD8D57",
+          "campus": "chaofah",
+          "title": "LAMDA_Introductory: Years 1 & 2",
+          "type": "added",
+          "fields": {}
+        },
+        {
+          "key": "chaofah:1094666D",
+          "campus": "chaofah",
+          "title": "Drama VAPP Theatre Play: Years 7 to13",
+          "previousTitle": "Drama Club: Years 7 to 13",
+          "fields": {
+            "title": {
+              "from": "Drama Club: Years 7 to 13",
+              "to": "Drama VAPP Theatre Play: Years 7 to13"
+            },
+            "kind": {
+              "from": "headstart",
+              "to": "vapp"
+            },
+            "quotaBased": {
+              "from": true,
+              "to": false
+            },
+            "selectable": {
+              "from": false,
+              "to": true
+            }
+          },
+          "type": "restored"
+        },
+        {
+          "key": "chaofah:951e86e7",
+          "campus": "chaofah",
+          "title": "Catch and Receive Games: Years Year 3 & 4",
+          "fields": {
+            "title": {
+              "from": "Catch and Recieve Games: Years Year 3 & 4",
+              "to": "Catch and Receive Games: Years Year 3 & 4"
+            },
+            "feeThb": {
+              "from": 5900,
+              "to": 0
+            }
+          },
+          "type": "changed"
+        },
+        {
+          "key": "chaofah:AC15B672",
+          "campus": "chaofah",
+          "title": "Dynamic Kidz_Reception",
+          "fields": {
+            "title": {
+              "from": "Dynamic Kids_Reception",
+              "to": "Dynamic Kidz_Reception"
+            }
+          },
+          "type": "changed"
+        },
+        {
+          "key": "chaofah:D76F49E1",
+          "campus": "chaofah",
+          "title": "Dynamic Kidz_Years 3 to 6",
+          "fields": {
+            "title": {
+              "from": "Dynamic Kids_Years 3 to 6",
+              "to": "Dynamic Kidz_Years 3 to 6"
+            }
+          },
+          "type": "changed"
+        },
+        {
+          "key": "chaofah:E97A4C65",
+          "campus": "chaofah",
+          "title": "Go Karting Experience : Years 3 to 13 - Group 1",
+          "fields": {
+            "feeThb": {
+              "from": 13700,
+              "to": 12600
+            }
+          },
+          "type": "changed"
+        },
+        {
+          "key": "chaofah:2D9A4EC5",
+          "campus": "chaofah",
+          "title": "Go Karting Advanced Rider: Years 3 to 13 - Group 1",
+          "fields": {
+            "feeThb": {
+              "from": 24700,
+              "to": 23600
+            }
+          },
+          "type": "changed"
+        },
+        {
+          "key": "chaofah:7C1E4A9D",
+          "campus": "chaofah",
+          "title": "Go Karting Experience : Years 3 to 13 - Group 2",
+          "fields": {
+            "feeThb": {
+              "from": 13700,
+              "to": 12600
+            }
+          },
+          "type": "changed"
+        },
+        {
+          "key": "chaofah:F2B85C31",
+          "campus": "chaofah",
+          "title": "Go Karting Advanced Rider: Years 3 to 13 - Group 2",
+          "fields": {
+            "feeThb": {
+              "from": 24700,
+              "to": 23600
+            }
+          },
+          "type": "changed"
+        },
+        {
+          "key": "cherngtalay:63B9E471",
+          "campus": "cherngtalay",
+          "title": "EAL: Year 6",
+          "fields": {
+            "sessions": {
+              "from": [
+                {
+                  "day": "wednesday",
+                  "start": "15:30",
+                  "end": "16:20",
+                  "startMinutes": 930,
+                  "endMinutes": 980
+                }
+              ],
+              "to": [
+                {
+                  "day": "monday",
+                  "start": "15:30",
+                  "end": "16:20",
+                  "startMinutes": 930,
+                  "endMinutes": 980
+                }
+              ]
+            }
+          },
+          "type": "changed"
+        },
+        {
+          "key": "cherngtalay:2D9E3B60",
+          "campus": "cherngtalay",
+          "title": "Go Karting Experience: Years 3 to 9 - Group 1",
+          "fields": {
+            "feeThb": {
+              "from": 13700,
+              "to": 12600
+            }
+          },
+          "type": "changed"
+        },
+        {
+          "key": "cherngtalay:50B7D193",
+          "campus": "cherngtalay",
+          "title": "Go Karting Advanced Rider: Years 3 to 9 - Group 1",
+          "fields": {
+            "feeThb": {
+              "from": 24700,
+              "to": 23600
+            }
+          },
+          "type": "changed"
+        },
+        {
+          "key": "cherngtalay:09D6AFE4",
+          "campus": "cherngtalay",
+          "title": "Go Karting Experience: Years 3 to 9 - Group 2",
+          "fields": {
+            "feeThb": {
+              "from": 13700,
+              "to": 12600
+            }
+          },
+          "type": "changed"
+        },
+        {
+          "key": "cherngtalay:B74C183F",
+          "campus": "cherngtalay",
+          "title": "Go Karting Advanced Rider: Years 3 to 9 - Group 2",
+          "fields": {
+            "feeThb": {
+              "from": 24700,
+              "to": 23600
+            }
+          },
+          "type": "changed"
+        }
+      ]
     }
   ],
   "meta": {
     "academicYear": "2026–2027",
     "term": "Term 1",
-    "generatedAt": "2026-08-19T06:59:51.179Z",
+    "generatedAt": "2026-08-20T04:00:46.110Z",
     "sources": [
       {
         "campus": "chaofah",
@@ -1420,7 +1602,7 @@
       }
     ],
     "sourceRows": {
-      "chaofah": 379,
+      "chaofah": 385,
       "cherngtalay": 322
     }
   },
@@ -1859,7 +2041,7 @@
       "kind": "headstart",
       "quotaBased": true,
       "feeThb": 0,
-      "teacher": "Chloe Jackson, Cynthia Lo",
+      "teacher": "Lily Shum, Cynthia Lo",
       "location": "Year 2 White",
       "capacityMin": 5,
       "capacityMax": 14,
@@ -2422,7 +2604,7 @@
       "kind": "headstart",
       "quotaBased": true,
       "feeThb": 0,
-      "teacher": "Lily Shum, John Ardon",
+      "teacher": "Chloe Jackson, John Ardon",
       "location": "Year 4 Yellow",
       "capacityMin": 5,
       "capacityMax": 16,
@@ -7065,47 +7247,9 @@
       "dataNote": null
     },
     {
-      "key": "chaofah:2E260935",
-      "id": "2E260935",
-      "sourceRow": 187,
-      "campus": "chaofah",
-      "title": "Music VAPP_Production Band: Years 7 to 13",
-      "section": "(VAPPs) Very Able Pupil Programmes: Secondary *Invitation only",
-      "group": "Extension Programmes for Secondary Pupils *Invitation only. These ECAs do not count toward the 2 Free HeadStart ECAs. Some programmes may be charged separately.",
-      "kind": "vapp",
-      "quotaBased": false,
-      "feeThb": 0,
-      "teacher": "Thomas Hanby, Arthur Higgins",
-      "location": "Music 1",
-      "capacityMin": 5,
-      "capacityMax": 24,
-      "grades": [
-        "year-7",
-        "year-8",
-        "year-9",
-        "year-10",
-        "year-11",
-        "year-12",
-        "year-13"
-      ],
-      "sessions": [
-        {
-          "day": "monday",
-          "start": "15:30",
-          "end": "16:20",
-          "startMinutes": 930,
-          "endMinutes": 980
-        }
-      ],
-      "offCampus": false,
-      "invitationOnly": true,
-      "selectable": true,
-      "dataNote": null
-    },
-    {
       "key": "chaofah:4E2A7D15",
       "id": "4E2A7D15",
-      "sourceRow": 188,
+      "sourceRow": 187,
       "campus": "chaofah",
       "title": "Cross Faculty VAPP_Model United Nations: Years 9 to 13",
       "section": "(VAPPs) Very Able Pupil Programmes: Secondary *Invitation only",
@@ -7141,7 +7285,7 @@
     {
       "key": "chaofah:70A62E30",
       "id": "70A62E30",
-      "sourceRow": 189,
+      "sourceRow": 188,
       "campus": "chaofah",
       "title": "English VAPP_World Scholars Cup: Years 7 to 10 (2 hours)",
       "section": "(VAPPs) Very Able Pupil Programmes: Secondary *Invitation only",
@@ -7176,7 +7320,7 @@
     {
       "key": "chaofah:3E8FD570",
       "id": "3E8FD570",
-      "sourceRow": 190,
+      "sourceRow": 189,
       "campus": "chaofah",
       "title": "Maths VAPP_ Junior Maths Challenge: Years 7 & 8",
       "section": "(VAPPs) Very Able Pupil Programmes: Secondary *Invitation only",
@@ -7209,7 +7353,7 @@
     {
       "key": "chaofah:F9B42C6D",
       "id": "F9B42C6D",
-      "sourceRow": 191,
+      "sourceRow": 190,
       "campus": "chaofah",
       "title": "Maths VAPP_ Intermediate Maths Challenge: Years 9 to 11",
       "section": "(VAPPs) Very Able Pupil Programmes: Secondary *Invitation only",
@@ -7243,7 +7387,7 @@
     {
       "key": "chaofah:6C15EA83",
       "id": "6C15EA83",
-      "sourceRow": 192,
+      "sourceRow": 191,
       "campus": "chaofah",
       "title": "Maths VAPP_ Accelerated IGCSE Extra Practise: Year 10",
       "section": "(VAPPs) Very Able Pupil Programmes: Secondary *Invitation only",
@@ -7275,7 +7419,7 @@
     {
       "key": "chaofah:FD929A53",
       "id": "FD929A53",
-      "sourceRow": 193,
+      "sourceRow": 192,
       "campus": "chaofah",
       "title": "Science VAPP_Science Scholars: Years 7 to 9",
       "section": "(VAPPs) Very Able Pupil Programmes: Secondary *Invitation only",
@@ -7309,7 +7453,7 @@
     {
       "key": "chaofah:E6D3DA83",
       "id": "E6D3DA83",
-      "sourceRow": 194,
+      "sourceRow": 193,
       "campus": "chaofah",
       "title": "Science VAPP_Communication Club: Years 10 to 13",
       "section": "(VAPPs) Very Able Pupil Programmes: Secondary *Invitation only",
@@ -7344,7 +7488,7 @@
     {
       "key": "chaofah:9E15FC48",
       "id": "9E15FC48",
-      "sourceRow": 195,
+      "sourceRow": 194,
       "campus": "chaofah",
       "title": "Humanities VAPP_iLearn - Personal Project: Years 7 to 9",
       "section": "(VAPPs) Very Able Pupil Programmes: Secondary *Invitation only",
@@ -7378,7 +7522,7 @@
     {
       "key": "chaofah:1697F596",
       "id": "1697F596",
-      "sourceRow": 196,
+      "sourceRow": 195,
       "campus": "chaofah",
       "title": "French VAPP_Preparation for DELF Junior: Years 7 to 9",
       "section": "(VAPPs) Very Able Pupil Programmes: Secondary *Invitation only",
@@ -7410,9 +7554,123 @@
       "dataNote": null
     },
     {
+      "key": "chaofah:2E260935",
+      "id": "2E260935",
+      "sourceRow": 196,
+      "campus": "chaofah",
+      "title": "Music VAPP_Production Band: Years 7 to 13",
+      "section": "(VAPPs) Very Able Pupil Programmes: Secondary *Invitation only",
+      "group": "Extension Programmes for Secondary Pupils *Invitation only. These ECAs do not count toward the 2 Free HeadStart ECAs. Some programmes may be charged separately.",
+      "kind": "vapp",
+      "quotaBased": false,
+      "feeThb": 0,
+      "teacher": "Thomas Hanby, Arthur Higgins",
+      "location": "Music 1",
+      "capacityMin": 5,
+      "capacityMax": 24,
+      "grades": [
+        "year-7",
+        "year-8",
+        "year-9",
+        "year-10",
+        "year-11",
+        "year-12",
+        "year-13"
+      ],
+      "sessions": [
+        {
+          "day": "monday",
+          "start": "15:30",
+          "end": "16:20",
+          "startMinutes": 930,
+          "endMinutes": 980
+        }
+      ],
+      "offCampus": false,
+      "invitationOnly": true,
+      "selectable": true,
+      "dataNote": null
+    },
+    {
+      "key": "chaofah:B418C6F5",
+      "id": "B418C6F5",
+      "sourceRow": 197,
+      "campus": "chaofah",
+      "title": "Music VAPP_Advanced Music Ensemble: Years 7 to 13",
+      "section": "(VAPPs) Very Able Pupil Programmes: Secondary *Invitation only",
+      "group": "Extension Programmes for Secondary Pupils *Invitation only. These ECAs do not count toward the 2 Free HeadStart ECAs. Some programmes may be charged separately.",
+      "kind": "vapp",
+      "quotaBased": false,
+      "feeThb": 0,
+      "teacher": "Rachel Saffin",
+      "location": "Secondary Hall",
+      "capacityMin": 5,
+      "capacityMax": 16,
+      "grades": [
+        "year-7",
+        "year-8",
+        "year-9",
+        "year-10",
+        "year-11",
+        "year-12",
+        "year-13"
+      ],
+      "sessions": [
+        {
+          "day": "tuesday",
+          "start": "15:30",
+          "end": "16:20",
+          "startMinutes": 930,
+          "endMinutes": 980
+        }
+      ],
+      "offCampus": false,
+      "invitationOnly": true,
+      "selectable": true,
+      "dataNote": null
+    },
+    {
+      "key": "chaofah:1094666D",
+      "id": "1094666D",
+      "sourceRow": 198,
+      "campus": "chaofah",
+      "title": "Drama VAPP Theatre Play: Years 7 to13",
+      "section": "(VAPPs) Very Able Pupil Programmes: Secondary *Invitation only",
+      "group": "Extension Programmes for Secondary Pupils *Invitation only. These ECAs do not count toward the 2 Free HeadStart ECAs. Some programmes may be charged separately.",
+      "kind": "vapp",
+      "quotaBased": false,
+      "feeThb": 0,
+      "teacher": "Shauna TunstallJoel Adams",
+      "location": "Secondary Hall",
+      "capacityMin": 5,
+      "capacityMax": 16,
+      "grades": [
+        "year-7",
+        "year-8",
+        "year-9",
+        "year-10",
+        "year-11",
+        "year-12",
+        "year-13"
+      ],
+      "sessions": [
+        {
+          "day": "monday",
+          "start": "15:30",
+          "end": "16:20",
+          "startMinutes": 930,
+          "endMinutes": 980
+        }
+      ],
+      "offCampus": false,
+      "invitationOnly": true,
+      "selectable": true,
+      "dataNote": null
+    },
+    {
       "key": "chaofah:C75A1E9F",
       "id": "C75A1E9F",
-      "sourceRow": 198,
+      "sourceRow": 200,
       "campus": "chaofah",
       "title": "Additional Support: Years 7 & 8",
       "section": "(AEN) Additonal Support: Secondary",
@@ -7445,7 +7703,7 @@
     {
       "key": "chaofah:1AB6D4C8",
       "id": "1AB6D4C8",
-      "sourceRow": 199,
+      "sourceRow": 201,
       "campus": "chaofah",
       "title": "Additional Support: Years 9 & 10",
       "section": "(AEN) Additonal Support: Secondary",
@@ -7478,7 +7736,7 @@
     {
       "key": "chaofah:E0937F5D",
       "id": "E0937F5D",
-      "sourceRow": 200,
+      "sourceRow": 202,
       "campus": "chaofah",
       "title": "Additional Support: Years 11 & 12",
       "section": "(AEN) Additonal Support: Secondary",
@@ -7511,7 +7769,7 @@
     {
       "key": "chaofah:D74E4379",
       "id": "D74E4379",
-      "sourceRow": 202,
+      "sourceRow": 204,
       "campus": "chaofah",
       "title": "EAL: Years 7 to 9",
       "section": "(EAL) English as an Additional Language",
@@ -7545,7 +7803,7 @@
     {
       "key": "chaofah:492F8FC5",
       "id": "492F8FC5",
-      "sourceRow": 203,
+      "sourceRow": 205,
       "campus": "chaofah",
       "title": "ESL: Years 10 & 11",
       "section": "(EAL) English as an Additional Language",
@@ -7578,7 +7836,7 @@
     {
       "key": "chaofah:D1B8C960",
       "id": "D1B8C960",
-      "sourceRow": 205,
+      "sourceRow": 207,
       "campus": "chaofah",
       "title": "CAPA Senior: Years 7 to 13",
       "section": "HeadStart Academies for Secondary Pupils",
@@ -7616,7 +7874,7 @@
     {
       "key": "chaofah:72CE5A19",
       "id": "72CE5A19",
-      "sourceRow": 206,
+      "sourceRow": 208,
       "campus": "chaofah",
       "title": "HeadStart Dance Company: Group A_Session 1",
       "section": "HeadStart Academies for Secondary Pupils",
@@ -7654,7 +7912,7 @@
     {
       "key": "chaofah:FD6B38E4",
       "id": "FD6B38E4",
-      "sourceRow": 207,
+      "sourceRow": 209,
       "campus": "chaofah",
       "title": "HeadStart Dance Company: Group A_Session 2",
       "section": "HeadStart Academies for Secondary Pupils",
@@ -7692,7 +7950,7 @@
     {
       "key": "chaofah:1D6840CB",
       "id": "1D6840CB",
-      "sourceRow": 209,
+      "sourceRow": 211,
       "campus": "chaofah",
       "title": "Football Academy_Strength & Conditioning: U13 & U14 Girls",
       "section": "HeadStart Academies for Secondary Pupils",
@@ -7730,7 +7988,7 @@
     {
       "key": "chaofah:C3BF9265",
       "id": "C3BF9265",
-      "sourceRow": 210,
+      "sourceRow": 212,
       "campus": "chaofah",
       "title": "Football Academy_Strength & Conditioning: U13 & U14 Boys",
       "section": "HeadStart Academies for Secondary Pupils",
@@ -7768,7 +8026,7 @@
     {
       "key": "chaofah:E2A75FD8",
       "id": "E2A75FD8",
-      "sourceRow": 211,
+      "sourceRow": 213,
       "campus": "chaofah",
       "title": "Football Academy_Goalkeepers: U13 - U18 Boys & U15 - U18 Girls",
       "section": "HeadStart Academies for Secondary Pupils",
@@ -7806,7 +8064,7 @@
     {
       "key": "chaofah:57D0A81E",
       "id": "57D0A81E",
-      "sourceRow": 212,
+      "sourceRow": 214,
       "campus": "chaofah",
       "title": "Football Academy_U13 Boys: Years 7 & 8",
       "section": "HeadStart Academies for Secondary Pupils",
@@ -7853,7 +8111,7 @@
     {
       "key": "chaofah:FB358D60",
       "id": "FB358D60",
-      "sourceRow": 213,
+      "sourceRow": 215,
       "campus": "chaofah",
       "title": "Football Academy_U15 Boys: Years 9 & 10",
       "section": "HeadStart Academies for Secondary Pupils",
@@ -7900,7 +8158,7 @@
     {
       "key": "chaofah:54D8C230",
       "id": "54D8C230",
-      "sourceRow": 214,
+      "sourceRow": 216,
       "campus": "chaofah",
       "title": "Football Academy_U18 Boys: Years 11 to 13",
       "section": "HeadStart Academies for Secondary Pupils",
@@ -7948,7 +8206,7 @@
     {
       "key": "chaofah:6F13ECA4",
       "id": "6F13ECA4",
-      "sourceRow": 215,
+      "sourceRow": 217,
       "campus": "chaofah",
       "title": "Football Academy_U13 Girls: Years 7 & 8",
       "section": "HeadStart Academies for Secondary Pupils",
@@ -7995,7 +8253,7 @@
     {
       "key": "chaofah:68FC31B2",
       "id": "68FC31B2",
-      "sourceRow": 216,
+      "sourceRow": 218,
       "campus": "chaofah",
       "title": "Football Academy_U15 Girls: Years 9 & 10",
       "section": "HeadStart Academies for Secondary Pupils",
@@ -8042,7 +8300,7 @@
     {
       "key": "chaofah:AE6523D8",
       "id": "AE6523D8",
-      "sourceRow": 217,
+      "sourceRow": 219,
       "campus": "chaofah",
       "title": "Football Academy_U18 Girls: Years 11 to 13",
       "section": "HeadStart Academies for Secondary Pupils",
@@ -8090,7 +8348,7 @@
     {
       "key": "chaofah:F8B57E13",
       "id": "F8B57E13",
-      "sourceRow": 218,
+      "sourceRow": 220,
       "campus": "chaofah",
       "title": "Basketball Academy_U16 & O16 Boys: Years 7 to 13",
       "section": "HeadStart Academies for Secondary Pupils",
@@ -8142,7 +8400,7 @@
     {
       "key": "chaofah:D2F9B530",
       "id": "D2F9B530",
-      "sourceRow": 219,
+      "sourceRow": 221,
       "campus": "chaofah",
       "title": "Basketball Academy_U14 & U16 Girls: Years 7 to 13",
       "section": "HeadStart Academies for Secondary Pupils",
@@ -8194,7 +8452,7 @@
     {
       "key": "chaofah:1D9AC6F8",
       "id": "1D9AC6F8",
-      "sourceRow": 226,
+      "sourceRow": 228,
       "campus": "chaofah",
       "title": "Construction Club: Early Years & Reception",
       "section": "HeadStart Fee Paid ECAs: Foundation Clubs",
@@ -8227,7 +8485,7 @@
     {
       "key": "chaofah:729833DA",
       "id": "729833DA",
-      "sourceRow": 227,
+      "sourceRow": 229,
       "campus": "chaofah",
       "title": "Wiggle and Draw: Early Years & Reception",
       "section": "HeadStart Fee Paid ECAs: Foundation Clubs",
@@ -8260,7 +8518,7 @@
     {
       "key": "chaofah:B6612A37",
       "id": "B6612A37",
-      "sourceRow": 228,
+      "sourceRow": 230,
       "campus": "chaofah",
       "title": "Drawing Club: Reception",
       "section": "HeadStart Fee Paid ECAs: Foundation Clubs",
@@ -8292,7 +8550,7 @@
     {
       "key": "chaofah:274CDF28",
       "id": "274CDF28",
-      "sourceRow": 229,
+      "sourceRow": 231,
       "campus": "chaofah",
       "title": "Story Cloud: Early Years & Reception",
       "section": "HeadStart Fee Paid ECAs: Foundation Clubs",
@@ -8325,7 +8583,7 @@
     {
       "key": "chaofah:9cb0156b",
       "id": "9cb0156b",
-      "sourceRow": 231,
+      "sourceRow": 233,
       "campus": "chaofah",
       "title": "Basketball_Fun Basketball: Years 4 to 6",
       "section": "HeadStart Fee Paid ECAs: The Basketball Programme",
@@ -8359,16 +8617,16 @@
     {
       "key": "chaofah:951e86e7",
       "id": "951e86e7",
-      "sourceRow": 232,
+      "sourceRow": 234,
       "campus": "chaofah",
-      "title": "Catch and Recieve Games: Years Year 3 & 4",
+      "title": "Catch and Receive Games: Years Year 3 & 4",
       "section": "HeadStart Fee Paid ECAs: The Basketball Programme",
       "group": "HeadStart Fee Paid ECAs at Chaofah City Campus *These ECAs are led by HeadStart Teaching Staff",
       "kind": "paid-headstart",
       "quotaBased": false,
-      "feeThb": 5900,
-      "teacher": "Yanisa Pongsiririt (Earn), Kimberley Quince",
-      "location": "Sports Hall - A",
+      "feeThb": 0,
+      "teacher": "Yanisa Pongsiririt (Earn),",
+      "location": "Outdoor Basketball Court",
       "capacityMin": 5,
       "capacityMax": 20,
       "grades": [
@@ -8392,7 +8650,7 @@
     {
       "key": "chaofah:F0A26077",
       "id": "F0A26077",
-      "sourceRow": 233,
+      "sourceRow": 235,
       "campus": "chaofah",
       "title": "Basketball Panthers Pathway_U9: Years 3 to 4 - Invite only",
       "section": "HeadStart Fee Paid ECAs: The Basketball Programme",
@@ -8425,7 +8683,7 @@
     {
       "key": "chaofah:F2E14C63",
       "id": "F2E14C63",
-      "sourceRow": 234,
+      "sourceRow": 236,
       "campus": "chaofah",
       "title": "Basketball Panthers Pathway_U11 & U13: Years 5 to 8 - Invite only",
       "section": "HeadStart Fee Paid ECAs: The Basketball Programme",
@@ -8460,7 +8718,7 @@
     {
       "key": "chaofah:c49d0c3d",
       "id": "c49d0c3d",
-      "sourceRow": 236,
+      "sourceRow": 238,
       "campus": "chaofah",
       "title": "Football _Fun Football: Years 1 to 3 - Group 1",
       "section": "HeadStart Fee Paid ECAs: The Football Programme",
@@ -8494,7 +8752,7 @@
     {
       "key": "chaofah:019a327c",
       "id": "019a327c",
-      "sourceRow": 237,
+      "sourceRow": 239,
       "campus": "chaofah",
       "title": "Football _Fun Football: Years 1 to 3 - Group 2",
       "section": "HeadStart Fee Paid ECAs: The Football Programme",
@@ -8528,7 +8786,7 @@
     {
       "key": "chaofah:0b597780",
       "id": "0b597780",
-      "sourceRow": 238,
+      "sourceRow": 240,
       "campus": "chaofah",
       "title": "Football _Fun Football: Years 4 to 6",
       "section": "HeadStart Fee Paid ECAs: The Football Programme",
@@ -8562,7 +8820,7 @@
     {
       "key": "chaofah:0CB819F3",
       "id": "0CB819F3",
-      "sourceRow": 239,
+      "sourceRow": 241,
       "campus": "chaofah",
       "title": "Football _Fun Football: Years 7 to 10",
       "section": "HeadStart Fee Paid ECAs: The Football Programme",
@@ -8597,7 +8855,7 @@
     {
       "key": "chaofah:5C0D7AB9",
       "id": "5C0D7AB9",
-      "sourceRow": 240,
+      "sourceRow": 242,
       "campus": "chaofah",
       "title": "Football Panthers Pathway_U7 Boys: Year 2 - Invite only",
       "section": "HeadStart Fee Paid ECAs: The Football Programme",
@@ -8629,7 +8887,7 @@
     {
       "key": "chaofah:E84B16DA",
       "id": "E84B16DA",
-      "sourceRow": 241,
+      "sourceRow": 243,
       "campus": "chaofah",
       "title": "Football Pamthers Pathway_U9 & U11 Boys: Years 3 to 6 - Invite only",
       "section": "HeadStart Fee Paid ECAs: The Football Programme",
@@ -8664,7 +8922,7 @@
     {
       "key": "chaofah:A91C7E4B",
       "id": "A91C7E4B",
-      "sourceRow": 242,
+      "sourceRow": 244,
       "campus": "chaofah",
       "title": "Football Panthers Pathway_U9 & U11 Girls: Years 3 to 6 - Invite only",
       "section": "HeadStart Fee Paid ECAs: The Football Programme",
@@ -8699,7 +8957,7 @@
     {
       "key": "chaofah:a8eeb313",
       "id": "a8eeb313",
-      "sourceRow": 244,
+      "sourceRow": 246,
       "campus": "chaofah",
       "title": "Swim_Aqua Tots: Early Years & Reception",
       "section": "HeadStart Fee Paid ECAs: The Swim Programme",
@@ -8732,7 +8990,7 @@
     {
       "key": "chaofah:EC21D5AF",
       "id": "EC21D5AF",
-      "sourceRow": 245,
+      "sourceRow": 247,
       "campus": "chaofah",
       "title": "Swim_Beginner Swim: Years 1 to 6 - Group 1",
       "section": "HeadStart Fee Paid ECAs: The Swim Programme",
@@ -8769,7 +9027,7 @@
     {
       "key": "chaofah:17A84C30",
       "id": "17A84C30",
-      "sourceRow": 246,
+      "sourceRow": 248,
       "campus": "chaofah",
       "title": "Swim_Beginner Swim: Years 1 to 6 - Group 2",
       "section": "HeadStart Fee Paid ECAs: The Swim Programme",
@@ -8806,7 +9064,7 @@
     {
       "key": "chaofah:465dd9e8",
       "id": "465dd9e8",
-      "sourceRow": 247,
+      "sourceRow": 249,
       "campus": "chaofah",
       "title": "Swim_Intermediate and Advanced Swimming: Years 4 to 13",
       "section": "HeadStart Fee Paid ECAs: The Swim Programme",
@@ -8847,7 +9105,7 @@
     {
       "key": "chaofah:BF862DF1",
       "id": "BF862DF1",
-      "sourceRow": 248,
+      "sourceRow": 250,
       "campus": "chaofah",
       "title": "Swim_Beginner and Intermediate Swimming: Years 7 to 13",
       "section": "HeadStart Fee Paid ECAs: The Swim Programme",
@@ -8885,7 +9143,7 @@
     {
       "key": "chaofah:4F88EE0D",
       "id": "4F88EE0D",
-      "sourceRow": 249,
+      "sourceRow": 251,
       "campus": "chaofah",
       "title": "Swim Aqua Cubs_Years 2 to 6 - Session 1 (Invite only)",
       "section": "HeadStart Fee Paid ECAs: The Swim Programme",
@@ -8921,7 +9179,7 @@
     {
       "key": "chaofah:35C7A2F8",
       "id": "35C7A2F8",
-      "sourceRow": 250,
+      "sourceRow": 252,
       "campus": "chaofah",
       "title": "Swim Aqua Cubs_Years 2 to 6 - Session 2 (Invite only)",
       "section": "HeadStart Fee Paid ECAs: The Swim Programme",
@@ -8957,7 +9215,7 @@
     {
       "key": "chaofah:19FA62DE",
       "id": "19FA62DE",
-      "sourceRow": 251,
+      "sourceRow": 253,
       "campus": "chaofah",
       "title": "Swim Pre Panthers_Years 7 to 13 - Session 1 (Invite only)",
       "section": "HeadStart Fee Paid ECAs: The Swim Programme",
@@ -8995,7 +9253,7 @@
     {
       "key": "chaofah:9E1B6F48",
       "id": "9E1B6F48",
-      "sourceRow": 252,
+      "sourceRow": 254,
       "campus": "chaofah",
       "title": "Swim Pre Panthers_Years 7 to 13 - Session 2 (Invite only)",
       "section": "HeadStart Fee Paid ECAs: The Swim Programme",
@@ -9033,7 +9291,7 @@
     {
       "key": "chaofah:BD6F0AE7",
       "id": "BD6F0AE7",
-      "sourceRow": 253,
+      "sourceRow": 255,
       "campus": "chaofah",
       "title": "Swim_Saturday Swim Club: Preschool",
       "section": "HeadStart Fee Paid ECAs: The Swim Programme",
@@ -9065,7 +9323,7 @@
     {
       "key": "chaofah:4C93F528",
       "id": "4C93F528",
-      "sourceRow": 254,
+      "sourceRow": 256,
       "campus": "chaofah",
       "title": "Swim_Saturday Swim Club: Early Years",
       "section": "HeadStart Fee Paid ECAs: The Swim Programme",
@@ -9097,7 +9355,7 @@
     {
       "key": "chaofah:E054A1DC",
       "id": "E054A1DC",
-      "sourceRow": 255,
+      "sourceRow": 257,
       "campus": "chaofah",
       "title": "Swim_Saturday Swim Club: Reception",
       "section": "HeadStart Fee Paid ECAs: The Swim Programme",
@@ -9129,7 +9387,7 @@
     {
       "key": "chaofah:1A7E6B43",
       "id": "1A7E6B43",
-      "sourceRow": 256,
+      "sourceRow": 258,
       "campus": "chaofah",
       "title": "Swim_Saturday Swim Club: Years 1 to 4",
       "section": "HeadStart Fee Paid ECAs: The Swim Programme",
@@ -9164,7 +9422,7 @@
     {
       "key": "chaofah:4A14FC7F",
       "id": "4A14FC7F",
-      "sourceRow": 258,
+      "sourceRow": 260,
       "campus": "chaofah",
       "title": "Dance_Gymnastics: Early Years",
       "section": "HeadStart Fee Paid ECAs: The Dance Programme",
@@ -9172,7 +9430,7 @@
       "kind": "paid-headstart",
       "quotaBased": false,
       "feeThb": 4900,
-      "teacher": "Teerapan Tuantin,",
+      "teacher": "Teerapan Tuantin, Rungnapha Detpakdee (Ple)",
       "location": "Primary Hall",
       "capacityMin": 4,
       "capacityMax": 14,
@@ -9196,7 +9454,7 @@
     {
       "key": "chaofah:5D2C71E8",
       "id": "5D2C71E8",
-      "sourceRow": 259,
+      "sourceRow": 261,
       "campus": "chaofah",
       "title": "Dance_Pink Ballet: Reception",
       "section": "HeadStart Fee Paid ECAs: The Dance Programme",
@@ -9204,7 +9462,7 @@
       "kind": "paid-headstart",
       "quotaBased": false,
       "feeThb": 4900,
-      "teacher": "Claire Hackston,",
+      "teacher": "Claire Hackston, Pornpan Leelapan (Fon)",
       "location": "Dance & Drama",
       "capacityMin": 4,
       "capacityMax": 14,
@@ -9228,7 +9486,7 @@
     {
       "key": "chaofah:F8FFFDDD",
       "id": "F8FFFDDD",
-      "sourceRow": 260,
+      "sourceRow": 262,
       "campus": "chaofah",
       "title": "Dance_Aerial Hammock Intermediate & Advanced : Invite Only",
       "section": "HeadStart Fee Paid ECAs: The Dance Programme",
@@ -9258,7 +9516,7 @@
     {
       "key": "chaofah:F3A95B14",
       "id": "F3A95B14",
-      "sourceRow": 261,
+      "sourceRow": 263,
       "campus": "chaofah",
       "title": "Dance_Gymnastics: Years 1 to 3",
       "section": "HeadStart Fee Paid ECAs: The Dance Programme",
@@ -9292,7 +9550,7 @@
     {
       "key": "chaofah:56BB2399",
       "id": "56BB2399",
-      "sourceRow": 262,
+      "sourceRow": 264,
       "campus": "chaofah",
       "title": "Dance_Jazz: Years 3 & 4",
       "section": "HeadStart Fee Paid ECAs: The Dance Programme",
@@ -9323,9 +9581,42 @@
       "dataNote": null
     },
     {
+      "key": "chaofah:6E15B4DC",
+      "id": "6E15B4DC",
+      "sourceRow": 265,
+      "campus": "chaofah",
+      "title": "Dance_Cheerleading: Years 3 & 4",
+      "section": "HeadStart Fee Paid ECAs: The Dance Programme",
+      "group": "HeadStart Fee Paid ECAs at Chaofah City Campus *These ECAs are led by HeadStart Teaching Staff",
+      "kind": "paid-headstart",
+      "quotaBased": false,
+      "feeThb": 6000,
+      "teacher": "Teerapan Tuantin",
+      "location": "Fitness Studio",
+      "capacityMin": 4,
+      "capacityMax": 14,
+      "grades": [
+        "year-3",
+        "year-4"
+      ],
+      "sessions": [
+        {
+          "day": "monday",
+          "start": "16:30",
+          "end": "17:20",
+          "startMinutes": 990,
+          "endMinutes": 1040
+        }
+      ],
+      "offCampus": false,
+      "invitationOnly": false,
+      "selectable": true,
+      "dataNote": null
+    },
+    {
       "key": "chaofah:613AE1FC",
       "id": "613AE1FC",
-      "sourceRow": 263,
+      "sourceRow": 266,
       "campus": "chaofah",
       "title": "Dance_Gymnastics: Reception",
       "section": "HeadStart Fee Paid ECAs: The Dance Programme",
@@ -9333,7 +9624,7 @@
       "kind": "paid-headstart",
       "quotaBased": false,
       "feeThb": 5300,
-      "teacher": "Teerapan Tuantin,",
+      "teacher": "Teerapan Tuantin, Napasorn Faipechr (Nan)",
       "location": "Primary Hall",
       "capacityMin": 4,
       "capacityMax": 14,
@@ -9357,7 +9648,7 @@
     {
       "key": "chaofah:265345AE",
       "id": "265345AE",
-      "sourceRow": 264,
+      "sourceRow": 267,
       "campus": "chaofah",
       "title": "Dance_White Ballet: Early Years",
       "section": "HeadStart Fee Paid ECAs: The Dance Programme",
@@ -9365,7 +9656,7 @@
       "kind": "paid-headstart",
       "quotaBased": false,
       "feeThb": 5300,
-      "teacher": "Claire Hackston,",
+      "teacher": "Claire Hackston, Jantarat Janta (Oi)",
       "location": "Dance & Drama",
       "capacityMin": 4,
       "capacityMax": 14,
@@ -9387,9 +9678,42 @@
       "dataNote": null
     },
     {
+      "key": "chaofah:F72A8C39",
+      "id": "F72A8C39",
+      "sourceRow": 268,
+      "campus": "chaofah",
+      "title": "Dance_Hip Hop: Years 1 & 2",
+      "section": "HeadStart Fee Paid ECAs: The Dance Programme",
+      "group": "HeadStart Fee Paid ECAs at Chaofah City Campus *These ECAs are led by HeadStart Teaching Staff",
+      "kind": "paid-headstart",
+      "quotaBased": false,
+      "feeThb": 6500,
+      "teacher": "Teerapan Tuantin, Alicia Guillen",
+      "location": "Primary Hall",
+      "capacityMin": 4,
+      "capacityMax": 14,
+      "grades": [
+        "year-1",
+        "year-2"
+      ],
+      "sessions": [
+        {
+          "day": "tuesday",
+          "start": "15:30",
+          "end": "16:20",
+          "startMinutes": 930,
+          "endMinutes": 980
+        }
+      ],
+      "offCampus": false,
+      "invitationOnly": false,
+      "selectable": true,
+      "dataNote": null
+    },
+    {
       "key": "chaofah:FE1A9871",
       "id": "FE1A9871",
-      "sourceRow": 265,
+      "sourceRow": 269,
       "campus": "chaofah",
       "title": "Dance_Blue Ballet: Years 3 & 4",
       "section": "HeadStart Fee Paid ECAs: The Dance Programme",
@@ -9422,7 +9746,7 @@
     {
       "key": "chaofah:C7E04A9B",
       "id": "C7E04A9B",
-      "sourceRow": 266,
+      "sourceRow": 270,
       "campus": "chaofah",
       "title": "Dance_Cheerleading: Years 1 & 2",
       "section": "HeadStart Fee Paid ECAs: The Dance Programme",
@@ -9455,7 +9779,7 @@
     {
       "key": "chaofah:3D4A7D53",
       "id": "3D4A7D53",
-      "sourceRow": 267,
+      "sourceRow": 271,
       "campus": "chaofah",
       "title": "Dance_Jazz: Years 5 & 6",
       "section": "HeadStart Fee Paid ECAs: The Dance Programme",
@@ -9488,7 +9812,7 @@
     {
       "key": "chaofah:4054D6A8",
       "id": "4054D6A8",
-      "sourceRow": 268,
+      "sourceRow": 272,
       "campus": "chaofah",
       "title": "Dance_Street Jazz: Years 7 to 13",
       "section": "HeadStart Fee Paid ECAs: The Dance Programme",
@@ -9526,7 +9850,7 @@
     {
       "key": "chaofah:8FA9674D",
       "id": "8FA9674D",
-      "sourceRow": 269,
+      "sourceRow": 273,
       "campus": "chaofah",
       "title": "Dance_Tiny Tots Dance & Play: Preschool (30 minutes)",
       "section": "HeadStart Fee Paid ECAs: The Dance Programme",
@@ -9534,7 +9858,7 @@
       "kind": "paid-headstart",
       "quotaBased": false,
       "feeThb": 5300,
-      "teacher": "Claire Hackston,",
+      "teacher": "Claire Hackston, Suphakchaya Sukkittiyo (Jib)",
       "location": "Primary Hall",
       "capacityMin": 4,
       "capacityMax": 8,
@@ -9558,7 +9882,7 @@
     {
       "key": "chaofah:1E5DD97F",
       "id": "1E5DD97F",
-      "sourceRow": 270,
+      "sourceRow": 274,
       "campus": "chaofah",
       "title": "Dance_Hip Hop: Early Years & Reception",
       "section": "HeadStart Fee Paid ECAs: The Dance Programme",
@@ -9566,7 +9890,7 @@
       "kind": "paid-headstart",
       "quotaBased": false,
       "feeThb": 5300,
-      "teacher": "Teerapan Tuantin,",
+      "teacher": "Teerapan Tuantin, Rungnapha Detpakdee (Ple)",
       "location": "Dance & Drama",
       "capacityMin": 4,
       "capacityMax": 14,
@@ -9591,7 +9915,7 @@
     {
       "key": "chaofah:E96F76EE",
       "id": "E96F76EE",
-      "sourceRow": 271,
+      "sourceRow": 275,
       "campus": "chaofah",
       "title": "Dance_Jazz: Years 1 & 2",
       "section": "HeadStart Fee Paid ECAs: The Dance Programme",
@@ -9624,7 +9948,7 @@
     {
       "key": "chaofah:CB2A051A",
       "id": "CB2A051A",
-      "sourceRow": 272,
+      "sourceRow": 276,
       "campus": "chaofah",
       "title": "Dance_Hip Hop: Years 3 & 4",
       "section": "HeadStart Fee Paid ECAs: The Dance Programme",
@@ -9632,7 +9956,7 @@
       "kind": "paid-headstart",
       "quotaBased": false,
       "feeThb": 6500,
-      "teacher": "Teerapan Tuantin,",
+      "teacher": "Teerapan Tuantin",
       "location": "Dance & Drama",
       "capacityMin": 4,
       "capacityMax": 14,
@@ -9657,7 +9981,7 @@
     {
       "key": "chaofah:0DE82A64",
       "id": "0DE82A64",
-      "sourceRow": 273,
+      "sourceRow": 277,
       "campus": "chaofah",
       "title": "Dance_Aerial Hammock Beginners: Years 3 to 6",
       "section": "HeadStart Fee Paid ECAs: The Dance Programme",
@@ -9692,7 +10016,7 @@
     {
       "key": "chaofah:7E9D6834",
       "id": "7E9D6834",
-      "sourceRow": 274,
+      "sourceRow": 278,
       "campus": "chaofah",
       "title": "Dance_Jazz: Early Years & Reception",
       "section": "HeadStart Fee Paid ECAs: The Dance Programme",
@@ -9725,7 +10049,7 @@
     {
       "key": "chaofah:E9752416",
       "id": "E9752416",
-      "sourceRow": 275,
+      "sourceRow": 279,
       "campus": "chaofah",
       "title": "Dance_Purple Ballet: Years 1 & 2",
       "section": "HeadStart Fee Paid ECAs: The Dance Programme",
@@ -9758,7 +10082,7 @@
     {
       "key": "chaofah:C1E67439",
       "id": "C1E67439",
-      "sourceRow": 276,
+      "sourceRow": 280,
       "campus": "chaofah",
       "title": "Dance_Contemporary: Years 3 to 6",
       "section": "HeadStart Fee Paid ECAs: The Dance Programme",
@@ -9793,7 +10117,7 @@
     {
       "key": "chaofah:A6085742",
       "id": "A6085742",
-      "sourceRow": 277,
+      "sourceRow": 281,
       "campus": "chaofah",
       "title": "Dance_Tiny Cheer: Early Years & Reception",
       "section": "HeadStart Fee Paid ECAs: The Dance Programme",
@@ -9826,7 +10150,7 @@
     {
       "key": "chaofah:8C61DF27",
       "id": "8C61DF27",
-      "sourceRow": 278,
+      "sourceRow": 282,
       "campus": "chaofah",
       "title": "Dance_Black Ballet: Years 5 & 6",
       "section": "HeadStart Fee Paid ECAs: The Dance Programme",
@@ -9859,7 +10183,7 @@
     {
       "key": "chaofah:C620A03D",
       "id": "C620A03D",
-      "sourceRow": 279,
+      "sourceRow": 283,
       "campus": "chaofah",
       "title": "Dance_Hip Hop: Years 5 & 6",
       "section": "HeadStart Fee Paid ECAs: The Dance Programme",
@@ -9892,7 +10216,7 @@
     {
       "key": "chaofah:6DF08500",
       "id": "6DF08500",
-      "sourceRow": 281,
+      "sourceRow": 286,
       "campus": "chaofah",
       "title": "LAMDA_Public Speaking: Years 3 to 6",
       "section": "HeadStart Fee Paid ECAs: LAMDA (London Academy of Music and Dramatic Arts)",
@@ -9925,9 +10249,42 @@
       "dataNote": null
     },
     {
+      "key": "chaofah:BEBD8D57",
+      "id": "BEBD8D57",
+      "sourceRow": 287,
+      "campus": "chaofah",
+      "title": "LAMDA_Introductory: Years 1 & 2",
+      "section": "HeadStart Fee Paid ECAs: LAMDA (London Academy of Music and Dramatic Arts)",
+      "group": "HeadStart Fee Paid ECAs at Chaofah City Campus *These ECAs are led by HeadStart Teaching Staff",
+      "kind": "paid-headstart",
+      "quotaBased": false,
+      "feeThb": 6500,
+      "teacher": "Joseph Brookes, Kimberley Quince",
+      "location": "Year 1 Blue",
+      "capacityMin": 4,
+      "capacityMax": 10,
+      "grades": [
+        "year-1",
+        "year-2"
+      ],
+      "sessions": [
+        {
+          "day": "thursday",
+          "start": "15:30",
+          "end": "16:20",
+          "startMinutes": 930,
+          "endMinutes": 980
+        }
+      ],
+      "offCampus": false,
+      "invitationOnly": false,
+      "selectable": true,
+      "dataNote": null
+    },
+    {
       "key": "chaofah:FC736A10",
       "id": "FC736A10",
-      "sourceRow": 282,
+      "sourceRow": 288,
       "campus": "chaofah",
       "title": "LAMDA_Acting (Grades 1-5): Years 7 to 13",
       "section": "HeadStart Fee Paid ECAs: LAMDA (London Academy of Music and Dramatic Arts)",
@@ -9935,7 +10292,7 @@
       "kind": "paid-headstart",
       "quotaBased": false,
       "feeThb": 6500,
-      "teacher": "Joel Adams,",
+      "teacher": "Joel Adams",
       "location": "Maths 1",
       "capacityMin": 4,
       "capacityMax": 8,
@@ -9965,7 +10322,7 @@
     {
       "key": "chaofah:C8641F0B",
       "id": "C8641F0B",
-      "sourceRow": 283,
+      "sourceRow": 289,
       "campus": "chaofah",
       "title": "LAMDA_Acting (Advanced Grades 6-8): Years 7 to 13",
       "section": "HeadStart Fee Paid ECAs: LAMDA (London Academy of Music and Dramatic Arts)",
@@ -10003,7 +10360,7 @@
     {
       "key": "chaofah:21FD68C5",
       "id": "21FD68C5",
-      "sourceRow": 284,
+      "sourceRow": 290,
       "campus": "chaofah",
       "title": "LAMDA_Performing: Years 3 to 6 - Group 1",
       "section": "HeadStart Fee Paid ECAs: LAMDA (London Academy of Music and Dramatic Arts)",
@@ -10011,7 +10368,7 @@
       "kind": "paid-headstart",
       "quotaBased": false,
       "feeThb": 6000,
-      "teacher": "Joel Adams,",
+      "teacher": "Joel Adams",
       "location": "Year 6 White",
       "capacityMin": 4,
       "capacityMax": 12,
@@ -10038,7 +10395,7 @@
     {
       "key": "chaofah:EAB2790F",
       "id": "EAB2790F",
-      "sourceRow": 285,
+      "sourceRow": 291,
       "campus": "chaofah",
       "title": "LAMDA_Performing: Years 3 to 6 - Group 2",
       "section": "HeadStart Fee Paid ECAs: LAMDA (London Academy of Music and Dramatic Arts)",
@@ -10073,7 +10430,7 @@
     {
       "key": "chaofah:61BEA793",
       "id": "61BEA793",
-      "sourceRow": 286,
+      "sourceRow": 292,
       "campus": "chaofah",
       "title": "LAMDA_Devising Drama: Years 5 to 9",
       "section": "HeadStart Fee Paid ECAs: LAMDA (London Academy of Music and Dramatic Arts)",
@@ -10109,7 +10466,7 @@
     {
       "key": "chaofah:BE2A2822",
       "id": "BE2A2822",
-      "sourceRow": 287,
+      "sourceRow": 293,
       "campus": "chaofah",
       "title": "LAMDA_Public Speaking Advanced: Years 7 to 13",
       "section": "HeadStart Fee Paid ECAs: LAMDA (London Academy of Music and Dramatic Arts)",
@@ -10147,7 +10504,7 @@
     {
       "key": "chaofah:A48B3E70",
       "id": "A48B3E70",
-      "sourceRow": 289,
+      "sourceRow": 295,
       "campus": "chaofah",
       "title": "Hobby Crafts and Jewelry Making: Years 4 to 7",
       "section": "HeadStart Fee Paid ECAs: Hobby Crafts",
@@ -10157,7 +10514,7 @@
       "feeThb": 6500,
       "teacher": "Airl Mindaro",
       "location": "Art 3",
-      "capacityMin": 5,
+      "capacityMin": 4,
       "capacityMax": 10,
       "grades": [
         "year-4",
@@ -10182,7 +10539,7 @@
     {
       "key": "chaofah:7A03DE59",
       "id": "7A03DE59",
-      "sourceRow": 290,
+      "sourceRow": 296,
       "campus": "chaofah",
       "title": "Crochet Club: Years 4 to 8",
       "section": "HeadStart Fee Paid ECAs: Hobby Crafts",
@@ -10190,7 +10547,7 @@
       "kind": "paid-headstart",
       "quotaBased": false,
       "feeThb": 6500,
-      "teacher": "Rebecca RobielosAyce Rico",
+      "teacher": "Rebecca Robielos, Ayce Rico",
       "location": "Year 6 White",
       "capacityMin": 4,
       "capacityMax": 12,
@@ -10218,7 +10575,7 @@
     {
       "key": "chaofah:D91E5A30",
       "id": "D91E5A30",
-      "sourceRow": 292,
+      "sourceRow": 298,
       "campus": "chaofah",
       "title": "Robotics_Years 1 to 3",
       "section": "HeadStart Fee Paid ECAs: Robotics",
@@ -10226,9 +10583,9 @@
       "kind": "paid-headstart",
       "quotaBased": false,
       "feeThb": 5450,
-      "teacher": "Wilson MayolaRoy Quemado",
+      "teacher": "Wilson Mayola, Roy Quemado",
       "location": "DT Clean Room",
-      "capacityMin": 5,
+      "capacityMin": 4,
       "capacityMax": 10,
       "grades": [
         "year-1",
@@ -10252,7 +10609,7 @@
     {
       "key": "chaofah:63F7C4BE",
       "id": "63F7C4BE",
-      "sourceRow": 293,
+      "sourceRow": 299,
       "campus": "chaofah",
       "title": "Robotics_Years 7 to 11",
       "section": "HeadStart Fee Paid ECAs: Robotics",
@@ -10262,7 +10619,7 @@
       "feeThb": 6000,
       "teacher": "Wilson Mayola",
       "location": "DT Clean Room",
-      "capacityMin": 5,
+      "capacityMin": 4,
       "capacityMax": 10,
       "grades": [
         "year-7",
@@ -10288,7 +10645,7 @@
     {
       "key": "chaofah:FA2B196D",
       "id": "FA2B196D",
-      "sourceRow": 294,
+      "sourceRow": 300,
       "campus": "chaofah",
       "title": "Robotics_Reception",
       "section": "HeadStart Fee Paid ECAs: Robotics",
@@ -10298,8 +10655,8 @@
       "feeThb": 4900,
       "teacher": "Wilson Mayola,",
       "location": "Art 3",
-      "capacityMin": 5,
-      "capacityMax": 8,
+      "capacityMin": 3,
+      "capacityMax": 7,
       "grades": [
         "reception"
       ],
@@ -10320,7 +10677,7 @@
     {
       "key": "chaofah:347EC805",
       "id": "347EC805",
-      "sourceRow": 295,
+      "sourceRow": 301,
       "campus": "chaofah",
       "title": "Robotics_Years 4 to 6",
       "section": "HeadStart Fee Paid ECAs: Robotics",
@@ -10330,7 +10687,7 @@
       "feeThb": 5450,
       "teacher": "Wilson Mayola",
       "location": "DT Clean Room",
-      "capacityMin": 5,
+      "capacityMin": 4,
       "capacityMax": 10,
       "grades": [
         "year-4",
@@ -10354,7 +10711,7 @@
     {
       "key": "chaofah:8B50AFD2",
       "id": "8B50AFD2",
-      "sourceRow": 296,
+      "sourceRow": 302,
       "campus": "chaofah",
       "title": "Robotics_Years 10 to 13",
       "section": "HeadStart Fee Paid ECAs: Robotics",
@@ -10364,7 +10721,7 @@
       "feeThb": 6000,
       "teacher": "Wilson Mayola",
       "location": "DT Clean Room",
-      "capacityMin": 5,
+      "capacityMin": 4,
       "capacityMax": 10,
       "grades": [
         "year-10",
@@ -10389,7 +10746,7 @@
     {
       "key": "chaofah:F2AC760E",
       "id": "F2AC760E",
-      "sourceRow": 298,
+      "sourceRow": 304,
       "campus": "chaofah",
       "title": "Thai Foreign Language: Years 1 to 3",
       "section": "HeadStart Fee Paid ECAs: Languages",
@@ -10423,7 +10780,7 @@
     {
       "key": "chaofah:0D95B8C3",
       "id": "0D95B8C3",
-      "sourceRow": 299,
+      "sourceRow": 305,
       "campus": "chaofah",
       "title": "Thai Foreign Language: Years 4 to 6",
       "section": "HeadStart Fee Paid ECAs: Languages",
@@ -10457,7 +10814,7 @@
     {
       "key": "chaofah:03CC3CC0",
       "id": "03CC3CC0",
-      "sourceRow": 300,
+      "sourceRow": 306,
       "campus": "chaofah",
       "title": "Russian First Language_Reading & Writing Foundations: Years 1 & 2",
       "section": "HeadStart Fee Paid ECAs: Languages",
@@ -10490,7 +10847,7 @@
     {
       "key": "chaofah:B64F21EA",
       "id": "B64F21EA",
-      "sourceRow": 301,
+      "sourceRow": 307,
       "campus": "chaofah",
       "title": "Explore Russian: Years 4 to 6",
       "section": "HeadStart Fee Paid ECAs: Languages",
@@ -10524,7 +10881,7 @@
     {
       "key": "chaofah:D0C97AF1",
       "id": "D0C97AF1",
-      "sourceRow": 303,
+      "sourceRow": 309,
       "campus": "chaofah",
       "title": "Warhammer Club：Years 4 to 9",
       "section": "HeadStart Fee Paid ECAs: Warhammer Club",
@@ -10534,8 +10891,8 @@
       "feeThb": 6000,
       "teacher": "Stephen Walker",
       "location": "English 2",
-      "capacityMin": 2,
-      "capacityMax": 4,
+      "capacityMin": 4,
+      "capacityMax": 6,
       "grades": [
         "year-4",
         "year-5",
@@ -10561,7 +10918,7 @@
     {
       "key": "chaofah:C7A1625B",
       "id": "C7A1625B",
-      "sourceRow": 307,
+      "sourceRow": 313,
       "campus": "chaofah",
       "title": "MMA_Brazilian Jiu Jitsu: Reception",
       "section": "Martial Arts: Brazilian Jiu Jitsu with Ben Royle",
@@ -10569,9 +10926,9 @@
       "kind": "external",
       "quotaBased": false,
       "feeThb": 4900,
-      "teacher": "Coach Mo",
+      "teacher": "Coach MoPornpan Leelapan (Fon)",
       "location": "Fitness Studio",
-      "capacityMin": 5,
+      "capacityMin": 4,
       "capacityMax": 14,
       "grades": [
         "reception"
@@ -10593,7 +10950,7 @@
     {
       "key": "chaofah:5E9F0CD1",
       "id": "5E9F0CD1",
-      "sourceRow": 308,
+      "sourceRow": 314,
       "campus": "chaofah",
       "title": "MMA_Brazilian Jiu Jitsu Beginners: Years 1 to 6",
       "section": "Martial Arts: Brazilian Jiu Jitsu with Ben Royle",
@@ -10630,7 +10987,7 @@
     {
       "key": "chaofah:A2D84B76",
       "id": "A2D84B76",
-      "sourceRow": 309,
+      "sourceRow": 315,
       "campus": "chaofah",
       "title": "MMA_Mixed Martial Arts: Years 5 to 13",
       "section": "Martial Arts: Brazilian Jiu Jitsu with Ben Royle",
@@ -10670,7 +11027,7 @@
     {
       "key": "chaofah:C2D8905F",
       "id": "C2D8905F",
-      "sourceRow": 311,
+      "sourceRow": 317,
       "campus": "chaofah",
       "title": "Flag Football: Years 1 to 4",
       "section": "Flag Football with Rush Sports",
@@ -10705,7 +11062,7 @@
     {
       "key": "chaofah:A93C74D0",
       "id": "A93C74D0",
-      "sourceRow": 312,
+      "sourceRow": 318,
       "campus": "chaofah",
       "title": "Flag Football: Years 7 to 13",
       "section": "Flag Football with Rush Sports",
@@ -10743,17 +11100,17 @@
     {
       "key": "chaofah:AC15B672",
       "id": "AC15B672",
-      "sourceRow": 314,
+      "sourceRow": 320,
       "campus": "chaofah",
-      "title": "Dynamic Kids_Reception",
+      "title": "Dynamic Kidz_Reception",
       "section": "Dynamic Kidz with Dynamic Gym",
       "group": "Fee Paid ECAs with Outside Providers at HeadStart Chaofah City Campus",
       "kind": "external",
       "quotaBased": false,
       "feeThb": 5300,
-      "teacher": "Tayla Kennedy",
+      "teacher": "Tayla KennedyNapasorn Faipechr (Nan)",
       "location": "Fitness Studio",
-      "capacityMin": 1,
+      "capacityMin": 4,
       "capacityMax": 7,
       "grades": [
         "reception"
@@ -10775,9 +11132,9 @@
     {
       "key": "chaofah:D76F49E1",
       "id": "D76F49E1",
-      "sourceRow": 315,
+      "sourceRow": 321,
       "campus": "chaofah",
-      "title": "Dynamic Kids_Years 3 to 6",
+      "title": "Dynamic Kidz_Years 3 to 6",
       "section": "Dynamic Kidz with Dynamic Gym",
       "group": "Fee Paid ECAs with Outside Providers at HeadStart Chaofah City Campus",
       "kind": "external",
@@ -10786,7 +11143,7 @@
       "teacher": "Tayla Kennedy",
       "location": "Fitness Studio",
       "capacityMin": 4,
-      "capacityMax": 18,
+      "capacityMax": 16,
       "grades": [
         "year-3",
         "year-4",
@@ -10810,7 +11167,7 @@
     {
       "key": "chaofah:D8C57A10",
       "id": "D8C57A10",
-      "sourceRow": 317,
+      "sourceRow": 323,
       "campus": "chaofah",
       "title": "AI Coding Lab_Primary A1: Years 2 to 6 (1 hour)",
       "section": "AI Coding Lab with Cyber Skill Phuket",
@@ -10846,7 +11203,7 @@
     {
       "key": "chaofah:15D8EA63",
       "id": "15D8EA63",
-      "sourceRow": 318,
+      "sourceRow": 324,
       "campus": "chaofah",
       "title": "AI Coding Lab_Secondary A1: Years 7 to 13 (1 hour)",
       "section": "AI Coding Lab with Cyber Skill Phuket",
@@ -10884,7 +11241,7 @@
     {
       "key": "chaofah:E1C904AF",
       "id": "E1C904AF",
-      "sourceRow": 319,
+      "sourceRow": 325,
       "campus": "chaofah",
       "title": "AI Coding Lab_ Primary A2: Years 2 to 6 (1 hour)",
       "section": "AI Coding Lab with Cyber Skill Phuket",
@@ -10920,7 +11277,7 @@
     {
       "key": "chaofah:63E0F7C4",
       "id": "63E0F7C4",
-      "sourceRow": 320,
+      "sourceRow": 326,
       "campus": "chaofah",
       "title": "AI Coding Lab_Secondary A2: Years 7 to 13 (1 hour)",
       "section": "AI Coding Lab with Cyber Skill Phuket",
@@ -10958,7 +11315,7 @@
     {
       "key": "chaofah:A13F6CB8",
       "id": "A13F6CB8",
-      "sourceRow": 321,
+      "sourceRow": 327,
       "campus": "chaofah",
       "title": "AI Coding Lab_ Primary A3: Years 2 to 6 (2 hours)",
       "section": "AI Coding Lab with Cyber Skill Phuket",
@@ -10994,7 +11351,7 @@
     {
       "key": "chaofah:D84A2591",
       "id": "D84A2591",
-      "sourceRow": 322,
+      "sourceRow": 328,
       "campus": "chaofah",
       "title": "AI Coding Lab_Secondary A3: Years 7 to 13 (2 hours)",
       "section": "AI Coding Lab with Cyber Skill Phuket",
@@ -11032,7 +11389,7 @@
     {
       "key": "chaofah:E0A64D29",
       "id": "E0A64D29",
-      "sourceRow": 323,
+      "sourceRow": 329,
       "campus": "chaofah",
       "title": "AI Coding Lab_Primary B1: Years 2 to 6 (1 hour)",
       "section": "AI Coding Lab with Cyber Skill Phuket",
@@ -11068,7 +11425,7 @@
     {
       "key": "chaofah:17BC58F0",
       "id": "17BC58F0",
-      "sourceRow": 324,
+      "sourceRow": 330,
       "campus": "chaofah",
       "title": "AI Coding Lab_Secondary B1: Years 7 to 13 (1 hour)",
       "section": "AI Coding Lab with Cyber Skill Phuket",
@@ -11106,7 +11463,7 @@
     {
       "key": "chaofah:C6D241AE",
       "id": "C6D241AE",
-      "sourceRow": 325,
+      "sourceRow": 331,
       "campus": "chaofah",
       "title": "AI Coding Lab_ Primary B2: Years 2 to 6 (1 hour)",
       "section": "AI Coding Lab with Cyber Skill Phuket",
@@ -11142,7 +11499,7 @@
     {
       "key": "chaofah:5A9E07D3",
       "id": "5A9E07D3",
-      "sourceRow": 326,
+      "sourceRow": 332,
       "campus": "chaofah",
       "title": "AI Coding Lab_Secondary B2: Years 7 to 13 (1 hour)",
       "section": "AI Coding Lab with Cyber Skill Phuket",
@@ -11180,7 +11537,7 @@
     {
       "key": "chaofah:CB2F5710",
       "id": "CB2F5710",
-      "sourceRow": 327,
+      "sourceRow": 333,
       "campus": "chaofah",
       "title": "AI Coding Lab_ Primary B3: Years 2 to 6 (2 hours)",
       "section": "AI Coding Lab with Cyber Skill Phuket",
@@ -11216,7 +11573,7 @@
     {
       "key": "chaofah:5A06D9EC",
       "id": "5A06D9EC",
-      "sourceRow": 328,
+      "sourceRow": 334,
       "campus": "chaofah",
       "title": "AI Coding Lab_Secondary B3: Years 7 to 13 (2 hours)",
       "section": "AI Coding Lab with Cyber Skill Phuket",
@@ -11254,7 +11611,7 @@
     {
       "key": "chaofah:29B650C7",
       "id": "29B650C7",
-      "sourceRow": 329,
+      "sourceRow": 335,
       "campus": "chaofah",
       "title": "AI Coding Lab_Primary C1: Years 2 to 6 (1 hour)",
       "section": "AI Coding Lab with Cyber Skill Phuket",
@@ -11290,7 +11647,7 @@
     {
       "key": "chaofah:94E17D3A",
       "id": "94E17D3A",
-      "sourceRow": 330,
+      "sourceRow": 336,
       "campus": "chaofah",
       "title": "AI Coding Lab_Secondary C1: Years 7 to 13 (1 hour)",
       "section": "AI Coding Lab with Cyber Skill Phuket",
@@ -11328,7 +11685,7 @@
     {
       "key": "chaofah:AC5F8041",
       "id": "AC5F8041",
-      "sourceRow": 331,
+      "sourceRow": 337,
       "campus": "chaofah",
       "title": "AI Coding Lab_ Primary C2: Years 2 to 6 (1 hour)",
       "section": "AI Coding Lab with Cyber Skill Phuket",
@@ -11364,7 +11721,7 @@
     {
       "key": "chaofah:D218B96E",
       "id": "D218B96E",
-      "sourceRow": 332,
+      "sourceRow": 338,
       "campus": "chaofah",
       "title": "AI Coding Lab_Secondary C2: Years 7 to 13 (1 hour)",
       "section": "AI Coding Lab with Cyber Skill Phuket",
@@ -11402,7 +11759,7 @@
     {
       "key": "chaofah:41F3CA75",
       "id": "41F3CA75",
-      "sourceRow": 333,
+      "sourceRow": 339,
       "campus": "chaofah",
       "title": "AI Coding Lab_ Primary C3: Years 2 to 6 (2 hours)",
       "section": "AI Coding Lab with Cyber Skill Phuket",
@@ -11438,7 +11795,7 @@
     {
       "key": "chaofah:F81D3AE2",
       "id": "F81D3AE2",
-      "sourceRow": 334,
+      "sourceRow": 340,
       "campus": "chaofah",
       "title": "AI Coding Lab_Secondary C3: Years 7 to 13 (2 hours)",
       "section": "AI Coding Lab with Cyber Skill Phuket",
@@ -11476,7 +11833,7 @@
     {
       "key": "chaofah:0F3D82BE",
       "id": "0F3D82BE",
-      "sourceRow": 335,
+      "sourceRow": 341,
       "campus": "chaofah",
       "title": "AI Coding Lab_ Primary D1: Years 2 to 6 (2 hours)",
       "section": "AI Coding Lab with Cyber Skill Phuket",
@@ -11512,7 +11869,7 @@
     {
       "key": "chaofah:B26E15D4",
       "id": "B26E15D4",
-      "sourceRow": 336,
+      "sourceRow": 342,
       "campus": "chaofah",
       "title": "AI Coding Lab_Secondary D1: Years 7 to 13 (2 hours)",
       "section": "AI Coding Lab with Cyber Skill Phuket",
@@ -11550,7 +11907,7 @@
     {
       "key": "chaofah:2F6A0BC9",
       "id": "2F6A0BC9",
-      "sourceRow": 338,
+      "sourceRow": 344,
       "campus": "chaofah",
       "title": "Brain Play_Reception - Group 1",
       "section": "Brain Play with Cyber Skill Phuket",
@@ -11582,7 +11939,7 @@
     {
       "key": "chaofah:9C315DE7",
       "id": "9C315DE7",
-      "sourceRow": 339,
+      "sourceRow": 345,
       "campus": "chaofah",
       "title": "Brain Play_Years 1 to 3 - Group 1",
       "section": "Brain Play with Cyber Skill Phuket",
@@ -11616,7 +11973,7 @@
     {
       "key": "chaofah:28C7D451",
       "id": "28C7D451",
-      "sourceRow": 340,
+      "sourceRow": 346,
       "campus": "chaofah",
       "title": "Brain Play_Reception - Group 2",
       "section": "Brain Play with Cyber Skill Phuket",
@@ -11648,7 +12005,7 @@
     {
       "key": "chaofah:95A06EFC",
       "id": "95A06EFC",
-      "sourceRow": 341,
+      "sourceRow": 347,
       "campus": "chaofah",
       "title": "Brain Play_Years 1 to 3 - Group 2",
       "section": "Brain Play with Cyber Skill Phuket",
@@ -11682,7 +12039,7 @@
     {
       "key": "chaofah:57D8B1AC",
       "id": "57D8B1AC",
-      "sourceRow": 343,
+      "sourceRow": 349,
       "campus": "chaofah",
       "title": "Chess Club_Beginners: Years 4 to 6 - Group 1",
       "section": "Chess Club",
@@ -11716,7 +12073,7 @@
     {
       "key": "chaofah:E24F9630",
       "id": "E24F9630",
-      "sourceRow": 344,
+      "sourceRow": 350,
       "campus": "chaofah",
       "title": "Chess Club_Intermediate: Years 3 to 13 - Group 1",
       "section": "Chess Club",
@@ -11758,7 +12115,7 @@
     {
       "key": "chaofah:1AF3D785",
       "id": "1AF3D785",
-      "sourceRow": 345,
+      "sourceRow": 351,
       "campus": "chaofah",
       "title": "Chess Club_Beginners: Years 1 to 3",
       "section": "Chess Club",
@@ -11792,7 +12149,7 @@
     {
       "key": "chaofah:B6094CEA",
       "id": "B6094CEA",
-      "sourceRow": 346,
+      "sourceRow": 352,
       "campus": "chaofah",
       "title": "Chess Club_Intermediate: Years 3 to 13 - Group 2",
       "section": "Chess Club",
@@ -11834,7 +12191,7 @@
     {
       "key": "chaofah:6D5B1F27",
       "id": "6D5B1F27",
-      "sourceRow": 347,
+      "sourceRow": 353,
       "campus": "chaofah",
       "title": "Chess Club_Beginners: Years 4 to 13",
       "section": "Chess Club",
@@ -11875,7 +12232,7 @@
     {
       "key": "chaofah:F83ECA40",
       "id": "F83ECA40",
-      "sourceRow": 348,
+      "sourceRow": 354,
       "campus": "chaofah",
       "title": "Chess Club_Advanced: Years 5 to 13",
       "section": "Chess Club",
@@ -11915,7 +12272,7 @@
     {
       "key": "chaofah:29C7D61B",
       "id": "29C7D61B",
-      "sourceRow": 349,
+      "sourceRow": 355,
       "campus": "chaofah",
       "title": "Chess Club_FUN-dementals: Years 3 to 13 (2 hours)",
       "section": "Chess Club",
@@ -11957,7 +12314,7 @@
     {
       "key": "chaofah:94AE03F8",
       "id": "94AE03F8",
-      "sourceRow": 350,
+      "sourceRow": 356,
       "campus": "chaofah",
       "title": "Chess Club_Advanced Chess Lab: Years 3 to 13 (3 hours)",
       "section": "Chess Club",
@@ -11999,7 +12356,7 @@
     {
       "key": "chaofah:A1D64E9B",
       "id": "A1D64E9B",
-      "sourceRow": 352,
+      "sourceRow": 358,
       "campus": "chaofah",
       "title": "Mind Craft: Years 4 to 6",
       "section": "Mind Craft with Maximise Child Development",
@@ -12033,7 +12390,7 @@
     {
       "key": "chaofah:ED95183F",
       "id": "ED95183F",
-      "sourceRow": 356,
+      "sourceRow": 362,
       "campus": "chaofah",
       "title": "Tennis_Reception - Monday",
       "section": "Tennis with Dome Tennis Club",
@@ -12065,7 +12422,7 @@
     {
       "key": "chaofah:0A7C6E14",
       "id": "0A7C6E14",
-      "sourceRow": 357,
+      "sourceRow": 363,
       "campus": "chaofah",
       "title": "Tennis_Years 1 to 6 - Monday",
       "section": "Tennis with Dome Tennis Club",
@@ -12102,7 +12459,7 @@
     {
       "key": "chaofah:C51F9AB8",
       "id": "C51F9AB8",
-      "sourceRow": 358,
+      "sourceRow": 364,
       "campus": "chaofah",
       "title": "Tennis_Years 7 to 13 - Monday",
       "section": "Tennis with Dome Tennis Club",
@@ -12140,7 +12497,7 @@
     {
       "key": "chaofah:7E3D40C5",
       "id": "7E3D40C5",
-      "sourceRow": 359,
+      "sourceRow": 365,
       "campus": "chaofah",
       "title": "Tennis_Years 1 to 6 - Tuesday",
       "section": "Tennis with Dome Tennis Club",
@@ -12177,7 +12534,7 @@
     {
       "key": "chaofah:A194F26D",
       "id": "A194F26D",
-      "sourceRow": 360,
+      "sourceRow": 366,
       "campus": "chaofah",
       "title": "Tennis_Years 7 to 13 - Tuesday",
       "section": "Tennis with Dome Tennis Club",
@@ -12215,7 +12572,7 @@
     {
       "key": "chaofah:D65BC703",
       "id": "D65BC703",
-      "sourceRow": 361,
+      "sourceRow": 367,
       "campus": "chaofah",
       "title": "Tennis_Reception - Wednesday",
       "section": "Tennis with Dome Tennis Club",
@@ -12247,7 +12604,7 @@
     {
       "key": "chaofah:62E80A9F",
       "id": "62E80A9F",
-      "sourceRow": 362,
+      "sourceRow": 368,
       "campus": "chaofah",
       "title": "Tennis_Years 1 to 6 - Wednesday",
       "section": "Tennis with Dome Tennis Club",
@@ -12284,7 +12641,7 @@
     {
       "key": "chaofah:F0C45D31",
       "id": "F0C45D31",
-      "sourceRow": 363,
+      "sourceRow": 369,
       "campus": "chaofah",
       "title": "Tennis_Years 7 to 13 - Wednesday",
       "section": "Tennis with Dome Tennis Club",
@@ -12322,7 +12679,7 @@
     {
       "key": "chaofah:3A9E7BF2",
       "id": "3A9E7BF2",
-      "sourceRow": 364,
+      "sourceRow": 370,
       "campus": "chaofah",
       "title": "Tennis_Years 1 to 6 - Thursday",
       "section": "Tennis with Dome Tennis Club",
@@ -12359,7 +12716,7 @@
     {
       "key": "chaofah:8F16C5DA",
       "id": "8F16C5DA",
-      "sourceRow": 365,
+      "sourceRow": 371,
       "campus": "chaofah",
       "title": "Tennis_Years 7 to 13 - Thursday",
       "section": "Tennis with Dome Tennis Club",
@@ -12397,7 +12754,7 @@
     {
       "key": "chaofah:E9A47C1D",
       "id": "E9A47C1D",
-      "sourceRow": 366,
+      "sourceRow": 372,
       "campus": "chaofah",
       "title": "Tennis_Years 1 to 6 - Friday",
       "section": "Tennis with Dome Tennis Club",
@@ -12434,7 +12791,7 @@
     {
       "key": "chaofah:35F8B260",
       "id": "35F8B260",
-      "sourceRow": 367,
+      "sourceRow": 373,
       "campus": "chaofah",
       "title": "Tennis_Years 7 to 13 - Friday",
       "section": "Tennis with Dome Tennis Club",
@@ -12472,7 +12829,7 @@
     {
       "key": "chaofah:B8E74F50",
       "id": "B8E74F50",
-      "sourceRow": 369,
+      "sourceRow": 375,
       "campus": "chaofah",
       "title": "Table Tennis_Masterclass Beginners: Years 4 to 9 - Group 1",
       "section": "Table Tennis with Phuket Table Tennis Club at BigC",
@@ -12509,7 +12866,7 @@
     {
       "key": "chaofah:46A0D2CB",
       "id": "46A0D2CB",
-      "sourceRow": 370,
+      "sourceRow": 376,
       "campus": "chaofah",
       "title": "Table Tennis_Masterclass Intermediate: Years 4 to 9 - Group 2",
       "section": "Table Tennis with Phuket Table Tennis Club at BigC",
@@ -12546,14 +12903,14 @@
     {
       "key": "chaofah:E97A4C65",
       "id": "E97A4C65",
-      "sourceRow": 372,
+      "sourceRow": 378,
       "campus": "chaofah",
       "title": "Go Karting Experience : Years 3 to 13 - Group 1",
       "section": "Go Karting with Formula Fun",
       "group": "Off-Campus ECAs with External Providers *Parents are required to collect their child at the off campus venue before the session is finished",
       "kind": "external",
       "quotaBased": false,
-      "feeThb": 13700,
+      "feeThb": 12600,
       "teacher": "Go Karting Coach",
       "location": "Formula Fun",
       "capacityMin": 4,
@@ -12588,14 +12945,14 @@
     {
       "key": "chaofah:2D9A4EC5",
       "id": "2D9A4EC5",
-      "sourceRow": 373,
+      "sourceRow": 379,
       "campus": "chaofah",
       "title": "Go Karting Advanced Rider: Years 3 to 13 - Group 1",
       "section": "Go Karting with Formula Fun",
       "group": "Off-Campus ECAs with External Providers *Parents are required to collect their child at the off campus venue before the session is finished",
       "kind": "external",
       "quotaBased": false,
-      "feeThb": 24700,
+      "feeThb": 23600,
       "teacher": "Go Karting Coach",
       "location": "Formula Fun",
       "capacityMin": 4,
@@ -12630,14 +12987,14 @@
     {
       "key": "chaofah:7C1E4A9D",
       "id": "7C1E4A9D",
-      "sourceRow": 374,
+      "sourceRow": 380,
       "campus": "chaofah",
       "title": "Go Karting Experience : Years 3 to 13 - Group 2",
       "section": "Go Karting with Formula Fun",
       "group": "Off-Campus ECAs with External Providers *Parents are required to collect their child at the off campus venue before the session is finished",
       "kind": "external",
       "quotaBased": false,
-      "feeThb": 13700,
+      "feeThb": 12600,
       "teacher": "Go Karting Coach",
       "location": "Formula Fun",
       "capacityMin": 4,
@@ -12672,14 +13029,14 @@
     {
       "key": "chaofah:F2B85C31",
       "id": "F2B85C31",
-      "sourceRow": 375,
+      "sourceRow": 381,
       "campus": "chaofah",
       "title": "Go Karting Advanced Rider: Years 3 to 13 - Group 2",
       "section": "Go Karting with Formula Fun",
       "group": "Off-Campus ECAs with External Providers *Parents are required to collect their child at the off campus venue before the session is finished",
       "kind": "external",
       "quotaBased": false,
-      "feeThb": 24700,
+      "feeThb": 23600,
       "teacher": "Go Karting Coach",
       "location": "Formula Fun",
       "capacityMin": 4,
@@ -15112,7 +15469,7 @@
       "kind": "eal",
       "quotaBased": false,
       "feeThb": 0,
-      "teacher": "Jerick Superioridad",
+      "teacher": "Eldon Lisondra",
       "location": "Primary EAL",
       "capacityMin": 2,
       "capacityMax": 24,
@@ -15121,7 +15478,7 @@
       ],
       "sessions": [
         {
-          "day": "wednesday",
+          "day": "monday",
           "start": "15:30",
           "end": "16:20",
           "startMinutes": 930,
@@ -18504,7 +18861,7 @@
       "kind": "paid-headstart",
       "quotaBased": false,
       "feeThb": 6500,
-      "teacher": "Salli Collins,",
+      "teacher": "Salli Collins, Monicca Aguila",
       "location": "Early Years Blue",
       "capacityMin": 4,
       "capacityMax": 8,
@@ -18573,7 +18930,7 @@
       "kind": "paid-headstart",
       "quotaBased": false,
       "feeThb": 6500,
-      "teacher": "Salli Collins,",
+      "teacher": "Salli Collins, Corinthian Mary Lanticse",
       "location": "Early Years Blue",
       "capacityMin": 4,
       "capacityMax": 8,
@@ -18677,7 +19034,7 @@
       "kind": "paid-headstart",
       "quotaBased": false,
       "feeThb": 4900,
-      "teacher": "Salli Collins,",
+      "teacher": "Salli Collins, Siwapha Thatwisai (Farlin)",
       "location": "Early Years Blue",
       "capacityMin": 4,
       "capacityMax": 6,
@@ -21478,7 +21835,7 @@
       "group": "Off-Campus ECAs with External Providers *Parents are required to collect their child at the off campus venue before the session is finished",
       "kind": "external",
       "quotaBased": false,
-      "feeThb": 13700,
+      "feeThb": 12600,
       "teacher": "Go Karting Coach,",
       "location": "Formula Fun",
       "capacityMin": 4,
@@ -21516,7 +21873,7 @@
       "group": "Off-Campus ECAs with External Providers *Parents are required to collect their child at the off campus venue before the session is finished",
       "kind": "external",
       "quotaBased": false,
-      "feeThb": 24700,
+      "feeThb": 23600,
       "teacher": "Go Karting Coach,",
       "location": "Formula Fun",
       "capacityMin": 4,
@@ -21554,7 +21911,7 @@
       "group": "Off-Campus ECAs with External Providers *Parents are required to collect their child at the off campus venue before the session is finished",
       "kind": "external",
       "quotaBased": false,
-      "feeThb": 13700,
+      "feeThb": 12600,
       "teacher": "Go Karting Coach,",
       "location": "Formula Fun",
       "capacityMin": 4,
@@ -21592,7 +21949,7 @@
       "group": "Off-Campus ECAs with External Providers *Parents are required to collect their child at the off campus venue before the session is finished",
       "kind": "external",
       "quotaBased": false,
-      "feeThb": 24700,
+      "feeThb": 23600,
       "teacher": "Go Karting Coach,",
       "location": "Formula Fun",
       "capacityMin": 4,

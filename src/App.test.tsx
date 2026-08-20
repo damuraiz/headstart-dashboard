@@ -58,7 +58,7 @@ describe('app flow', () => {
     }));
     render(<App />);
     expect(screen.getByRole('heading', { name: 'The school updated the ECA catalogue' })).toBeInTheDocument();
-    expect(screen.getByText(/6 activities added, 15 no longer listed and 111 updated/)).toBeInTheDocument();
+    expect(screen.getByText(/4 activities added, 1 returned, 0 no longer listed and 35 updated/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Got it' }));
     expect(screen.queryByRole('heading', { name: 'The school updated the ECA catalogue' })).not.toBeInTheDocument();
     expect(localStorage.getItem('headstart-eca-picker:v2')).toMatch(/"announcementRevisionSeen":"[a-f0-9]{64}"/);
@@ -70,15 +70,52 @@ describe('app flow', () => {
       locale: 'en',
       activeChildId: 'kid',
       children: [{
+        id: 'kid', campus: 'chaofah', grade: 'year-7', nickname: 'Kira', specialPrograms: [], selectedActivityIds: ['chaofah:130673EB'],
+      }],
+    }));
+    const { container } = render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Review family summary' }));
+    expect(screen.getByText('PISAC_Volleyball: Years 7 to 9')).toBeInTheDocument();
+    expect(screen.getByText('No longer listed by the school')).toBeInTheDocument();
+    expect(container.querySelector('.family-total strong')).toHaveTextContent('0');
+    fireEvent.click(screen.getByRole('button', { name: 'Remove from plan' }));
+    expect(screen.queryByText('PISAC_Volleyball: Years 7 to 9')).not.toBeInTheDocument();
+  });
+
+  it('keeps an eligible restored VAPP choice active until the family reviews it', () => {
+    localStorage.setItem('headstart-eca-picker:v1', JSON.stringify({
+      version: 1,
+      locale: 'en',
+      activeChildId: 'kid',
+      children: [{
+        id: 'kid', campus: 'chaofah', grade: 'year-7', nickname: 'Kira', specialPrograms: ['vapp'], selectedActivityIds: ['chaofah:1094666D'],
+      }],
+    }));
+    const { container } = render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Review family summary' }));
+    expect(screen.getAllByText('Drama VAPP Theatre Play: Years 7 to13').length).toBeGreaterThan(0);
+    expect(screen.getByText('Listed by the school again; please review the updated activity')).toBeInTheDocument();
+    expect(screen.getByText(/Programme type or included allowance changed/)).toBeInTheDocument();
+    expect(container.querySelector('.family-total strong')).toHaveTextContent('0');
+    fireEvent.click(screen.getByRole('button', { name: 'Changes reviewed' }));
+    expect(screen.queryByText('Listed by the school again; please review the updated activity')).not.toBeInTheDocument();
+    expect(screen.getByText('Drama VAPP Theatre Play: Years 7 to13')).toBeInTheDocument();
+  });
+
+  it('retains but excludes a restored VAPP choice when VAPP is not assigned', () => {
+    localStorage.setItem('headstart-eca-picker:v1', JSON.stringify({
+      version: 1,
+      locale: 'en',
+      activeChildId: 'kid',
+      children: [{
         id: 'kid', campus: 'chaofah', grade: 'year-7', nickname: 'Kira', specialPrograms: [], selectedActivityIds: ['chaofah:1094666D'],
       }],
     }));
     const { container } = render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'Review family summary' }));
-    expect(screen.getByText('Drama Club: Years 7 to 13')).toBeInTheDocument();
-    expect(screen.getByText('No longer listed by the school')).toBeInTheDocument();
+    expect(screen.getByText('Listed by the school again; please review the updated activity')).toBeInTheDocument();
+    expect(screen.getByText(/No longer listed for this class/)).toBeInTheDocument();
     expect(container.querySelector('.family-total strong')).toHaveTextContent('0');
-    fireEvent.click(screen.getByRole('button', { name: 'Remove from plan' }));
-    expect(screen.queryByText('Drama Club: Years 7 to 13')).not.toBeInTheDocument();
+    expect(localStorage.getItem('headstart-eca-picker:v2')).toContain('chaofah:1094666D');
   });
 });

@@ -14,7 +14,7 @@ interface SelectionReviewProps {
 export function SelectionReview({ locale, issues, onRemove, onFindReplacement, onMarkReviewed }: SelectionReviewProps) {
   if (!issues.length) return null;
   const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
-  const hasCatalogChanges = issues.some((issue) => issue.type === 'changed');
+  const hasCatalogChanges = issues.some((issue) => issue.type === 'changed' || issue.type === 'restored');
 
   return (
     <section className="selection-review" aria-label={t('needsReview')}>
