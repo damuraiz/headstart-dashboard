@@ -58,7 +58,7 @@ describe('app flow', () => {
     }));
     render(<App />);
     expect(screen.getByRole('heading', { name: 'The school updated the ECA catalogue' })).toBeInTheDocument();
-    expect(screen.getByText(/4 activities added, 1 returned, 0 no longer listed and 35 updated/)).toBeInTheDocument();
+    expect(screen.getByText(/4 activities added, 0 returned, 2 no longer listed and 29 updated/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Got it' }));
     expect(screen.queryByRole('heading', { name: 'The school updated the ECA catalogue' })).not.toBeInTheDocument();
     expect(localStorage.getItem('headstart-eca-picker:v2')).toMatch(/"announcementRevisionSeen":"[a-f0-9]{64}"/);

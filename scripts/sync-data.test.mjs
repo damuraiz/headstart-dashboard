@@ -157,22 +157,32 @@ test('committed snapshot contains both campuses, unique IDs and an anomaly repor
   assert.ok(snapshot.activities.some((activity) => activity.campus === 'cherngtalay'));
   assert.ok(snapshot.activities.every((activity) => !/for parents|parents only/i.test(`${activity.group} ${activity.title}`)));
   assert.ok(snapshot.activities.every((activity) => !isSpreadsheetError(activity.title)));
-  assert.equal(snapshot.activities.length, 581);
-  assert.equal(snapshot.retiredActivities.length, 14);
+  assert.equal(snapshot.activities.length, 583);
+  assert.equal(snapshot.retiredActivities.length, 16);
   assert.deepEqual(snapshot.changeSummary, {
-    added: 4, restored: 1, retired: 0, changed: 35, scheduleChanges: 1, feeChanges: 9, gradeChanges: 0,
+    added: 4, restored: 0, retired: 2, changed: 29, scheduleChanges: 1, feeChanges: 12, gradeChanges: 0,
   });
   assert.equal(snapshot.activities.find((activity) => activity.key === 'chaofah:BA88DD81')?.selectable, true);
   assert.equal(snapshot.activities.find((activity) => activity.key === 'chaofah:B418C6F5')?.kind, 'vapp');
   assert.equal(snapshot.activities.find((activity) => activity.key === 'chaofah:1094666D')?.kind, 'vapp');
   assert.equal(snapshot.activities.find((activity) => activity.key === 'chaofah:BEBD8D57')?.kind, 'paid-headstart');
   assert.equal(snapshot.activities.find((activity) => activity.key === 'chaofah:951e86e7')?.feeThb, 0);
+  assert.equal(snapshot.activities.find((activity) => activity.key === 'chaofah:951e86e7')?.quotaBased, true);
   assert.deepEqual(snapshot.activities.find((activity) => activity.key === 'cherngtalay:63B9E471')?.sessions.map((session) => session.day), ['monday']);
+  assert.equal(snapshot.activities.find((activity) => activity.key === 'chaofah:5D73F1A8')?.title, 'Touch Rugby: Years 2 & 3');
+  assert.equal(snapshot.activities.find((activity) => activity.key === 'chaofah:D96B45F7')?.title, 'Volleyball: Years 7 to 9');
+  assert.equal(snapshot.activities.find((activity) => activity.key === 'cherngtalay:F03D52AC')?.feeThb, 6_500);
+  assert.deepEqual(snapshot.activities.find((activity) => activity.key === 'cherngtalay:D0C49E35')?.sessions, [{
+    day: 'friday', start: '15:10', end: '16:00', startMinutes: 910, endMinutes: 960,
+  }]);
   assert.equal(snapshot.retiredActivities.some((entry) => entry.activity.key === 'chaofah:1094666D'), false);
   assert.equal(snapshot.retiredActivities.some((entry) => entry.activity.key === 'chaofah:130673EB'), true);
+  assert.equal(snapshot.retiredActivities.some((entry) => entry.activity.key === 'chaofah:408BD35C'), true);
+  assert.equal(snapshot.retiredActivities.some((entry) => entry.activity.key === 'cherngtalay:CDD96F3F'), true);
   assert.equal(report.activityCount, snapshot.activities.length);
-  assert.equal(report.changes.restored.length, 1);
-  assert.equal(report.changes.restored[0].key, 'chaofah:1094666D');
+  assert.equal(report.changes.added.length, 4);
+  assert.equal(report.changes.restored.length, 0);
+  assert.equal(report.changes.retired.length, 2);
   assert.equal(report.blockingErrorCount, 0);
   assert.ok(Array.isArray(report.warnings));
 });
