@@ -74,6 +74,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .dates-card strong, .dates-card span { display: block; }
 .dates-card strong { color: var(--navy); font-size: 1.2rem; line-height: 1.4; }
 .dates-card span { margin-top: 11px; color: var(--muted); }
+.booking-schedule > p:not(.eyebrow) { margin: 12px 0 0; }
+.booking-schedule a, .booking-schedule summary, .school-info summary { color: var(--navy); font-weight: 700; }
+.booking-schedule summary, .school-info summary { cursor: pointer; }
+.booking-rounds { display: grid; gap: 7px; margin: 12px 0; }
+.booking-rounds dt { font-weight: 700; }
+.booking-rounds dd { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
 .disclaimer-strip { width: min(1130px, calc(100% - 72px)); margin: -27px auto 68px; padding: 19px 25px; position: relative; z-index: 2; display: flex; align-items: flex-start; gap: 15px; background: var(--navy); color: white; border-radius: 9px; box-shadow: 0 13px 35px rgba(8,63,97,.2); }
 .disclaimer-strip svg { flex: 0 0 auto; color: var(--gold); margin-top: 2px; }
 .disclaimer-strip strong { color: var(--gold); }
@@ -87,6 +93,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .catalog-update-actions .text-button { min-height: 34px; }
 
 .children-section { padding-bottom: 80px; }
+.children-actions, .catalog-heading-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 10px; }
+.catalog-heading-actions .button { min-height: 36px; padding: 6px 11px; font-size: .9rem; }
+.catalog-heading-actions .button[aria-pressed="true"] { background: var(--sky); border-color: var(--navy); }
+.school-info { margin-bottom: 26px; padding: 15px 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.school-info p { margin: 7px 0 0; color: var(--muted); }
+.school-tag { color: var(--navy); background: var(--sky); }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 28px; }
 .section-heading h2 { margin: 0; }
 .children-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
@@ -226,8 +238,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .site-footer > div:first-child { display: flex; flex-direction: column; }
 .site-footer span { color: #aac3cf; }
 .footer-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 18px; }
-.footer-links a, .footer-links button { display: inline-flex; align-items: center; gap: 5px; border: 0; background: none; color: #d9e7ed; padding: 0; cursor: pointer; text-decoration: none; }
-.footer-links a:hover, .footer-links button:hover { color: var(--gold); }
+.footer-links > a, .footer-links > button { display: inline-flex; align-items: center; gap: 5px; border: 0; background: none; color: #d9e7ed; padding: 0; cursor: pointer; text-decoration: none; }
+.footer-links > a:hover, .footer-links > button:hover { color: var(--gold); }
 
 .modal-backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: rgba(4, 31, 47, .62); }
 .modal { width: min(610px, 100%); max-height: calc(100vh - 40px); overflow: auto; padding: 29px; border: 1px solid rgba(255,255,255,.42); border-radius: 11px; background: var(--paper); box-shadow: 0 10px 25px rgba(4,31,47,.18), 0 34px 90px rgba(4,31,47,.27); }
@@ -249,6 +261,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .conflict-pair { display: flex; flex-direction: column; gap: 9px; padding: 16px; background: var(--sky); color: var(--navy); border-radius: 7px; }
 .conflict-pair span { color: var(--gold); font-size: 1.3rem; }
 .toast { position: fixed; z-index: 200; left: 50%; bottom: 30px; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; padding: 12px 18px; border-radius: 7px; background: var(--green); color: white; box-shadow: var(--shadow); }
+.analytics-panel { position: fixed; z-index: 60; inset: auto 20px 18px auto; width: min(390px, calc(100% - 40px)); padding: 17px 19px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); box-shadow: var(--shadow-lg); color: #173142; }
+.analytics-panel strong { color: var(--navy); }
+.analytics-panel p { margin: 7px 0 0; }
+.analytics-panel .modal-actions { flex-wrap: wrap; margin-top: 13px; }
 
 @media (max-width: 900px) {
   .content-width { width: min(100% - 30px, 720px); }

@@ -6,8 +6,8 @@ import type { ReviewIssue } from '../lib/catalog-review';
 interface SelectionReviewProps {
   locale: Locale;
   issues: ReviewIssue[];
-  onRemove: (activityId: string) => void;
-  onFindReplacement: (day: Weekday | null) => void;
+  onRemove?: (activityId: string) => void;
+  onFindReplacement?: (day: Weekday | null) => void;
   onMarkReviewed?: () => void;
 }
 
@@ -30,7 +30,7 @@ export function SelectionReview({ locale, issues, onRemove, onFindReplacement, o
               <span>{t(issue.reason)}</span>
               {issue.details.length > 0 && <small>{issue.details.map((detail) => t(detail)).join(' · ')}</small>}
             </div>
-            {issue.removable && issue.activityId && (
+            {issue.removable && issue.activityId && onRemove && onFindReplacement && (
               <div className="selection-review-actions no-print">
                 <button type="button" className="text-button" onClick={() => onFindReplacement(issue.day)}><Search size={15} />{t('findReplacement')}</button>
                 <button type="button" className="text-button danger" onClick={() => onRemove(issue.activityId!)}><Trash2 size={15} />{t('removeFromPlan')}</button>

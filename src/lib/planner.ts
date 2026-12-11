@@ -8,9 +8,14 @@ import type {
   TimeFilter,
   Weekday,
 } from '../types';
+import period from '../data/period.json';
 
-export const FREE_ECA_LIMIT = 2;
-export const EXTRA_HEADSTART_FEE = 5_000;
+export const term1Pricing = { freeLimit: 2, extraFeeThb: 5_000 };
+
+export function schoolSection(grade: Grade): 'foundation' | 'primary' | 'secondary' {
+  if (!grade.startsWith('year-')) return 'foundation';
+  return Number(grade.slice(5)) <= 6 ? 'primary' : 'secondary';
+}
 
 export function formatGrade(grade: Grade): string {
   if (grade === 'preschool') return 'Preschool';
@@ -19,10 +24,16 @@ export function formatGrade(grade: Grade): string {
   return `Year ${grade.replace('year-', '')}`;
 }
 
-export function isEligibleForChild(activity: Activity, child: ChildProfile): boolean {
-  if (activity.campus !== child.campus || !activity.grades.includes(child.grade)) return false;
-  if (isSpecialKind(activity.kind) && !child.specialPrograms.includes(activity.kind)) return false;
+export function isEligibleForChild(activity: Activity, child: ChildProfile, includeSchoolPrograms = false): boolean {
+  if (activity.campus !== child.campus) return false;
+  const gradeNotListedForReservation = activity.schoolPlacement === 'reserved' && activity.grades.length === 0;
+  if (!activity.grades.includes(child.grade) && !gradeNotListedForReservation) return false;
+  if (isSpecialKind(activity.kind) && !includeSchoolPrograms && !child.specialPrograms.includes(activity.kind) && !isSchoolConfirmed(child, activity.key)) return false;
   return true;
+}
+
+export function isSchoolConfirmed(child: ChildProfile, activityId: string): boolean {
+  return child.schoolActivityIds?.includes(activityId) ?? false;
 }
 
 export function isSpecialKind(kind: ProgramKind): kind is 'booster' | 'vapp' | 'aen' | 'eal' {
@@ -41,27 +52,42 @@ export function getConflicts(target: Activity, selected: Activity[]): Activity[]
   return selected.filter((activity) => activity.key !== target.key && activitiesConflict(target, activity));
 }
 
-export function calculateChildPricing(selected: Activity[]) {
-  const quotaActivities = selected.filter((activity) => activity.quotaBased);
-  const paidActivities = selected.filter((activity) => !activity.quotaBased && activity.feeThb > 0);
-  const freeCount = Math.min(FREE_ECA_LIMIT, quotaActivities.length);
-  const extraCount = Math.max(0, quotaActivities.length - FREE_ECA_LIMIT);
-  const extraCost = extraCount * EXTRA_HEADSTART_FEE;
-  const paidCost = paidActivities.reduce((sum, activity) => sum + activity.feeThb, 0);
+export function calculateChildPricing(selected: Activity[], grade: Grade, archived = false) {
+  const rules = archived ? term1Pricing : period;
+  const useQuota = archived || schoolSection(grade) !== 'foundation';
+  const quotaActivities = useQuota ? selected.filter((activity) => activity.quotaBased) : [];
+  const boosters = archived ? [] : quotaActivities.filter((activity) => activity.kind === 'booster');
+  const programme = (activity: Activity) => activity.title.replace(/\s*[-_]?\s*Session\s*\d+\b.*$/i, '').trim().toLowerCase();
+  const assignedProgrammes = new Set(boosters.map(programme));
+  const academicProgrammes = new Set(boosters.filter((activity) => !/\bswim(?:ming)?\b/i.test(activity.title)).map(programme));
+  const ordinaryAllowance = Math.max(rules.freeLimit - assignedProgrammes.size, academicProgrammes.size >= 2 ? 1 : 0);
+  const freeKeys = new Set(quotaActivities.filter((activity) => archived || activity.kind !== 'booster')
+    .slice(0, ordinaryAllowance).map((activity) => activity.key));
 
-  return {
-    freeCount,
-    extraCount,
-    extraCost,
-    paidCost,
-    total: extraCost + paidCost,
-  };
+  const prices = new Map<string, number | null>();
+  let extraCount = 0;
+  let paidCost = 0;
+  let unknownFeeCount = 0;
+  for (const activity of selected) {
+    const isQuotaActivity = useQuota && activity.quotaBased && (archived || activity.kind !== 'booster');
+    const price = activity.feeThb === null ? null : isQuotaActivity
+      ? (freeKeys.has(activity.key) ? 0 : rules.extraFeeThb) : activity.feeThb;
+    prices.set(activity.key, price);
+    if (price === null) unknownFeeCount += 1;
+    else if (isQuotaActivity && price > 0) extraCount += 1;
+    else if (!isQuotaActivity) paidCost += price;
+  }
+  const freeCount = new Set(boosters.filter((activity) => prices.get(activity.key) === 0).map(programme)).size
+    + quotaActivities.filter((activity) => freeKeys.has(activity.key) && prices.get(activity.key) === 0).length;
+  const extraCost = extraCount * rules.extraFeeThb;
+  return { prices, freeCount, extraCount, extraCost, paidCost, unknownFeeCount, total: extraCost + paidCost };
 }
 
-export function getEffectivePrice(activity: Activity, selectedIds: string[]): number {
-  if (!activity.quotaBased) return activity.feeThb;
-  const quotaIndex = selectedIds.indexOf(activity.key);
-  return quotaIndex >= FREE_ECA_LIMIT ? EXTRA_HEADSTART_FEE : 0;
+export function getEffectivePrice(activity: Activity, selected: Activity[], grade: Grade, conflicts: Activity[]): number | null {
+  const replaceable = new Set(conflicts.map((item) => item.key));
+  const choices = selected.some((item) => item.key === activity.key)
+    ? selected : [...selected.filter((item) => !replaceable.has(item.key)), activity];
+  return calculateChildPricing(choices, grade).prices.get(activity.key) ?? null;
 }
 
 export function activityMatchesTime(activity: Activity, filter: TimeFilter): boolean {
@@ -78,6 +104,7 @@ export function activityMatchesTime(activity: Activity, filter: TimeFilter): boo
 
 export function activityMatchesCategory(activity: Activity, filter: CategoryFilter): boolean {
   if (filter === 'all') return true;
+  if (filter === 'schoolAssignments') return Boolean(activity.schoolPlacement);
   if (filter === 'headstart') return activity.kind === 'headstart' || activity.kind === 'booster';
   if (filter === 'paid') return activity.kind === 'paid-headstart';
   return activity.kind === filter;

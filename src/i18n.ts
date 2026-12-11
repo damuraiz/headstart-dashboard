@@ -1,4 +1,5 @@
 import type { Locale } from './types';
+import { termTranslations } from './term-i18n';
 
 const en = {
   appTitle: 'ECA Picker',
@@ -118,8 +119,10 @@ const en = {
   changesReviewed: 'The catalogue changes were marked as reviewed.',
 } as const;
 
-type TranslationKey = keyof typeof en;
-type Dictionary = Record<TranslationKey, string>;
+type BaseTranslationKey = keyof typeof en;
+type PeriodTranslationKey = keyof typeof termTranslations.en;
+type TranslationKey = BaseTranslationKey | PeriodTranslationKey;
+type Dictionary = Record<BaseTranslationKey, string>;
 
 const ru: Dictionary = {
   appTitle: 'Выбор ECA', subtitle: 'Триместр 1 · 2026–2027', unofficial: 'Неофициальный семейный планировщик',
@@ -261,10 +264,15 @@ const hv: Dictionary = themedDictionary({
   conflictTitle: 'The paths converge', conflictBody: 'This path occupies the same hour as an existing oath.', replace: 'Break the old oath', keepCurrent: 'Keep the present oath', back: 'Return', openPlanner: 'Choose the paths', share: 'Send by raven', print: 'Press the chronicle', download: 'Claim the PNG scroll', reset: 'Burn local records', privacyTitle: 'Guarded like dragon eggs', privacyBody: 'Names and choices remain in this browser. Nothing leaves the keep.', support: 'Offer a golden thanks', noSelection: 'No paths sworn yet.', chooseActivities: 'Begin the choosing', perTerm: 'Gold for First Moon', unavailable: 'Hidden by smoke', location: 'Keep', teacher: 'Master / trainer', capacity: 'Order size', clearFilters: 'Silence the oracle', totalChildren: 'Dragons', language: 'Tongue', otherWorlds: 'Other realms', selectionSaved: 'The oath is sealed on this device.',
 });
 
-export const dictionaries: Record<Locale, Dictionary> = { en, ru, zh, fr, th, es, de, tlh, qya, pirate, la, hv };
+export const dictionaries: Record<Locale, Record<TranslationKey, string>> = {
+  en: { ...en, ...termTranslations.en }, ru: { ...ru, ...termTranslations.ru }, zh: { ...zh, ...termTranslations.zh },
+  fr: { ...fr, ...termTranslations.fr }, th: { ...th, ...termTranslations.th }, es: { ...es, ...termTranslations.es },
+  de: { ...de, ...termTranslations.de }, tlh: { ...tlh, ...termTranslations.en }, qya: { ...qya, ...termTranslations.en },
+  pirate: { ...pirate, ...termTranslations.en }, la: { ...la, ...termTranslations.en }, hv: { ...hv, ...termTranslations.en },
+};
 
 export function translate(locale: Locale, key: TranslationKey): string {
-  return dictionaries[locale]?.[key] ?? en[key];
+  return dictionaries[locale]?.[key] ?? dictionaries.en[key];
 }
 
 export const languageNames: Record<Locale, string> = {

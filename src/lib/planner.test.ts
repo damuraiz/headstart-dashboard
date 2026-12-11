@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   activitiesConflict, activityMatchesCategory, activityMatchesTime, activityOccursOn,
-  calculateChildPricing, getConflicts, isEligibleForChild,
+  calculateChildPricing, getConflicts, getEffectivePrice, isEligibleForChild,
 } from './planner';
 import type { Activity, ChildProfile, Session } from '../types';
 
@@ -46,13 +46,38 @@ describe('pricing', () => {
       makeActivity({ key: 'one' }), makeActivity({ key: 'two' }), makeActivity({ key: 'three' }),
       makeActivity({ key: 'paid', kind: 'academy', quotaBased: false, feeThb: 12_000, sessions: [monday, wednesday] }),
     ];
-    expect(calculateChildPricing(selected)).toEqual({ freeCount: 2, extraCount: 1, extraCost: 5_000, paidCost: 12_000, total: 17_000 });
+    expect(calculateChildPricing(selected, 'year-3')).toMatchObject({ freeCount: 2, extraCount: 1, extraCost: 6_750, paidCost: 12_000, total: 18_750 });
+    expect(calculateChildPricing(selected, 'year-3', true).total).toBe(17_000);
+    expect(getEffectivePrice(makeActivity({ key: 'candidate' }), selected, 'year-3', [selected[0]])).toBe(6_750);
   });
 
   it('counts boosters in quota and excludes EAL from it', () => {
     const selected = [makeActivity({ kind: 'booster' }), makeActivity({ key: 'eal', kind: 'eal', quotaBased: false })];
-    expect(calculateChildPricing(selected).freeCount).toBe(1);
-    expect(calculateChildPricing(selected).total).toBe(0);
+    expect(calculateChildPricing(selected, 'year-3').freeCount).toBe(1);
+    expect(calculateChildPricing(selected, 'year-3').total).toBe(0);
+  });
+
+  it('gives one ordinary club to a child with two academic boosters and counts repeated sessions once', () => {
+    const math = makeActivity({ key: 'math', title: 'Maths Booster: Year 3', kind: 'booster' });
+    const english = makeActivity({ key: 'english', title: 'English Booster: Year 3 - Session 1', kind: 'booster' });
+    const english2 = { ...english, key: 'english2', title: 'English Booster: Year 3 - Session 2' };
+    const club = makeActivity({ key: 'club' });
+    const sport = makeActivity({ key: 'sport' });
+    const price = calculateChildPricing([sport, club, math, english, english2], 'year-3');
+    expect(price.prices.get('sport')).toBe(0);
+    expect(price.prices.get('club')).toBe(6_750);
+    expect(price.prices.get('english2')).toBe(0);
+    expect(price.freeCount).toBe(3);
+    expect(calculateChildPricing([club, sport, english, english2], 'year-3').total).toBe(6_750);
+    const swimming = { ...math, title: 'Swim Booster: Years 1 to 6' };
+    expect(calculateChildPricing([club, swimming, english], 'year-3').total).toBe(6_750);
+  });
+
+  it('uses Foundation list prices and keeps unknown fees outside the known subtotal', () => {
+    const choices = [makeActivity({ key: 'a' }), makeActivity({ key: 'b' }), makeActivity({ key: 'c' }),
+      makeActivity({ key: 'paid', quotaBased: false, feeThb: 5_200 }), makeActivity({ key: 'unknown', quotaBased: false, feeThb: null })];
+    expect(calculateChildPricing(choices, 'reception')).toMatchObject({ total: 5_200, unknownFeeCount: 1, extraCount: 0 });
+    expect(getEffectivePrice(choices[4], choices, 'reception', [])).toBeNull();
   });
 });
 

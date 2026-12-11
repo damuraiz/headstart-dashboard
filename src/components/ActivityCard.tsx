@@ -8,13 +8,16 @@ interface ActivityCardProps {
   locale: Locale;
   selected: boolean;
   conflicted: boolean;
-  price: number;
+  price: number | null;
+  action?: string;
+  schoolConfirmed?: boolean;
   onToggle: () => void;
 }
 
-export function ActivityCard({ activity, locale, selected, conflicted, price, onToggle }: ActivityCardProps) {
+export function ActivityCard({ activity, locale, selected, conflicted, price, action, schoolConfirmed, onToggle }: ActivityCardProps) {
   const t = (key: TranslationKey) => translate(locale, key);
   const sessions = activity.sessions.map((session) => `${t(session.day)} ${session.start}–${session.end}`).join(' · ');
+  const location = activityLocation(activity, locale);
   const capacity = activity.capacityMax
     ? activity.capacityMin && activity.capacityMin !== activity.capacityMax
       ? `${activity.capacityMin}–${activity.capacityMax}`
@@ -27,20 +30,22 @@ export function ActivityCard({ activity, locale, selected, conflicted, price, on
         <div className="activity-tags">
           <span className={`kind-tag kind-${activity.kind}`}>{kindLabel(activity, t)}</span>
           {activity.offCampus && <span className="outline-tag">{t('offCampus')}</span>}
-          {activity.invitationOnly && <span className="outline-tag">{t('inviteOnly')}</span>}
+          {schoolConfirmed ? <span className="outline-tag school-tag">{t('schoolConfirmed')}</span>
+            : activity.invitationOnly && <span className="outline-tag">{t('inviteOnly')}</span>}
           {conflicted && <span className="conflict-tag"><AlertTriangle size={12} />{t('conflictTitle')}</span>}
         </div>
         <strong className={`activity-price ${price === 0 ? 'is-free' : ''}`}>
-          {price === 0 ? t('included') : formatThb(price, locale)}
+          {price === null ? t('feeTbc') : price === 0 ? t('included') : formatThb(price, locale)}
         </strong>
       </div>
       <h3>{activity.title}</h3>
       <div className="activity-meta">
         <span><Clock3 size={16} />{sessions || t('unavailable')}</span>
-        <span><MapPin size={16} />{activity.location || t('tbc')}</span>
+        <span><MapPin size={16} />{location}</span>
         <span><Users size={16} />{capacity}</span>
       </div>
       {activity.teacher && <p className="activity-teacher">{activity.teacher}</p>}
+      {activity.schoolPlacement === 'reserved' && activity.grades.length === 0 && <p className="data-note">{t('confirmGradeInPortal')}</p>}
       {activity.dataNote && <p className="data-note">{activity.dataNote}</p>}
       <button
         className={`select-activity ${selected ? 'selected' : ''}`}
@@ -50,10 +55,18 @@ export function ActivityCard({ activity, locale, selected, conflicted, price, on
         aria-pressed={selected}
       >
         {selected ? <Check size={18} /> : <Plus size={18} />}
-        {selected ? t('selected') : activity.selectable ? t('openPlanner') : t('unavailable')}
+        {!activity.selectable ? t('unavailable') : action ?? (selected ? t('selected') : t('openPlanner'))}
       </button>
     </article>
   );
+}
+
+export function activityLocation(activity: Activity, locale: Locale): string {
+  if (activity.sessions.some((session) => 'location' in session)) {
+    const stops = activity.sessions.map((session) => `${translate(locale, session.day)}: ${session.location ?? translate(locale, 'tbc')}`);
+    return [...new Set(stops)].join(' · ');
+  }
+  return activity.location ?? translate(locale, 'tbc');
 }
 
 function kindLabel(activity: Activity, t: (key: TranslationKey) => string) {
@@ -69,6 +82,7 @@ export function formatThb(value: number, locale: Locale): string {
     style: 'currency',
     currency: 'THB',
     currencyDisplay: 'code',
-    maximumFractionDigits: 0,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
   }).format(value);
 }

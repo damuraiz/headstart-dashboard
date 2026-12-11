@@ -2,26 +2,28 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import period from '../src/data/period.json' with { type: 'json' };
+import sourceIssues from './term-23-source-issues.json' with { type: 'json' };
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MATERIAL_CHANGE_FIELDS = ['title', 'kind', 'quotaBased', 'feeThb', 'sessions', 'grades', 'selectable'];
-const SPREADSHEET_ERROR = /^#(?:N\/A|REF!|VALUE!|DIV\/0!|NAME\?|NUM!|NULL!)$/i;
+const MATERIAL_CHANGE_FIELDS = ['title', 'kind', 'quotaBased', 'feeThb', 'sessions', 'grades', 'selectable', 'schoolPlacement'];
+const SPREADSHEET_ERROR = /^#(?:N\/A|REF!|VALUE!|DIV\/0!|NAME\?|NUM!|NULL!|ERROR!|SPILL!|CALC!)$/i;
 
 export const SOURCES = [
   {
     campus: 'chaofah',
+    heading: 'Chaofah City Campus',
     spreadsheetId: '1fCn7Ix9DcH__DThjLg-heijgCz9IuLCb0JewpBD9-jA',
     gid: '1925143036',
     sheetName: '2026-2027 Term 1_ChaoFah Live',
-    rowLimit: 399,
     url: 'https://docs.google.com/spreadsheets/d/1fCn7Ix9DcH__DThjLg-heijgCz9IuLCb0JewpBD9-jA/edit?gid=1925143036',
   },
   {
     campus: 'cherngtalay',
+    heading: 'Cherngtalay Campus',
     spreadsheetId: '1fiztcCbTWEMfWOYjXKIrUpJKxUkdKQOnTZruN-nThAY',
     gid: '1925143036',
     sheetName: '2026-2027 Term 1_Cherngtalay Live',
-    rowLimit: 342,
     url: 'https://docs.google.com/spreadsheets/d/1fiztcCbTWEMfWOYjXKIrUpJKxUkdKQOnTZruN-nThAY/edit?gid=1925143036',
   },
 ];
@@ -38,6 +40,12 @@ const DAY_MAP = {
   fri: 'friday', friday: 'friday',
   sat: 'saturday', saturday: 'saturday',
 };
+
+const danceCompanySessions = [
+  ['chaofah:0C91D72A', 'chaofah:A57E4FB3'],
+  ['chaofah:72CE5A19', 'chaofah:FD6B38E4'],
+  ['cherngtalay:C1B5B8D7', 'cherngtalay:9EC6393F'],
+];
 
 export function parseCsv(input) {
   const rows = [];
@@ -118,6 +126,7 @@ export function parseDays(dayText) {
 export function parseTime(timeText) {
   const match = String(timeText).replace(/–|—/g, '-').match(/(\d{1,2})[:.](\d{2})\s*-\s*(\d{1,2})[:.](\d{2})/);
   if (!match) return null;
+  if (Number(match[1]) > 23 || Number(match[3]) > 23 || Number(match[2]) > 59 || Number(match[4]) > 59) return null;
   const startMinutes = Number(match[1]) * 60 + Number(match[2]);
   const endMinutes = Number(match[3]) * 60 + Number(match[4]);
   if (endMinutes <= startMinutes) return null;
@@ -136,6 +145,25 @@ export function parseCapacity(value) {
 
 export function isSpreadsheetError(value) {
   return SPREADSHEET_ERROR.test(String(value).trim());
+}
+
+export function parseFee(value) {
+  const text = String(value ?? '').trim().replace(/\s*(?:THB|บาท)$/i, '').trim();
+  if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(text)) return null;
+  const fee = Number(text.replace(/,/g, ''));
+  return Number.isFinite(fee) ? fee : null;
+}
+
+export function validateSource(rows, source) {
+  const heading = String(rows[0]?.[1] ?? '').replace(/[–—]/g, '-');
+  if (!heading.includes(source.heading) || !/\bterms?\s*2\s*(?:&|and)\s*3\b/i.test(heading)
+    || !heading.includes(period.academicYear.replace('–', '-'))) {
+    return 'Expected the Term 2 & 3 heading for this campus and academic year';
+  }
+  if (!rows.some((row) => /^programme$/i.test(String(row[2]).trim()) && /day of the week/i.test(String(row[5])))) {
+    return 'Missing the expected school catalogue columns';
+  }
+  return null;
 }
 
 function comparableActivity(activity) {
@@ -231,11 +259,19 @@ export function classifyActivity(section, group, feeThb) {
   if (text.includes('vapp')) return { kind: 'vapp', quotaBased: false };
   if (text.includes('(aen)') || text.includes('additonal support')) return { kind: 'aen', quotaBased: false };
   if (text.includes('(eal)') || text.includes('english as an additional language')) return { kind: 'eal', quotaBased: false };
-  if (text.includes('outside provider') || text.includes('off-campus')) return { kind: 'external', quotaBased: false };
+  if (/outside provider|external provider|off[- ]campus|off[- ]site/.test(text)) return { kind: 'external', quotaBased: false };
   if (sectionText.startsWith('headstart fee paid')) return { kind: 'paid-headstart', quotaBased: false };
   if (sectionText.startsWith('headstart academies')) return { kind: 'academy', quotaBased: false };
   if (sectionText.startsWith('headstart ecas')) return { kind: 'headstart', quotaBased: true };
-  return { kind: feeThb > 0 ? 'external' : 'headstart', quotaBased: feeThb === 0 };
+  return { kind: feeThb === 0 ? 'headstart' : 'external', quotaBased: feeThb === 0 };
+}
+
+function classifySchoolPlacement(kind, title, section) {
+  if (['booster', 'eal', 'aen', 'vapp'].includes(kind)) return kind;
+  if (/^LAMDA\b|^LAMDA_|aerial hammock.*(?:intermediate|advanced)/i.test(title)) return 'reserved';
+  if (kind === 'academy' && /head\s*stars|headstart dance company|\bHDC\b|\bCAPA\b/i.test(title)) return 'continued';
+  if (kind === 'academy' || /invit(?:e|ation)|selected only|coach[- ]selected/i.test(`${section} ${title}`)) return 'invitation';
+  return null;
 }
 
 export function normalizeRows(rows, source, overrides = {}) {
@@ -256,16 +292,16 @@ export function normalizeRows(rows, source, overrides = {}) {
 
     if (!id && groupCandidate) group = groupCandidate;
     if (!id && title && !/^programme$/i.test(title)) section = title;
-    if (!/^[0-9a-f]{8}$/i.test(id) || !title) return;
+    if (!/^[0-9a-f]{8}$/i.test(id)) return;
     if (/fee paid activities for parents/i.test(`${section} ${group}`)) return;
 
     const key = `${source.campus}:${id}`;
-    if (isSpreadsheetError(title)) {
+    if (!title || isSpreadsheetError(title)) {
       invalidKeys.push(key);
-      warnings.push({ key, sourceRow, issue: `Spreadsheet error in required title: ${title}` });
+      warnings.push({ key, sourceRow, issue: title ? `Spreadsheet error in required title: ${title}` : 'Missing required title' });
       return;
     }
-    const feeThb = Number(String(row[3] ?? '').replace(/[^\d.]/g, '')) || 0;
+    const feeThb = parseFee(row[3]);
     const dayText = String(row[5] ?? '').trim();
     const timeText = String(row[7] ?? '').trim();
     const parsedTime = parseTime(timeText);
@@ -274,6 +310,7 @@ export function normalizeRows(rows, source, overrides = {}) {
       : [];
     const grades = parseGrades(title, section, source.campus);
     const classification = classifyActivity(section, group, feeThb);
+    const schoolPlacement = classifySchoolPlacement(classification.kind, title, section);
     const capacity = parseCapacity(row[8]);
 
     let activity = {
@@ -286,14 +323,15 @@ export function normalizeRows(rows, source, overrides = {}) {
       group: group.replace(/\s+/g, ' ').trim(),
       ...classification,
       feeThb,
-      teacher: String(row[4] ?? '').replace(/\s+/g, ' ').trim() || null,
-      location: String(row[6] ?? '').replace(/\s+/g, ' ').trim() || null,
+      teacher: isSpreadsheetError(row[4]) ? null : String(row[4] ?? '').replace(/\s+/g, ' ').trim() || null,
+      location: isSpreadsheetError(row[6]) ? null : String(row[6] ?? '').replace(/\s+/g, ' ').trim() || null,
       ...capacity,
       grades,
       sessions,
-      offCampus: /off-campus/i.test(group),
-      invitationOnly: /invitation|selected only|coach-selected/i.test(`${section} ${title}`),
-      selectable: sessions.length > 0 && grades.length > 0,
+      offCampus: /off[- ]campus|off[- ]site/i.test(group),
+      invitationOnly: schoolPlacement !== null,
+      schoolPlacement,
+      selectable: sessions.length > 0 && (grades.length > 0 || schoolPlacement === 'reserved'),
       dataNote: null,
     };
 
@@ -304,6 +342,7 @@ export function normalizeRows(rows, source, overrides = {}) {
     }
     if (!activity.sessions.length) warnings.push({ key, sourceRow, issue: 'Missing or invalid day/time' });
     if (!activity.grades.length) warnings.push({ key, sourceRow, issue: 'Could not determine eligible grades' });
+    if (activity.feeThb === null) warnings.push({ key, sourceRow, issue: 'Missing or invalid price' });
     if (!activity.location) warnings.push({ key, sourceRow, issue: 'Missing location' });
     if (activity.capacityMin === null || activity.capacityMax === null) warnings.push({ key, sourceRow, issue: 'Missing or invalid capacity' });
     const existing = byKey.get(key);
@@ -327,10 +366,31 @@ export function normalizeRows(rows, source, overrides = {}) {
 }
 
 async function fetchRows(source) {
-  const endpoint = `https://docs.google.com/spreadsheets/d/${source.spreadsheetId}/gviz/tq?tqx=out:csv&gid=${source.gid}`;
+  const endpoint = `https://docs.google.com/spreadsheets/d/${source.spreadsheetId}/gviz/tq?tqx=out:csv&gid=${source.gid}&headers=0&range=A:I`;
   const response = await fetch(endpoint, { headers: { 'user-agent': 'headstart-eca-picker-data-sync/1.0' } });
   if (!response.ok) throw new Error(`Failed to fetch ${source.campus}: ${response.status} ${response.statusText}`);
   return parseCsv(await response.text());
+}
+
+function joinDanceCompanySessions(activities, warnings) {
+  const byKey = new Map(activities.map((activity) => [activity.key, activity]));
+  for (const [firstKey, secondKey] of danceCompanySessions) {
+    const first = byKey.get(firstKey);
+    const second = byKey.get(secondKey);
+    if (!first || !second) continue;
+    const groupName = (title) => title.replace(/\s*[-_]?\s*Session\s*[12]$/i, '');
+    if (first.schoolPlacement !== 'continued' || second.schoolPlacement !== 'continued'
+      || groupName(first.title) !== groupName(second.title) || second.feeThb !== 0
+      || JSON.stringify(first.grades) !== JSON.stringify(second.grades)
+      || !first.sessions.length || !second.sessions.length) {
+      warnings.push({ key: firstKey, sourceRow: first.sourceRow, issue: 'Check whether the Dance Company sessions can still be combined' });
+      continue;
+    }
+    const sessions = [first, second].flatMap((activity) => activity.sessions.map((session) => ({ ...session, location: activity.location })));
+    byKey.set(firstKey, { ...first, title: groupName(first.title), sessions });
+    byKey.delete(secondKey);
+  }
+  return [...byKey.values()];
 }
 
 function publicChanges(diff) {
@@ -381,7 +441,7 @@ export async function syncCatalogue({ check = false, root = ROOT, fetchSource = 
   const overrides = JSON.parse(await readFile(path.join(root, 'scripts/data-overrides.json'), 'utf8'));
   const previous = JSON.parse(await readFile(snapshotPath, 'utf8'));
   const results = await Promise.all(SOURCES.map(async (source) => ({ source, rows: await fetchSource(source) })));
-  const activities = [];
+  const rowsActivities = [];
   const warnings = [];
   const blockingErrors = [];
   const invalidKeys = [];
@@ -390,12 +450,28 @@ export async function syncCatalogue({ check = false, root = ROOT, fetchSource = 
 
   for (const { source, rows } of results) {
     sourceRows[source.campus] = rows.length;
+    const sourceProblem = validateSource(rows, source);
+    if (sourceProblem) {
+      blockingErrors.push({ key: source.campus, sourceRow: 1, issue: sourceProblem });
+      continue;
+    }
     const normalized = normalizeRows(rows, source, overrides);
-    activities.push(...normalized.activities);
+    if (normalized.activities.length === 0) {
+      blockingErrors.push({ key: source.campus, sourceRow: null, issue: 'No valid activities in the school source' });
+    }
+    rowsActivities.push(...normalized.activities);
     warnings.push(...normalized.warnings);
     blockingErrors.push(...normalized.blockingErrors);
     invalidKeys.push(...normalized.invalidKeys);
     normalized.seenOverrideKeys.forEach((key) => seenOverrideKeys.add(key));
+    // The public export omits filtered error rows. These observations come from the published sheet itself.
+    const liveKeys = new Set(normalized.activities.map((activity) => activity.key));
+    for (const issue of sourceIssues[source.campus] ?? []) {
+      const key = `${source.campus}:${issue.id}`;
+      if (liveKeys.has(key) || normalized.invalidKeys.includes(key)) continue;
+      invalidKeys.push(key);
+      warnings.push({ key, sourceRow: issue.sourceRow, issue: `Spreadsheet title error observed 2026-12-11; row absent from public CSV: ${issue.error}` });
+    }
   }
 
   for (const key of Object.keys(overrides)) {
@@ -403,12 +479,14 @@ export async function syncCatalogue({ check = false, root = ROOT, fetchSource = 
   }
 
   const generatedAt = new Date().toISOString();
+  const activities = joinDanceCompanySessions(rowsActivities, warnings);
+  const newPeriod = previous.meta?.periodId !== period.id;
   const previousRevision = previous.revision ?? computeRevision(previous.activities ?? []);
   const revision = computeRevision(activities);
   const diff = calculateCatalogDiff(previous.activities ?? [], activities, previous.retiredActivities ?? []);
-  const retiredActivities = buildRetiredActivities(previous, activities, invalidKeys, generatedAt, revision);
-  const hasChanges = revision !== previousRevision;
-  const changeHistory = hasChanges
+  const retiredActivities = newPeriod ? [] : buildRetiredActivities(previous, activities, invalidKeys, generatedAt, revision);
+  const hasChanges = newPeriod || revision !== previousRevision;
+  const changeHistory = newPeriod ? [] : hasChanges
     ? [...(previous.changeHistory ?? []), {
       fromRevision: previousRevision,
       toRevision: revision,
@@ -419,13 +497,14 @@ export async function syncCatalogue({ check = false, root = ROOT, fetchSource = 
 
   const snapshot = {
     revision,
-    previousRevision: hasChanges ? previousRevision : (previous.previousRevision ?? null),
+    previousRevision: newPeriod ? null : hasChanges ? previousRevision : (previous.previousRevision ?? null),
     changeSummary: hasChanges ? diff.summary : (previous.changeSummary ?? diff.summary),
     retiredActivities,
     changeHistory,
     meta: {
-      academicYear: '2026–2027',
-      term: 'Term 1',
+      academicYear: period.academicYear,
+      term: period.term,
+      periodId: period.id,
       generatedAt,
       sources: SOURCES.map(({ campus, spreadsheetId, sheetName, url }) => ({ campus, spreadsheetId, sheetName, url })),
       sourceRows,
@@ -435,6 +514,8 @@ export async function syncCatalogue({ check = false, root = ROOT, fetchSource = 
 
   const report = {
     generatedAt,
+    periodId: period.id,
+    newPeriod,
     mode: check ? 'check' : 'write',
     revision,
     previousRevision,

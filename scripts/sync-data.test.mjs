@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import {
   auditOverride, calculateCatalogDiff, classifyActivity, computeRevision, isSpreadsheetError, normalizeRows,
-  parseCapacity, parseCsv, parseDays, parseGrades, parseTime, syncCatalogue,
+  parseCapacity, parseCsv, parseDays, parseFee, parseGrades, parseTime, SOURCES, syncCatalogue, validateSource,
 } from './sync-data.mjs';
 
 test('parseCsv handles commas, quotes and new lines', () => {
@@ -23,6 +23,20 @@ test('parses grade ranges and foundation labels', () => {
 test('parses repeated days and normalizes times', () => {
   assert.deepEqual(parseDays('Mon / Wed / Fri / Sat'), ['monday', 'wednesday', 'friday', 'saturday']);
   assert.deepEqual(parseTime('15.30 – 16.20'), { start: '15:30', end: '16:20', startMinutes: 930, endMinutes: 980 });
+  assert.equal(parseTime('15:90 - 17:20'), null);
+});
+
+test('keeps unknown prices distinct from explicit free prices and leaves undated rows unavailable', () => {
+  assert.equal(parseFee('0'), 0);
+  assert.equal(parseFee('6,750 THB'), 6_750);
+  for (const fee of ['', '#N/A', '-100', '100 per session', '5,000–6,000']) assert.equal(parseFee(fee), null);
+  const result = normalizeRows([
+    ['', '', 'HeadStart Fee Paid ECAs: Dance'],
+    ['ABCDEF12', '', 'Dance: Year 3', '#N/A', '', '', 'Studio', '', '5 - 10'],
+  ], { campus: 'chaofah' });
+  assert.equal(result.activities[0].feeThb, null);
+  assert.equal(result.activities[0].selectable, false);
+  assert.ok(result.warnings.some((warning) => warning.issue === 'Missing or invalid price'));
 });
 
 test('rejects spreadsheet-date capacity values', () => {
@@ -125,7 +139,26 @@ test('flags an override when the school has repaired the underlying field', () =
   assert.match(auditOverride(activity, { capacityMin: null })[0], /minimum capacity/);
 });
 
-test('check mode builds a fresh catalogue without writing snapshot files', async () => {
+function testSource(source) {
+  return [
+    ['', `Extra Curricular Activities at HeadStart ${source.heading} -Terms 2&3 (2026-2027)`],
+    ['', '', 'Programme', 'Fees', 'Teacher / Coach', 'Day of the Week'],
+    ['', '', 'HeadStart ECAs: Primary Clubs'],
+    ['ABCDEF12', '', 'Art Club: Years 3 & 4', '0', 'Teacher', 'Monday', 'Art 1', '15:30 - 16:20', '5 - 16'],
+  ];
+}
+
+test('requires the right campus, period, academic year and programme header', () => {
+  const source = SOURCES[0];
+  const rows = testSource(source);
+  assert.equal(validateSource(rows, source), null);
+  assert.match(validateSource(rows, SOURCES[1]), /campus/);
+  assert.match(validateSource([['', rows[0][1].replace('Terms 2&3', 'Term 1')], ...rows.slice(1)], source), /Term 2 & 3/);
+  assert.match(validateSource([['', rows[0][1].replace('2026-2027', '2025-2026')], ...rows.slice(1)], source), /academic year/);
+  assert.match(validateSource(rows.slice(0, 1), source), /columns/);
+});
+
+test('check mode detects a new period without writing, and wrong-period imports are blocked', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'headstart-sync-check-'));
   try {
     await mkdir(path.join(root, 'scripts'), { recursive: true });
@@ -135,14 +168,19 @@ test('check mode builds a fresh catalogue without writing snapshot files', async
     const previousText = `${JSON.stringify(previous, null, 2)}\n`;
     await writeFile(path.join(root, 'src/data/activities.generated.json'), previousText);
     await writeFile(path.join(root, 'src/data/sync-report.generated.json'), '{}\n');
-    const fetchSource = async () => [
-      ['', '', 'HeadStart ECAs: Primary Clubs'],
-      ['ABCDEF12', '', 'Art Club: Years 3 & 4', '0', 'Teacher', 'Monday', 'Art 1', '15:30 - 16:20', '5 - 16'],
-    ];
+    const fetchSource = async (source) => testSource(source);
     const result = await syncCatalogue({ check: true, root, fetchSource });
     assert.equal(result.written, false);
     assert.equal(result.report.activityCount, 2);
+    assert.equal(result.report.newPeriod, true);
+    assert.equal(result.snapshot.previousRevision, null);
+    assert.deepEqual(result.snapshot.changeHistory, []);
+    assert.equal(result.report.blockingErrorCount, 0);
+    const blocked = await syncCatalogue({ root, fetchSource: async (source) => testSource(source).slice(1) });
+    assert.equal(blocked.written, false);
+    assert.equal(blocked.report.blockingErrorCount, 2);
     assert.equal(await readFile(path.join(root, 'src/data/activities.generated.json'), 'utf8'), previousText);
+    assert.equal(await readFile(path.join(root, 'src/data/sync-report.generated.json'), 'utf8'), '{}\n');
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -157,32 +195,25 @@ test('committed snapshot contains both campuses, unique IDs and an anomaly repor
   assert.ok(snapshot.activities.some((activity) => activity.campus === 'cherngtalay'));
   assert.ok(snapshot.activities.every((activity) => !/for parents|parents only/i.test(`${activity.group} ${activity.title}`)));
   assert.ok(snapshot.activities.every((activity) => !isSpreadsheetError(activity.title)));
-  assert.equal(snapshot.activities.length, 583);
-  assert.equal(snapshot.retiredActivities.length, 16);
-  assert.deepEqual(snapshot.changeSummary, {
-    added: 4, restored: 0, retired: 2, changed: 29, scheduleChanges: 1, feeChanges: 12, gradeChanges: 0,
-  });
-  assert.equal(snapshot.activities.find((activity) => activity.key === 'chaofah:BA88DD81')?.selectable, true);
-  assert.equal(snapshot.activities.find((activity) => activity.key === 'chaofah:B418C6F5')?.kind, 'vapp');
-  assert.equal(snapshot.activities.find((activity) => activity.key === 'chaofah:1094666D')?.kind, 'vapp');
-  assert.equal(snapshot.activities.find((activity) => activity.key === 'chaofah:BEBD8D57')?.kind, 'paid-headstart');
-  assert.equal(snapshot.activities.find((activity) => activity.key === 'chaofah:951e86e7')?.feeThb, 0);
-  assert.equal(snapshot.activities.find((activity) => activity.key === 'chaofah:951e86e7')?.quotaBased, true);
-  assert.deepEqual(snapshot.activities.find((activity) => activity.key === 'cherngtalay:63B9E471')?.sessions.map((session) => session.day), ['monday']);
-  assert.equal(snapshot.activities.find((activity) => activity.key === 'chaofah:5D73F1A8')?.title, 'Touch Rugby: Years 2 & 3');
-  assert.equal(snapshot.activities.find((activity) => activity.key === 'chaofah:D96B45F7')?.title, 'Volleyball: Years 7 to 9');
-  assert.equal(snapshot.activities.find((activity) => activity.key === 'cherngtalay:F03D52AC')?.feeThb, 6_500);
-  assert.deepEqual(snapshot.activities.find((activity) => activity.key === 'cherngtalay:D0C49E35')?.sessions, [{
-    day: 'friday', start: '15:10', end: '16:00', startMinutes: 910, endMinutes: 960,
-  }]);
-  assert.equal(snapshot.retiredActivities.some((entry) => entry.activity.key === 'chaofah:1094666D'), false);
-  assert.equal(snapshot.retiredActivities.some((entry) => entry.activity.key === 'chaofah:130673EB'), true);
-  assert.equal(snapshot.retiredActivities.some((entry) => entry.activity.key === 'chaofah:408BD35C'), true);
-  assert.equal(snapshot.retiredActivities.some((entry) => entry.activity.key === 'cherngtalay:CDD96F3F'), true);
+  assert.equal(snapshot.meta.periodId, '2026-2027-term-2-3');
+  const byId = new Map(snapshot.activities.map((activity) => [activity.key, activity]));
+  const lamda = byId.get('chaofah:61BEA793');
+  assert.deepEqual([lamda.kind, lamda.schoolPlacement, lamda.capacityMin, lamda.capacityMax], ['paid-headstart', 'reserved', 4, 10]);
+  assert.equal(byId.get('chaofah:1C7AF354').kind, 'external');
+  assert.equal(byId.get('cherngtalay:1F6B8C53').kind, 'external');
+  assert.equal(byId.get('chaofah:A5D2F690').offCampus, true);
+  assert.equal(byId.get('chaofah:34E8B17D').offCampus, true);
+  assert.equal(byId.get('chaofah:6E15B4DC').feeThb, 9_500);
+  const dance = byId.get('cherngtalay:C1B5B8D7');
+  assert.equal(dance.feeThb, 15_000);
+  assert.deepEqual(dance.sessions.map(({ day, location }) => [day, location]), [['monday', 'Dance 1 Studio'], ['thursday', 'Fitness Studio 1']]);
+  assert.equal(byId.has('cherngtalay:9EC6393F'), false);
+  assert.equal(byId.get('chaofah:F8FFFDDD').schoolPlacement, 'reserved');
   assert.equal(report.activityCount, snapshot.activities.length);
-  assert.equal(report.changes.added.length, 4);
-  assert.equal(report.changes.restored.length, 0);
-  assert.equal(report.changes.retired.length, 2);
+  assert.equal(report.periodId, snapshot.meta.periodId);
   assert.equal(report.blockingErrorCount, 0);
-  assert.ok(Array.isArray(report.warnings));
+  assert.ok(report.warnings.some((issue) => issue.key === 'cherngtalay:FB31D96E'));
+  const archive = JSON.parse(await readFile(new URL('../src/data/term1.generated.json', import.meta.url), 'utf8'));
+  assert.equal(archive.meta.term, 'Term 1');
+  assert.equal(archive.activities.find((activity) => activity.key === 'chaofah:6E15B4DC').feeThb, 6_000);
 });

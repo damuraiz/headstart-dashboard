@@ -2,7 +2,7 @@ import type { TranslationKey } from '../i18n';
 import type {
   Activity, CatalogChange, CatalogFieldChange, CatalogSnapshot, ChildProfile, RetiredActivity, Session, Weekday,
 } from '../types';
-import { activitiesConflict, isEligibleForChild } from './planner';
+import { activitiesConflict, isEligibleForChild, isSchoolConfirmed, sessionsOverlap } from './planner';
 
 export interface ReviewIssue {
   id: string;
@@ -32,6 +32,7 @@ function changeDetails(change: CatalogChange): TranslationKey[] {
   if (change.fields.feeThb) details.push('feeChanged');
   if (change.fields.grades) details.push('gradesChanged');
   if (change.fields.kind || change.fields.quotaBased) details.push('programTypeChanged');
+  if (change.fields.schoolPlacement) details.push('schoolAssignment');
   if (change.fields.title) details.push('titleChanged');
   if (change.fields.selectable && change.type !== 'restored') details.push('activityUnavailable');
   return details;
@@ -130,7 +131,8 @@ export function buildReviewIssues(
       const second = validSelections[right];
       const firstScheduleChange = changesById.get(first.key)?.fields.sessions;
       const secondScheduleChange = changesById.get(second.key)?.fields.sessions;
-      if (!firstScheduleChange && !secondScheduleChange) continue;
+      const schoolConflict = isSchoolConfirmed(child, first.key) || isSchoolConfirmed(child, second.key);
+      if (!schoolConflict && !firstScheduleChange && !secondScheduleChange) continue;
       if (!activitiesConflict(first, second)) continue;
       const firstBefore = firstScheduleChange && Array.isArray(firstScheduleChange.from)
         ? { ...first, sessions: firstScheduleChange.from as Session[] }
@@ -138,15 +140,15 @@ export function buildReviewIssues(
       const secondBefore = secondScheduleChange && Array.isArray(secondScheduleChange.from)
         ? { ...second, sessions: secondScheduleChange.from as Session[] }
         : second;
-      if (activitiesConflict(firstBefore, secondBefore)) continue;
+      if (!schoolConflict && activitiesConflict(firstBefore, secondBefore)) continue;
       issues.push({
         id: `conflict:${first.key}:${second.key}`,
         type: 'conflict',
         activityId: null,
         title: `${first.title} / ${second.title}`,
-        reason: 'newConflict',
+        reason: schoolConflict ? 'schoolConflictReview' : 'newConflict',
         details: [],
-        day: first.sessions.find((session) => second.sessions.some((other) => other.day === session.day))?.day ?? null,
+        day: first.sessions.find((session) => second.sessions.some((other) => sessionsOverlap(session, other)))?.day ?? null,
         removable: false,
       });
     }

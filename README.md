@@ -1,6 +1,6 @@
 # HeadStart ECA Picker
 
-Unofficial, privacy-first family planner for HeadStart ECA choices in Term 1, 2026–2027. It is a fully static Vite/React application: profiles and choices stay in versioned browser `localStorage`, and the application has no API, account system, analytics, or database.
+Unofficial family planner for HeadStart ECAs in Terms 2 and 3, 2026–2027. The app is static, and profiles and choices stay in browser `localStorage`. Returning families get a read-only Term 1 archive built from the final published Term 1 snapshot. New-period activity choices start empty.
 
 ## Local development
 
@@ -25,22 +25,21 @@ npm run sync:data
 npm test
 ```
 
-The check command downloads and compares the Chaofah and Cherngtalay sheets without changing tracked files. The write command normalizes activities, applies audited `scripts/data-overrides.json`, calculates a stable content revision, preserves removed activities for saved-plan warnings, and writes a detailed diff and anomaly report to `src/data/sync-report.generated.json`. Review the report before committing a new snapshot. Spreadsheet error titles are never published; missing day/time makes an activity unavailable, while missing capacity or location is shown as TBC.
+The check command reads both campus sheets and compares them with the committed snapshot. It validates the period, campus and academic year from the sheet content. The write command applies audited overrides, calculates a stable content revision, preserves retired activities for the current period, and writes `src/data/sync-report.generated.json`. Review the report before committing. Unknown fees are marked as pending, and activities with an unknown time are unavailable. Public Google CSV can omit rows with formula errors; the release report includes observations from the school sheets for the initial Term 2 & 3 import.
 
-## Cloudflare Pages
+## GitHub Pages
 
-Create a Pages project connected to `damuraiz/headstart-dashboard` with:
+In repository Settings → Pages, select **GitHub Actions**. The workflow tests and builds on pushes to `main` and publishes `dist`. Assets resolve relative to the app so the same artifact can be checked at the Pages preview address and the custom domain. The root page leads to `./eca-picker/`.
 
-- Production branch: `main`
-- Build command: `npm ci && npm run build`
-- Build output directory: `dist`
-- Node.js: 20 or newer
+The production address is `https://headstart.dnx.team/eca-picker/`. Verify the subdomain for the GitHub account, set it as the project’s custom domain, then point the `headstart` CNAME at `damuraiz.github.io` in DNS-only mode. Enable Enforce HTTPS when the certificate is ready. Preserve the existing HTTPS origin so browser storage is available across the move.
 
-The committed `_redirects` sends `/` and `/eca-picker` to `/eca-picker/`. The committed `_headers` applies CSP, Referrer-Policy, clickjacking protection, MIME sniffing protection, and a restrictive Permissions-Policy to the application path.
+The build sets a CSP and referrer policy in HTML. GitHub Pages does not support the custom HTTP response headers previously configured on Cloudflare Pages.
 
-In **Workers & Pages → project → Custom domains**, add `headstart.dnx.team`. Cloudflare will create the DNS record automatically when `dnx.team` is already a zone in the same account. Associating the domain in Pages is required; adding only a manual CNAME can produce a 522.
+For a hosting rollback, restore the previous proxied `headstart-dashboard.pages.dev` CNAME and verify the Cloudflare Pages custom-domain binding and HTTPS. The Term 1 deployment remains available in Cloudflare Pages, and legacy storage keys remain readable by it until the parent clears their data.
 
-Cloudflare references: [custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/), [headers](https://developers.cloudflare.com/pages/configuration/headers/), [redirects](https://developers.cloudflare.com/pages/configuration/redirects/).
+## Analytics
+
+Set the repository variable `VITE_GA_MEASUREMENT_ID` to the dedicated ECA Picker GA4 web stream ID and redeploy. In GA4, disable Enhanced Measurement and advertising features. Run a Realtime check after allowing analytics on the production site. The Google tag loads after consent on the production hostname and receives a page-view for the canonical URL without any planner inputs. Visitors can change their decision via **Analytics preferences**.
 
 ## Product boundaries
 

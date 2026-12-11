@@ -41,6 +41,7 @@ export const programKinds = [
 ] as const;
 export type ProgramKind = (typeof programKinds)[number];
 export type SpecialProgram = Extract<ProgramKind, 'booster' | 'vapp' | 'aen' | 'eal'>;
+export type SchoolPlacement = SpecialProgram | 'reserved' | 'continued' | 'invitation';
 
 export interface Session {
   day: Weekday;
@@ -48,6 +49,7 @@ export interface Session {
   end: string;
   startMinutes: number;
   endMinutes: number;
+  location?: string | null;
 }
 
 export interface Activity {
@@ -60,7 +62,7 @@ export interface Activity {
   group: string;
   kind: ProgramKind;
   quotaBased: boolean;
-  feeThb: number;
+  feeThb: number | null;
   teacher: string | null;
   location: string | null;
   capacityMin: number | null;
@@ -69,11 +71,12 @@ export interface Activity {
   sessions: Session[];
   offCampus: boolean;
   invitationOnly: boolean;
+  schoolPlacement?: SchoolPlacement | null;
   selectable: boolean;
   dataNote: string | null;
 }
 
-export type CatalogMaterialField = 'title' | 'kind' | 'quotaBased' | 'feeThb' | 'sessions' | 'grades' | 'selectable';
+export type CatalogMaterialField = 'title' | 'kind' | 'quotaBased' | 'feeThb' | 'sessions' | 'grades' | 'selectable' | 'schoolPlacement';
 
 export interface CatalogFieldChange {
   from: unknown;
@@ -121,6 +124,7 @@ export interface CatalogSnapshot {
   meta: {
     academicYear: string;
     term: string;
+    periodId?: string;
     generatedAt: string;
     sources: Array<{ campus: Campus; spreadsheetId: string; sheetName: string; url: string }>;
     sourceRows: Record<Campus, number>;
@@ -135,16 +139,20 @@ export interface ChildProfile {
   grade: Grade;
   specialPrograms: SpecialProgram[];
   selectedActivityIds: string[];
+  schoolActivityIds?: string[];
 }
 
 export interface PlannerState {
-  version: 2;
+  version: 3;
+  periodId: string;
   locale: Locale;
   children: ChildProfile[];
   activeChildId: string | null;
   catalogRevision: string;
   announcementRevisionSeen: string;
+  term1Children: ChildProfile[];
+  newPeriodSeen: boolean;
 }
 
 export type TimeFilter = 'all' | 'early' | 'standard' | 'extended' | 'weekend';
-export type CategoryFilter = 'all' | 'headstart' | 'paid' | 'external' | 'academy';
+export type CategoryFilter = 'all' | 'headstart' | 'paid' | 'external' | 'academy' | 'schoolAssignments';
