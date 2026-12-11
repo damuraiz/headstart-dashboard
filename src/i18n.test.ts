@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { dictionaries, numberLocales, translate } from './i18n';
-import { locales } from './types';
+import { locales, otherWorldLocales, primaryLocales } from './types';
 
 describe('translations', () => {
   it('has the same complete key set in all twelve languages', () => {
@@ -18,6 +18,18 @@ describe('translations', () => {
     expect(translate('la', 'addChild')).toBe('Adde puerum');
     expect(translate('hv', 'addChild')).toBe('Hatch a dragon');
     expect(translate('xx' as never, 'addChild')).toBe(dictionaries.en.addChild);
+  });
+
+  it('explains the full ECA quota grade range and Sixth Form in every locale', () => {
+    for (const locale of primaryLocales) {
+      const explanation = translate(locale, 'quotaExplanation');
+      expect(explanation).toMatch(/Years? 1(?:–| .+ Year )13\b/);
+      expect(explanation).toMatch(/Sixth Form.*Years? 12–13/);
+      expect(explanation).toContain('{fee}');
+    }
+    for (const locale of otherWorldLocales) {
+      expect(translate(locale, 'quotaExplanation')).toBe(dictionaries.en.quotaExplanation);
+    }
   });
 
   it('formats THB without decimals for every locale', () => {

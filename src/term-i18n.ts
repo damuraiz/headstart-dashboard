@@ -5,7 +5,7 @@ const en = {
   archivePeriod: 'Term 1 · {year}',
   ecaStarts: 'Chaofah ECAs start {date}',
   perTerm: 'Fee for Terms 2 & 3',
-  quotaExplanation: 'Primary and Secondary pupils get two included HeadStart ECAs. Each extra ECA costs {fee} for both terms.',
+  quotaExplanation: 'Pupils in Years 1–13, including Sixth Form (Years 12–13), can choose up to two HeadStart ECAs at no extra cost. Each HeadStart ECA above this limit costs {fee} for both terms.',
   foundationFees: 'Listed fees are shown for Foundation. Check the Parent Portal for charges for additional HeadStart ECAs.',
   invoiceNote: 'Check payment and fee-paid booking change deadlines in the Parent Portal.',
   privacyBody: 'Children’s profiles and activity choices stay in this browser.',
@@ -49,7 +49,7 @@ export const termTranslations: Record<(typeof primaryLocales)[number], TermDicti
   ru: {
     subtitle: 'Триместры 2 и 3 · {year}', archivePeriod: 'Триместр 1 · {year}',
     ecaStarts: 'Начало ECA в Chaofah — {date}', perTerm: 'Цена за триместры 2 и 3',
-    quotaExplanation: 'Для начальной и средней школы два HeadStart ECA входят в квоту. Каждое дополнительное занятие стоит {fee} за оба триместра.',
+    quotaExplanation: 'С Year 1 по Year 13, включая Sixth Form (Year 12–13), можно выбрать до двух HeadStart ECA без доплаты. Каждое такое занятие сверх квоты стоит {fee} за оба триместра.',
     foundationFees: 'Для Foundation указаны цены из таблицы. Доплату за дополнительные HeadStart ECA уточняйте в Parent Portal.',
     invoiceNote: 'Сроки оплаты и изменения платных записей уточняйте в Parent Portal.',
     privacyBody: 'Профили детей и выбранные занятия хранятся в этом браузере.',
@@ -76,7 +76,7 @@ export const termTranslations: Record<(typeof primaryLocales)[number], TermDicti
   zh: {
     subtitle: '第 2 和第 3 学期 · {year}', archivePeriod: '第 1 学期 · {year}',
     ecaStarts: 'Chaofah 课外活动于 {date} 开始', perTerm: '第 2 和第 3 学期费用',
-    quotaExplanation: '小学和中学学生可参加两项已包含的 HeadStart 课外活动。每增加一项，两个学期共收费 {fee}。',
+    quotaExplanation: 'Year 1 至 Year 13 的学生（包括 Sixth Form，即 Year 12–13）可免费选择最多两项 HeadStart ECA。超出名额的每项 HeadStart ECA 在两个学期合计收费 {fee}。',
     foundationFees: '幼儿阶段按学校目录标价显示。额外 HeadStart 活动的费用请在家长门户确认。',
     invoiceNote: '请在家长门户确认付款和更改付费活动的截止日期。',
     privacyBody: '孩子的资料和活动选择仅保存在当前浏览器。',
@@ -102,7 +102,7 @@ export const termTranslations: Record<(typeof primaryLocales)[number], TermDicti
   fr: {
     subtitle: 'Trimestres 2 et 3 · {year}', archivePeriod: 'Trimestre 1 · {year}',
     ecaStarts: 'Début des ECA à Chaofah le {date}', perTerm: 'Coût des trimestres 2 et 3',
-    quotaExplanation: 'Deux ECA HeadStart sont incluses pour les élèves du primaire et du secondaire. Chaque ECA supplémentaire coûte {fee} pour les deux trimestres.',
+    quotaExplanation: 'Les élèves de Year 1 à Year 13, y compris en Sixth Form (Years 12–13), peuvent choisir jusqu’à deux ECA HeadStart sans frais supplémentaires. Chaque ECA HeadStart au-delà de ce quota coûte {fee} pour les deux trimestres.',
     foundationFees: 'Pour la maternelle, les tarifs du catalogue sont affichés. Vérifiez les frais des ECA HeadStart supplémentaires dans le portail parents.',
     invoiceNote: 'Vérifiez les délais de paiement et de modification des ECA payantes dans le portail parents.',
     privacyBody: 'Les profils et les choix d’activités des enfants restent dans ce navigateur.',
@@ -128,7 +128,7 @@ export const termTranslations: Record<(typeof primaryLocales)[number], TermDicti
   th: {
     subtitle: 'ภาคเรียนที่ 2 และ 3 · {year}', archivePeriod: 'ภาคเรียนที่ 1 · {year}',
     ecaStarts: 'ECA ที่ Chaofah เริ่ม {date}', perTerm: 'ค่าใช้จ่ายภาคเรียนที่ 2 และ 3',
-    quotaExplanation: 'นักเรียนประถมและมัธยมได้รับสิทธิ์ ECA ของ HeadStart สองกิจกรรม กิจกรรมเพิ่มเติมคิด {fee} ต่อรายการสำหรับทั้งสองภาคเรียน',
+    quotaExplanation: 'นักเรียนตั้งแต่ Year 1 ถึง Year 13 รวมถึง Sixth Form (Year 12–13) เลือกกิจกรรม HeadStart ECA ได้สูงสุดสองกิจกรรมโดยไม่มีค่าใช้จ่ายเพิ่มเติม กิจกรรม HeadStart ECA ที่เกินโควตามีค่าใช้จ่าย {fee} ต่อกิจกรรมสำหรับทั้งสองภาคเรียน',
     foundationFees: 'ระดับปฐมวัยแสดงราคาตามรายการของโรงเรียน โปรดตรวจสอบค่าใช้จ่ายกิจกรรม HeadStart เพิ่มเติมใน Parent Portal',
     invoiceNote: 'ตรวจสอบกำหนดชำระเงินและกำหนดเปลี่ยนการจองกิจกรรมที่มีค่าใช้จ่ายใน Parent Portal',
     privacyBody: 'โปรไฟล์ของเด็กและกิจกรรมที่เลือกจะเก็บไว้ในเบราว์เซอร์นี้',
@@ -154,7 +154,7 @@ export const termTranslations: Record<(typeof primaryLocales)[number], TermDicti
   es: {
     subtitle: 'Trimestres 2 y 3 · {year}', archivePeriod: 'Trimestre 1 · {year}',
     ecaStarts: 'Las ECA de Chaofah empiezan el {date}', perTerm: 'Coste de los trimestres 2 y 3',
-    quotaExplanation: 'Primaria y Secundaria tienen dos ECA de HeadStart incluidas. Cada adicional cuesta {fee} por ambos trimestres.',
+    quotaExplanation: 'El alumnado de Year 1 a Year 13, incluido Sixth Form (Years 12–13), puede elegir hasta dos ECA de HeadStart sin coste adicional. Cada ECA de HeadStart por encima de ese límite cuesta {fee} por ambos trimestres.',
     foundationFees: 'Para Infantil se muestran los precios del catálogo. Consulta en el Portal de Familias el coste de añadir más ECA de HeadStart.',
     invoiceNote: 'Consulta en el Portal de Familias los plazos de pago y de cambios de actividades de pago.',
     privacyBody: 'Los perfiles de los menores y sus actividades se guardan en este navegador.',
@@ -180,7 +180,7 @@ export const termTranslations: Record<(typeof primaryLocales)[number], TermDicti
   de: {
     subtitle: 'Trimester 2 und 3 · {year}', archivePeriod: 'Trimester 1 · {year}',
     ecaStarts: 'ECAs in Chaofah beginnen am {date}', perTerm: 'Kosten für Trimester 2 und 3',
-    quotaExplanation: 'Für Primar- und Sekundarstufe sind zwei HeadStart-ECAs inbegriffen. Jede weitere kostet {fee} für beide Trimester.',
+    quotaExplanation: 'Schülerinnen und Schüler in Year 1 bis Year 13, einschließlich Sixth Form (Years 12–13), können bis zu zwei HeadStart-ECAs ohne Aufpreis wählen. Jede weitere HeadStart-ECA kostet {fee} für beide Trimester.',
     foundationFees: 'Für die Vorschule gelten die angegebenen Katalogpreise. Prüfen Sie im Elternportal mögliche Gebühren für weitere HeadStart-ECAs.',
     invoiceNote: 'Fristen für Zahlungen und Änderungen kostenpflichtiger ECAs finden Sie im Elternportal.',
     privacyBody: 'Kinderprofile und ausgewählte Aktivitäten bleiben in diesem Browser.',
